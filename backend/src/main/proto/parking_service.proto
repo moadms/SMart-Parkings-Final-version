@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+option java_package = "com.smartparking.grpc";
+option java_outer_classname = "ParkingProto";
+option java_multiple_files = true;
+
+package smartparking;
+
+
+
+service ParkingService {
+
+    // Obtenir un parking par son ID
+    rpc GetParking (ParkingIdRequest) returns (ParkingGrpcResponse);
+
+    // Lister tous les parkings
+    rpc ListParkings (EmptyRequest) returns (ParkingListResponse);
+
+    // Lister les parkings disponibles (places > 0)
+    rpc ListAvailableParkings (EmptyRequest) returns (ParkingListResponse);
+
+    // Rechercher par nom
+    rpc SearchParkingsByName (SearchRequest) returns (ParkingListResponse);
+}
+
+// ── Messages de requête ────────────────────────
+
+message EmptyRequest {}
+
+message ParkingIdRequest {
+    int64 id = 1;
+}
+
+message SearchRequest {
+    string nom = 1;
+}
+
+// ── Messages de réponse ───────────────────────
+
+message ParkingGrpcResponse {
+    int64  id                   = 1;
+    string nom                  = 2;
+    string adresse              = 3;
+    int32  capacite_totale      = 4;
+    int32  nb_places_disponibles = 5;
+    string url_parking          = 6;
+    string localisation_parking = 7;
+    string logo_parking         = 8;
+    int64  admin_parking_id     = 9;
+    string admin_parking_nom    = 10;
+    double taux_occupation      = 11;
+}
+
+message ParkingListResponse {
+    repeated ParkingGrpcResponse parkings = 1;
+    int32 total = 2;
+}

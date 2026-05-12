@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://www.ehcache.org/v3"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.ehcache.org/v3 http://www.ehcache.org/schema/ehcache-core-3.0.xsd">
+
+    <!-- Cache pour les entités Hibernate -->
+    <cache alias="utilisateurs">
+        <expiry>
+            <ttl unit="minutes">30</ttl>
+        </expiry>
+        <heap unit="entries">200</heap>
+    </cache>
+
+    <cache alias="parkings">
+        <expiry>
+            <ttl unit="minutes">60</ttl>
+        </expiry>
+        <heap unit="entries">100</heap>
+    </cache>
+
+    <cache alias="places">
+        <expiry>
+            <ttl unit="minutes">15</ttl>
+        </expiry>
+        <heap unit="entries">500</heap>
+    </cache>
+
+    <cache alias="reservations">
+        <expiry>
+            <ttl unit="minutes">10</ttl>
+        </expiry>
+        <heap unit="entries">300</heap>
+    </cache>
+
+    <cache alias="vehicules">
+        <expiry>
+            <ttl unit="minutes">30</ttl>
+        </expiry>
+        <heap unit="entries">200</heap>
+    </cache>
+
+    <cache alias="tarifs">
+        <expiry>
+            <ttl unit="hours">2</ttl>
+        </expiry>
+        <heap unit="entries">50</heap>
+    </cache>
+
+    <!-- Cache pour les requêtes fréquemment utilisées -->
+    <cache alias="query.parkings.disponibles">
+        <expiry>
+            <ttl unit="minutes">5</ttl>
+        </expiry>
+        <heap unit="entries">10</heap>
+    </cache>
+
+    <cache alias="query.places.libres">
+        <expiry>
+            <ttl unit="minutes">2</ttl>
+        </expiry>
+        <heap unit="entries">20</heap>
+    </cache>
+
+    <cache alias="query.reservations.actives">
+        <expiry>
+            <ttl unit="minutes">3</ttl>
+        </expiry>
+        <heap unit="entries">15</heap>
+    </cache>
+
+    <!-- Cache par défaut -->
+    <cache-template name="default">
+        <expiry>
+            <ttl unit="minutes">30</ttl>
+        </expiry>
+        <heap unit="entries">100</heap>
+    </cache-template>
+
+</config>

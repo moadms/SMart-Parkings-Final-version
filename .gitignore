@@ -1,0 +1,56 @@
+# Sensible data
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.crt
+secrets/
+credentials/
+backend/src/main/resources/application.properties
+
+# Backend
+backend/target/
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+backend/*.log
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+frontend/*.log
+
+# JADID Frontend
+JADID/node_modules/
+JADID/.next/
+JADID/out/
+JADID/build/
+JADID/dist/
+JADID/.env
+JADID/.env.*
+JADID/*.log
+
+# Docker
+*.pid
+docker-compose.override.yml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

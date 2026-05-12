@@ -1,0 +1,81 @@
+
+1.0brahim-it_sonarscannerJavaFrontend"1777593480199*java2.BÆ
+(
+#src/main/java/com/example/Main.java2
+	
+type3
+	
+MAIN4
+
+package6
+
+com.example7
+
+com.example.Main9
+
+class10
+
+access11
+
+public12
+
+
+full-range13
+
+(5:1)-(18:2)14
+
+simple-name15
+
+
+Main16
+1
++com.example.Main#main([Ljava/lang/String;)V18
+
+method19
+
+(6:5)-(17:6)20
+
+
+main21J
+
+1
+12
+
+
+3
+4 Z
+
+5
+5768j˜
+M
+17G
+171819 *
+1 (28:5B$
+
+
+11
+12
+
+
+13
+20
+
+
+15
+21
+G
+8B
+8910 *
+1 (:5B$
+
+
+11
+12
+
+
+13
+14
+
+
+15
+16

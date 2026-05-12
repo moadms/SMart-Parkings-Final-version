@@ -1,0 +1,190 @@
+# 🚗 Smart Parking System  
+## Système Intelligent de Gestion des Parkings
+
+## 📌 Description du Projet
+
+Le **Smart Parking System** est une solution intelligente, distribuée et sécurisée destinée à optimiser la gestion des infrastructures de stationnement en milieu urbain.
+
+Face aux problématiques croissantes de congestion, de perte de temps et de mauvaise exploitation des parkings, ce système propose une gestion centralisée multi-parkings intégrant :
+
+- La détection automatique des places via vision par ordinateur  
+- L’intégration de capteurs IoT  
+- Une tarification dynamique  
+- Le paiement électronique  
+- L’analyse statistique et prédictive (Big Data)  
+
+---
+
+## 🎯 Objectifs
+
+### 🔹 Objectifs Métier
+- Gestion centralisée de plusieurs parkings
+- Organisation hiérarchique :
+  - Super Administrateur
+  - Administrateurs
+- Détection automatique des places libres
+- Gestion dynamique des tarifs (heure / minute)
+- Paiement électronique sécurisé
+- Tableau de bord statistique
+- Suivi en temps réel des taux d’occupation
+
+### 🔹 Objectifs Techniques
+- Architecture distribuée et scalable
+- Backend robuste en JEE (Spring Boot ou Jakarta EE)
+- Frontend moderne en Next.js
+- Base de données Oracle
+- Intégration IoT (ESP32, Raspberry Pi, Arduino)
+- Implémentation de modèles IA (CNN / YOLOv8)
+- Sécurité via JWT et gestion des rôles
+
+---
+
+## 🏗️ Architecture du Système
+
+Le système repose sur une architecture distribuée composée de :
+
+- 📷 Module Vision (Caméras Raspberry Pi)
+- 📡 Module IoT (ESP32 / Arduino)
+- 🖥️ Backend REST API
+- 🌐 Frontend Dashboard
+- 🗄️ Base de données Oracle
+- 📊 Module Big Data & Analytics
+- 🔐 Module Sécurité (JWT, RBAC)
+
+---
+
+## 🧠 Intelligence Artificielle
+
+La détection des places est basée sur :
+
+- Réseaux de neurones convolutifs (CNN)
+- Modèles de détection d’objets
+- YOLO (notamment YOLOv8)
+
+### 📈 Évaluation des performances
+- Accuracy
+- Precision
+- Recall
+
+Contraintes prises en compte :
+- Variation de luminosité
+- Faux positifs
+- Occlusions partielles
+- Data drift
+
+---
+
+## 📡 Partie IoT
+
+Technologies utilisées :
+- Raspberry Pi
+- ESP32
+- Arduino
+
+Fonctionnalités :
+- Détection de présence
+- Indication LED (Libre / Occupée)
+- Communication REST ou MQTT
+- Modules développés en Python / C++ / MicroPython
+
+---
+
+## ⚙️ Backend
+
+Technologie :
+- JEE (Spring Boot ou Jakarta EE)
+
+Fonctionnalités :
+- API REST
+- Authentification JWT
+- Gestion des rôles
+- Architecture microservices (optionnelle)
+- Tests unitaires avec JUnit
+
+---
+
+## 💻 Frontend
+
+Technologies :
+- Next.js
+- HTML
+- CSS
+- Tailwind CSS
+
+Fonctionnalités :
+- Dashboard interactif
+- Visualisation en temps réel
+- Gestion des parkings
+- Rapports et statistiques
+
+---
+
+## 🗄️ Base de Données
+
+- Oracle Database
+- Modèle relationnel
+- Transactions ACID
+- Optimisation des requêtes
+
+---
+
+## 📊 Big Data & Analyse
+
+- Analyse prédictive des taux d’occupation
+- Identification des heures de pointe
+- Exploitation des données historiques
+- Architecture distribuée avec load balancing
+
+---
+
+## 👥 Gestion des Rôles
+
+### 🔹 Super Administrateur
+- Gestion des administrateurs
+- Suppression de parkings
+- Consultation des statistiques globales
+
+### 🔹 Administrateur
+- Création et gestion de parking
+- Modification des tarifs
+- Consultation des états des places
+- Gestion des paiements
+- Accès aux rapports
+
+### 🔹 Utilisateur Final
+- Consultation des places disponibles
+- Réservation
+- Paiement en ligne
+- Notifications
+
+---
+
+## 📦 Livrables
+
+- Application complète fonctionnelle
+- Système IoT opérationnel
+- Architecture distribuée déployée
+- Base Oracle configurée
+- Rapport technique détaillé
+- Présentation et démonstration
+
+
+---
+
+## 🔒 Sécurité
+
+- Authentification JWT
+- Gestion des rôles et permissions
+- Chiffrement des communications
+- Protection des données sensibles
+- Logs et audit système
+
+---
+
+## 👨‍💻 Équipe Projet
+
+- AIT ICHOU Rafik  
+- BENASSOU Nousaire  
+- ABOD Brahim  
+- MOUSSAOUI Moad  
+merci

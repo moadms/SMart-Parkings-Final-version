@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport d'Implémentation - Sécurité JWT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --secondary: #10B981;
+            --dark: #1F2937;
+            --light: #F3F4F6;
+            --card-bg: #FFFFFF;
+            --accent: #8B5CF6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: -0.05em;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: -2rem auto 2rem;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px dashed #E5E7EB;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .item-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-modify {
+            background-color: #DBEAFE;
+            color: #1E40AF;
+        }
+
+        .badge-new {
+            background-color: #D1FAE5;
+            color: #065F46;
+        }
+
+        .description {
+            margin-bottom: 0.5rem;
+        }
+
+        .why-box {
+            background-color: #F8FAFC;
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .why-title {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+        }
+
+        code {
+            background-color: #F1F5F9;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+            color: #E11D48;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #6B7280;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Smart Parking System</h1>
+        <p>Résumé détaillé de l'implémentation de la Sécurité JWT</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Fichiers de Configuration -->
+        <div class="card">
+            <h2>⚙️ 1. Configuration</h2>
+            
+            <div class="item">
+                <div class="item-title">
+                    <span class="badge badge-modify">Modifié</span> application.properties
+                </div>
+                <div class="description">
+                    J'ai supprimé la ligne qui désactivait complètement la sécurité Spring Boot (<code>spring.autoconfigure.exclude=...</code>) et j'ai ajouté deux variables : <code>jwt.secret</code> et <code>jwt.expiration</code>.
+                </div>
+                <div class="why-box">
+                    <div class="why-title">Pourquoi ?</div>
+                    Spring Security doit être actif. Le secret est indispensable pour signer cryptographiquement le JWT (afin d'empêcher quelqu'un de le falsifier) et l'expiration définit la durée de validité du token.
+                </div>
+            </div>
+        </div>
+
+        <!-- Composants JWT -->
+        <div class="card">
+            <h2>🔐 2. Composants de Sécurité JWT</h2>
+            
+            <div class="item">
+                <div class="item-title">
+                    <span class="badge badge-new">Nouveau</span> JwtService.java
+                </div>
+                <div class="description">
+                    Une classe qui utilise la librairie <code>jjwt</code> pour générer un token et valider un token existant (extraire l'email et vérifier la date d'expiration).
+                </div>
+                <div class="why-box">
+                    <div class="why-title">Pourquoi ?</div>
+                    Il faut centraliser toute la logique de cryptographie et de manipulation des tokens au même endroit.
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">
+                    <span class="badge badge-new">Nouveau</span> UserDetailsImpl.java
+                </div>
+                <div class="description">
+                    Une classe qui implémente l'interface <code>UserDetails</code> de Spring Security et qui "enveloppe" votre entité <code>Utilisateur</code> pour mapper les rôles.
+                </div>
+                <div class="why-box">
+                    <div class="why-title">Pourquoi ?</div>
+                    Spring Security ne connait pas votre classe Utilisateur native. Il ne comprend que les objets implémentant le format standard <code>UserDetails</code>.
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">
+                    <span class="badge badge-new">Nouveau</span> UserDetailsServiceImpl.java
+                </div>
+                <div class="description">
+                    Implémentation de <code>UserDetailsService</code> pour chercher l'utilisateur en BDD via <code>findByEmail()</code>.
+                </div>
+                <div class="why-box">
+                    <div class="why-title">Pourquoi ?</div>
+                    Quand un utilisateur envoie un token contenant son email, Spring Security a besoin de charger cet utilisateur depuis la base de données pour vérifier s'il existe et quels sont ses privilèges.
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">
+                    <span class="badge badge-new">Nouveau</span> JwtAuthenticationFilter.java
+                </div>
+                <div class="description">
+                    Filtre s'exécutant avant chaque requête pour lire l'en-tête HTTP <code>Authorization: Bearer &lt;token&gt;</code> et valider l'utilisateur.
+                </div>
+                <div class="why-box">
+                    <div class="why-title">Pourquoi ?</div>
+                    Sans ce filtre, Spring Security rejetterait toutes les requêtes même si elles contiennent un token valide, car il ne saurait pas comment lire le token.
+                </div>
+            </div>
+        </div>
+
+        <!-- Règles de Sécurité -->
+        <div class="card">
+            <h2>🛡️ 3. Règles et Accès</h2>
+            
+            <div class="item">
+                <div class="item-title">
+                    <span class="badge badge-modify">Modifié</span> SecurityConfig.java
+                </div>
+                <div class="description">
+                    Configuration de <code>HttpSecurity</code>. Les routes <code>/api/auth/**</code> et Swagger/SOAP sont publiques. Le reste nécessite d'être authentifié. Ajout du <code>AuthenticationManager</code> et du filtre JWT.
+                </div>
+                <div class="why-box">
+                    <div class="why-title">Pourquoi ?</div>
+                    C'est ici que l'on définit "la loi" de notre API : qui a le droit d'accéder à quoi.
+                </div>
+            </div>
+        </div>
+
+        <!-- Controller & Service -->
+        <div class="card">
+            <h2>🔗 4. Authentification (Controllers & Services)</h2>
+
+            <div class="item">
+                <div class="item-title">
+                    <span class="badge badge-new">Nouveau</span> AuthResponse.java
+                </div>
+                <div class="description">
+                    Un nouveau DTO contenant le <code>token</code> JWT et les informations de l'utilisateur.
+                </div>
+                <div class="why-box">
+                    <div class="why-title">Pourquoi ?</div>
+                    Le frontend a besoin de recevoir le Token JWT lors du login pour l'utiliser dans ses futures requêtes.
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">
+                    <span class="badge badge-modify">Modifié</span> AuthService.java (et Interface)
+                </div>
+                <div class="description">
+                    Intégration du <code>AuthenticationManager</code> pour vérifier le mot de passe, génération du token via <code>JwtService</code>, et changement du type de retour vers <code>AuthResponse</code>.
+                </div>
+                <div class="why-box">
+                    <div class="why-title">Pourquoi ?</div>
+                    Le service métier doit désormais faire le pont entre l'utilisateur qui se connecte et la création de son ticket d'accès (JWT).
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">
+                    <span class="badge badge-modify">Modifié</span> AuthController.java
+                </div>
+                <div class="description">
+                    Mise à jour des endpoints <code>/login</code> et <code>/register</code> pour retourner <code>AuthResponse</code>.
+                </div>
+                <div class="why-box">
+                    <div class="why-title">Pourquoi ?</div>
+                    Pour exposer proprement les changements de l'AuthService vers le réseau HTTP.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Généré par Antigravity AI - Assistant au Développement</p>
+    </footer>
+
+</body>
+</html>
