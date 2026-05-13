@@ -1,9 +1,20 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
 export default function Home() {
+  const [homeHref, setHomeHref] = useState('/');
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const role = localStorage.getItem('role');
+      if (role === 'SUPER_ADMIN') setHomeHref('/superadmin/dashboard');
+      else if (role === 'ADMIN_PARKING') setHomeHref('/admin/dashboard');
+      else if (role) setHomeHref('/reservation');
+    }
+  }, []);
+
   return (
     <main
       style={{
@@ -96,7 +107,7 @@ export default function Home() {
         >
           {/* Accueil */}
           <Link
-            href="/"
+            href={homeHref}
             style={navStyle}
             onMouseEnter={(e) => (e.target.style.color = '#fff')}
             onMouseLeave={(e) => (e.target.style.color = '#e2e8f0')}

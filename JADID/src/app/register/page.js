@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import api from '../../services/api';
@@ -18,6 +18,16 @@ export default function RegisterPage() {
     numPermis: '',
   });
   const [loading, setLoading] = useState(false);
+
+  const [homeHref, setHomeHref] = useState('/');
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const role = localStorage.getItem('role');
+      if (role === 'SUPER_ADMIN') setHomeHref('/superadmin/dashboard');
+      else if (role === 'ADMIN_PARKING') setHomeHref('/admin/dashboard');
+      else if (role) setHomeHref('/reservation');
+    }
+  }, []);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.id]: e.target.value });
@@ -144,7 +154,7 @@ export default function RegisterPage() {
           className="nav-header"
         >
           <Link
-            href="/"
+            href={homeHref}
             style={{
               color: '#1e293b',
               textDecoration: 'none',
@@ -198,16 +208,16 @@ export default function RegisterPage() {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          maxWidth: '950px',
-          width: '100%',
-          minHeight: '440px',
+          gridTemplateColumns: '1fr 1.2fr',
+          maxWidth: '900px',
+          width: '95%',
+          margin: '0.5rem auto',
           background: '#fff',
           borderRadius: '16px',
           overflow: 'hidden',
-          boxShadow: '0 30px 80px rgba(0, 0, 0, 0.4)',
-          margin: '1rem',
+          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
           zIndex: 1,
+          position: 'relative'
         }}
         className="register-container"
       >
@@ -219,27 +229,31 @@ export default function RegisterPage() {
             flexDirection: 'column',
             alignItems: 'flex-start',
             justifyContent: 'space-between',
-            padding: '1.8rem 2rem 1.5rem',
+            padding: '1.5rem 2rem',
             position: 'relative',
           }}
           className="register-illustration"
         >
-          <h2
-            style={{
-              fontSize: '1.6rem',
-              fontWeight: 900,
-              color: '#1e293b',
-              lineHeight: 1.2,
-              textTransform: 'uppercase',
-              letterSpacing: '0.5px',
-              marginBottom: '1rem',
-            }}
-          >
-            Creez votre
-            <span style={{ color: '#64748b', display: 'block', fontWeight: 800 }}>
-              compte client
-            </span>
-          </h2>
+          <div style={{ position: 'relative', zIndex: 2 }}>
+            <h2
+              style={{
+                fontSize: '1.4rem',
+                fontWeight: 900,
+                color: '#1e293b',
+                lineHeight: 1.2,
+                textTransform: 'uppercase',
+                letterSpacing: '0.5px',
+                marginBottom: '0.5rem',
+              }}
+            >
+              Créez votre
+              <span style={{ color: '#64748b', display: 'block', fontWeight: 800 }}>compte client</span>
+            </h2>
+            <p style={{ color: '#64748b', fontSize: '0.8rem', lineHeight: 1.4, maxWidth: '250px' }}>
+              Rejoignez notre communauté en quelques secondes.
+            </p>
+          </div>
+
           <div
             style={{
               flex: 1,
@@ -247,115 +261,100 @@ export default function RegisterPage() {
               alignItems: 'center',
               justifyContent: 'center',
               width: '100%',
+              padding: '1rem 0'
             }}
           >
             <div
               style={{
                 background: '#0f172a',
                 borderRadius: '16px',
-                padding: '1.2rem 1.5rem',
+                padding: '1rem',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 8px 20px rgba(0,0,0,0.2)',
+                boxShadow: '0 8px 20px rgba(0,0,0,0.15)',
               }}
             >
               <Image
                 src="/images/logo.png"
                 alt="Smart Parking Logo"
-                width={120}
-                height={100}
+                width={100}
+                height={85}
                 style={{
-                  maxWidth: '120px',
+                  maxWidth: '100px',
                   height: 'auto',
                   animation: 'float 3s ease-in-out infinite',
-                  filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.15))',
                 }}
                 className="animated-logo"
                 priority
               />
             </div>
           </div>
-          <p
-            style={{
-              fontSize: '0.8rem',
-              color: '#64748b',
-              textAlign: 'center',
-              width: '100%',
-              marginTop: '1rem',
-            }}
-          >
-            Deja un compte ?{' '}
-            <Link
-              href="/login"
-              style={{ color: '#3b82f6', fontWeight: 600, textDecoration: 'none' }}
-            >
-              Connectez-vous
-            </Link>
-          </p>
+
+          <div style={{ width: '100%', position: 'relative', zIndex: 2 }}>
+            <p style={{ fontSize: '0.8rem', color: '#64748b', margin: 0 }}>
+              Déjà un compte ?{' '}
+              <Link href="/login" style={{ color: '#3b82f6', fontWeight: 600, textDecoration: 'none' }}>
+                Connectez-vous
+              </Link>
+            </p>
+          </div>
         </div>
 
         {/* Right side - form */}
         <div
           style={{
-            padding: '2rem 2.5rem',
+            padding: '1.5rem 2rem',
             display: 'flex',
             flexDirection: 'column',
-            justifyContent: 'center',
             background: '#fff',
-            overflowY: 'auto',
-            maxHeight: '90vh',
           }}
           className="register-form"
         >
-          <h3
-            style={{
-              fontSize: '1.4rem',
-              fontWeight: 700,
-              color: '#1e293b',
-              marginBottom: '1rem',
-            }}
-          >
-            Inscription
-          </h3>
-          <form onSubmit={handleSubmit}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }} className="form-row">
-              <InputField id="nom" label="Nom" value={form.nom} onChange={handleChange} placeholder="Votre nom" required />
-              <InputField id="prenom" label="Prenom" value={form.prenom} onChange={handleChange} placeholder="Votre prenom" required />
+          <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#1e293b', marginBottom: '1rem' }}>Inscription</h3>
+          
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
+              <InputField id="nom" label="Nom" value={form.nom} onChange={handleChange} placeholder="Nom" required />
+              <InputField id="prenom" label="Prénom" value={form.prenom} onChange={handleChange} placeholder="Prénom" required />
             </div>
 
-            <InputField id="email" label="Adresse e-mail" type="email" value={form.email} onChange={handleChange} placeholder="exemple@email.com" required />
-            <InputField id="cin" label="CIN" value={form.cin} onChange={handleChange} placeholder="AB123456" required />
-            <InputField id="numDeTelephone" label="Telephone" value={form.numDeTelephone} onChange={handleChange} placeholder="0612345678" required maxLength={10} />
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
+              <InputField id="email" label="Adresse e-mail" type="email" value={form.email} onChange={handleChange} placeholder="Email" required />
+              <InputField id="numPermis" label="N° Permis (optionnel)" value={form.numPermis} onChange={handleChange} placeholder="N° Permis" />
+            </div>
+            
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
+              <InputField id="cin" label="CIN" value={form.cin} onChange={handleChange} placeholder="AB123456" required />
+              <InputField id="numDeTelephone" label="Téléphone" value={form.numDeTelephone} onChange={handleChange} placeholder="0612345678" required maxLength={10} />
+            </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }} className="form-row">
-              <InputField id="motDePasse" label="Mot de passe" type="password" value={form.motDePasse} onChange={handleChange} placeholder="Min 8 caracteres" required />
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
+              <InputField id="motDePasse" label="Mot de passe" type="password" value={form.motDePasse} onChange={handleChange} placeholder="Min 8 car." required />
               <InputField id="confirmPassword" label="Confirmer" type="password" value={form.confirmPassword} onChange={handleChange} placeholder="********" required />
             </div>
-
-            <InputField id="numPermis" label="Numero de permis (optionnel)" value={form.numPermis} onChange={handleChange} placeholder="EX: 12345678" />
 
             <button
               type="submit"
               disabled={loading}
               style={{
                 width: '100%',
-                padding: '0.85rem',
+                padding: '0.75rem',
                 background: loading ? '#64748b' : '#0f172a',
                 color: '#fff',
                 border: 'none',
                 borderRadius: '8px',
-                fontSize: '0.9rem',
+                fontSize: '0.85rem',
                 fontWeight: 600,
                 fontFamily: 'inherit',
                 cursor: loading ? 'not-allowed' : 'pointer',
                 transition: 'background 0.3s ease',
-                marginTop: '0.5rem',
+                marginTop: '0.3rem',
               }}
               onMouseEnter={(e) => { if (!loading) e.target.style.background = '#1e293b'; }}
               onMouseLeave={(e) => { if (!loading) e.target.style.background = '#0f172a'; }}
             >
-              {loading ? 'Creation en cours...' : 'Creer mon compte'}
+              {loading ? 'En cours...' : 'Créer mon compte'}
             </button>
           </form>
         </div>
@@ -364,23 +363,19 @@ export default function RegisterPage() {
       <style jsx global>{`
         @keyframes float {
           0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-15px); }
+          50% { transform: translateY(-10px); }
         }
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
           .register-container {
             grid-template-columns: 1fr !important;
-            margin: 1rem !important;
-            min-height: auto !important;
+            margin: 0.5rem auto !important;
+            max-width: 450px !important;
           }
           .register-illustration {
             display: none !important;
           }
           .register-form {
-            padding: 2rem 1.5rem !important;
-            max-height: none !important;
-          }
-          .form-row {
-            grid-template-columns: 1fr !important;
+            padding: 1.5rem !important;
           }
           .nav-header {
             display: none !important;
@@ -393,17 +388,17 @@ export default function RegisterPage() {
 
 function InputField({ id, label, type = 'text', value, onChange, placeholder, required, maxLength }) {
   return (
-    <div style={{ marginBottom: '0.8rem' }}>
+    <div style={{ marginBottom: '0.4rem' }}>
       <label
         htmlFor={id}
         style={{
           display: 'block',
-          fontSize: '0.75rem',
-          fontWeight: 600,
+          fontSize: '0.65rem',
+          fontWeight: 700,
           color: '#64748b',
-          marginBottom: '0.3rem',
+          marginBottom: '0.2rem',
           textTransform: 'uppercase',
-          letterSpacing: '0.5px',
+          letterSpacing: '0.4px',
         }}
       >
         {label}
@@ -418,12 +413,12 @@ function InputField({ id, label, type = 'text', value, onChange, placeholder, re
         maxLength={maxLength}
         style={{
           width: '100%',
-          padding: '0.65rem 0.9rem',
+          padding: '0.5rem 0.7rem',
           background: '#f1f5f9',
           border: '1px solid #e2e8f0',
-          borderRadius: '8px',
+          borderRadius: '6px',
           color: '#1e293b',
-          fontSize: '0.9rem',
+          fontSize: '0.8rem',
           fontFamily: 'inherit',
           outline: 'none',
           transition: 'all 0.3s ease',

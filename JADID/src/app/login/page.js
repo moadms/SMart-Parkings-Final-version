@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import api from '@/services/api';
@@ -10,6 +10,16 @@ export default function LoginPage() {
   const [email, setEmail] = useState('superadmin@smartparking.com');
   const [password, setPassword] = useState('admin123');
   const [loading, setLoading] = useState(false);
+
+  const [homeHref, setHomeHref] = useState('/');
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const role = localStorage.getItem('role');
+      if (role === 'SUPER_ADMIN') setHomeHref('/superadmin/dashboard');
+      else if (role === 'ADMIN_PARKING') setHomeHref('/admin/dashboard');
+      else if (role) setHomeHref('/reservation');
+    }
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -116,7 +126,7 @@ export default function LoginPage() {
           className="nav-header"
         >
           <Link
-            href="/"
+            href={homeHref}
             style={{
               color: '#1e293b',
               textDecoration: 'none',

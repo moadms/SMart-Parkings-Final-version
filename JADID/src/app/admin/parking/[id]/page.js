@@ -6,22 +6,23 @@ import Link from "next/link";
 import Image from "next/image";
 import toast from "react-hot-toast";
 
-const API = "http://localhost:8081/api";
+const API = "http://localhost:8080/api";
 
 const THEME = {
-  bg: "linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)",
-  surface: "#1e293b",
-  border: "rgba(255,255,255,0.06)",
-  text: "#f8fafc",
-  muted: "#94a3b8",
-  faint: "#64748b",
-  accent: "#3b82f6",
+  bg: "#f5f5f0",
+  surface: "#ffffff",
+  border: "#e5e5e0",
+  text: "#1a1a1a",
+  muted: "#6b7280",
+  faint: "#9ca3af",
+  accent: "#1a1a1a",
+  blue: "#3b82f6",
   green: "#10b981",
-  red: "#ef4444",
+  red: "#dc2626",
   cardRadius: "16px",
-  btnRadius: "10px",
-  inputBg: "rgba(255,255,255,0.04)",
-  inputBorder: "#334155",
+  btnRadius: "12px",
+  inputBg: "#f9f9f7",
+  inputBorder: "#e5e5e0",
 };
 
 /* ─── Icons ─────────────────────────────────────────── */
@@ -94,12 +95,12 @@ function DropZone({ numero, onUpload, uploading }) {
       onDragLeave={() => setDragOver(false)}
       onDrop={onDrop}
       style={{
-        border: `2px dashed ${dragOver ? THEME.accent : THEME.inputBorder}`,
+        border: `2px dashed ${dragOver ? THEME.blue : THEME.inputBorder}`,
         borderRadius: '12px',
         padding: '2rem 1rem',
         textAlign: 'center',
         cursor: 'pointer',
-        background: dragOver ? 'rgba(59,130,246,0.06)' : 'transparent',
+        background: dragOver ? 'rgba(59,130,246,0.04)' : '#f9f9f7',
         transition: 'all 0.2s',
       }}
     >
@@ -116,11 +117,11 @@ function DropZone({ numero, onUpload, uploading }) {
         </div>
       ) : (
         <>
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.75rem', color: dragOver ? THEME.accent : THEME.faint }}>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.75rem', color: dragOver ? THEME.blue : THEME.faint }}>
             <IconUpload size={28} />
           </div>
-          <div style={{ fontSize: '0.9rem', fontWeight: 700, color: THEME.accent, marginBottom: '0.25rem' }}>Déposez le plan ici</div>
-          <div style={{ fontSize: '0.8rem', color: THEME.faint, marginBottom: '0.25rem' }}>ou cliquez pour choisir</div>
+          <div style={{ fontSize: '0.9rem', fontWeight: 700, color: THEME.text, marginBottom: '0.25rem' }}>Déposez le plan ici</div>
+          <div style={{ fontSize: '0.8rem', color: THEME.muted, marginBottom: '0.25rem' }}>ou cliquez pour choisir</div>
           <div style={{ fontSize: '0.72rem', color: THEME.faint }}>JPG · PNG · WebP</div>
         </>
       )}
@@ -219,34 +220,28 @@ export default function ParkingDetailPage() {
 
   if (loading) {
     return (
-      <main style={{ minHeight: '100vh', color: THEME.text, position: 'relative', paddingTop: '5rem', fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif' }}>
-        <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: "url('/images/hero-illustration.png') center/cover no-repeat", zIndex: -2 }} />
-        <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(11,17,32,0.88)', zIndex: -1 }} />
+      <main style={{ minHeight: '100vh', color: THEME.text, position: 'relative', background: THEME.bg, fontFamily: 'Inter, system-ui, -apple-system, sans-serif' }}>
         <HeaderSimple logout={logout} />
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '3rem 2rem', color: THEME.muted }}>Chargement...</div>
+        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '8rem 2rem', color: THEME.muted }}>Chargement...</div>
       </main>
     );
   }
 
   if (!parking) {
     return (
-      <main style={{ minHeight: '100vh', color: THEME.text, position: 'relative', paddingTop: '5rem', fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif' }}>
-        <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: "url('/images/hero-illustration.png') center/cover no-repeat", zIndex: -2 }} />
-        <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(11,17,32,0.88)', zIndex: -1 }} />
+      <main style={{ minHeight: '100vh', color: THEME.text, position: 'relative', background: THEME.bg, fontFamily: 'Inter, system-ui, -apple-system, sans-serif' }}>
         <HeaderSimple logout={logout} />
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '3rem 2rem', color: THEME.muted }}>Parking introuvable.</div>
+        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '8rem 2rem', color: THEME.muted }}>Parking introuvable.</div>
       </main>
     );
   }
 
   return (
-    <main style={{ minHeight: '100vh', color: THEME.text, position: 'relative', paddingTop: '5rem', paddingBottom: '3rem', fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif' }}>
-      <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: "url('/images/hero-illustration.png') center/cover no-repeat", zIndex: -2 }} />
-      <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(11,17,32,0.88)', zIndex: -1 }} />
-
+    <main style={{ minHeight: '100vh', color: THEME.text, position: 'relative', background: THEME.bg, paddingBottom: '3rem', fontFamily: 'Inter, system-ui, -apple-system, sans-serif' }}>
+      
       <HeaderSimple logout={logout} />
 
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '2rem' }}>
+      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '8rem 2rem 2rem 2rem' }}>
         {/* Breadcrumb */}
         <div style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', color: THEME.faint }}>
           <Link href="/admin/dashboard" style={{ color: THEME.muted, textDecoration: 'none' }}>Tableau de bord</Link>
@@ -256,37 +251,39 @@ export default function ParkingDetailPage() {
 
         {/* Title */}
         <div style={{ marginBottom: '2.5rem' }}>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: THEME.text, marginBottom: '0.25rem' }}>{parking.nom}</h1>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem', color: THEME.muted }}>
-            <IconMapPin size={14} />
-            {parking.adresse} — Capacité : {parking.capaciteTotale}
+          <h1 style={{ fontSize: '2rem', fontWeight: 800, color: THEME.text, marginBottom: '0.25rem' }}>{parking.nom}</h1>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1rem', color: THEME.muted }}>
+            <IconMapPin size={16} />
+            {parking.adresse} — Capacité : <span style={{ fontWeight: 700, color: THEME.text }}>{parking.capaciteTotale}</span>
           </div>
         </div>
 
         {/* Tabs */}
-        <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '2rem', borderBottom: `1px solid ${THEME.border}`, paddingBottom: '0.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.6rem 1.2rem', borderRadius: '8px', background: 'rgba(59,130,246,0.15)', color: '#60a5fa', fontSize: '0.85rem', fontWeight: 600 }}>
+        <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '2.5rem', borderBottom: `1px solid ${THEME.border}`, paddingBottom: '0.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.75rem 1.5rem', borderRadius: '12px', background: '#1a1a1a', color: '#fff', fontSize: '0.9rem', fontWeight: 600 }}>
             <IconLayers size={18} /> Étages
           </div>
           <Link href={`/admin/parking/${id}/tarifs`} style={{ textDecoration: 'none' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.6rem 1.2rem', borderRadius: '8px', color: THEME.muted, fontSize: '0.85rem', fontWeight: 600, cursor: 'pointer' }}>
-              <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg> Tarifs
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.75rem 1.5rem', borderRadius: '12px', color: THEME.muted, fontSize: '0.9rem', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s' }} onMouseEnter={e => e.currentTarget.style.color = THEME.text}>
+              <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" /><line x1="7" y1="7" x2="7.01" y2="7" /></svg> Tarifs
             </div>
           </Link>
         </div>
 
         {/* Etages grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '2rem' }}>
           {etages.map((numero) => {
             const img = imageForEtage(numero);
             return (
-              <div key={numero} style={{ background: THEME.surface, borderRadius: THEME.cardRadius, padding: '1.5rem', border: `1px solid ${THEME.border}` }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                  <h3 style={{ fontSize: '1rem', fontWeight: 700, color: THEME.text }}>Étage {numero}</h3>
+              <div key={numero} style={{ background: THEME.surface, borderRadius: THEME.cardRadius, padding: '1.75rem', border: `1px solid ${THEME.border}`, boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.02)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+                  <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: THEME.text }}>Étage {numero}</h3>
                   {img && (
                     <button
                       onClick={() => handleDeleteImage(img.id)}
-                      style={{ background: 'none', border: 'none', color: THEME.red, fontSize: '0.78rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.3rem', opacity: 0.8 }}
+                      style={{ background: 'none', border: 'none', color: THEME.red, fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.3rem', padding: '0.5rem', borderRadius: '8px', transition: 'background 0.2s' }}
+                      onMouseEnter={e => e.currentTarget.style.background = '#fee2e2'}
+                      onMouseLeave={e => e.currentTarget.style.background = 'none'}
                     >
                       <IconTrash size={14} /> Supprimer
                     </button>
@@ -295,16 +292,16 @@ export default function ParkingDetailPage() {
 
                 {img ? (
                   <>
-                    <div style={{ width: '100%', height: '10rem', borderRadius: '12px', overflow: 'hidden', marginBottom: '1rem', border: `1px solid ${THEME.border}` }}>
+                    <div style={{ width: '100%', height: '12rem', borderRadius: '12px', overflow: 'hidden', marginBottom: '1.25rem', border: `1px solid ${THEME.border}` }}>
                       <img
-                        src={`http://localhost:8081${img.url}`}
+                        src={`http://localhost:8080${img.url}`}
                         alt={`Plan étage ${numero}`}
                         style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                       />
                     </div>
                     <Link href={`/admin/parking/${id}/etage/${numero}`} style={{ textDecoration: 'none' }}>
-                      <button style={{ width: '100%', padding: '0.65rem', border: 'none', borderRadius: THEME.btnRadius, background: THEME.accent, color: '#fff', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
-                        <IconEdit size={16} /> Éditer le plan
+                      <button style={{ width: '100%', padding: '0.8rem', border: 'none', borderRadius: THEME.btnRadius, background: '#1a1a1a', color: '#fff', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', transition: 'opacity 0.2s' }} onMouseEnter={e => e.currentTarget.style.opacity = '0.9'} onMouseLeave={e => e.currentTarget.style.opacity = '1'}>
+                        <IconEdit size={18} /> Éditer le plan
                       </button>
                     </Link>
                   </>
@@ -327,15 +324,22 @@ export default function ParkingDetailPage() {
 /* ─── Shared Header ─────────────────────────────────── */
 function HeaderSimple({ logout }) {
   return (
-    <header style={{ position: 'fixed', top: 0, left: 0, width: '100%', zIndex: 200, padding: '0 2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '64px', background: 'rgba(15,23,42,0.85)', backdropFilter: 'blur(16px)', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-        <Image src="/images/logo.png" alt="Smart Parking" width={36} height={32} priority />
-        <span style={{ fontWeight: 700, fontSize: '1.05rem', color: '#f8fafc' }}>Smart Parking</span>
+    <header style={{ position: 'fixed', top: 0, left: 0, width: '100%', zIndex: 200, padding: '0 2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '72px', background: '#1a1a1a', borderBottom: '1px solid #2d2d2d' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <Image
+          src="/images/logo.png"
+          alt="Smart Parking"
+          width={40}
+          height={35}
+          priority
+          style={{ objectFit: 'contain' }}
+        />
+        <span style={{ fontWeight: 700, fontSize: '1.1rem', color: '#ffffff' }}>Smart Parking</span>
       </div>
-      <nav style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
-        <Link href="/" style={{ color: '#94a3b8', textDecoration: 'none', fontSize: '0.875rem', fontWeight: 500 }}>Accueil</Link>
-        <Link href="/admin/dashboard" style={{ color: '#94a3b8', textDecoration: 'none', fontSize: '0.875rem', fontWeight: 500 }}>Tableau de bord</Link>
-        <button onClick={logout} style={{ padding: '0.4rem 1rem', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '6px', color: '#f8fafc', background: 'none', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}>Déconnexion</button>
+      <nav style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
+        <Link href="/" style={{ color: '#9ca3af', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, transition: 'color 0.2s' }} onMouseEnter={e => e.currentTarget.style.color = '#fff'}>Accueil</Link>
+        <Link href="/admin/dashboard" style={{ color: '#9ca3af', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, transition: 'color 0.2s' }} onMouseEnter={e => e.currentTarget.style.color = '#fff'}>Tableau de bord</Link>
+        <button onClick={logout} style={{ padding: '0.6rem 1.25rem', border: '1px solid #374151', borderRadius: '10px', color: '#fff', background: 'none', fontSize: '0.85rem', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s' }} onMouseEnter={e => { e.currentTarget.style.background = '#fff'; e.currentTarget.style.color = '#1a1a1a'; }}>Déconnexion</button>
       </nav>
     </header>
   );

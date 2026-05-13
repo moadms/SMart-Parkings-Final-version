@@ -24,6 +24,16 @@ export default function MesReservationsPage() {
   const { user, logout } = useAuth();
   const conducteurId = typeof window !== 'undefined' ? Number(localStorage.getItem('userId')) : null;
 
+  const [homeHref, setHomeHref] = useState('/');
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const role = localStorage.getItem('role');
+      if (role === 'SUPER_ADMIN') setHomeHref('/superadmin/dashboard');
+      else if (role === 'ADMIN_PARKING') setHomeHref('/admin/dashboard');
+      else if (role) setHomeHref('/reservation');
+    }
+  }, []);
+
   const [reservations, setReservations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [detailId, setDetailId] = useState(null);
@@ -71,24 +81,22 @@ export default function MesReservationsPage() {
   const selected = reservations.find(r => r.id === detailId);
 
   return (
-    <main style={{ minHeight: '100vh', color: '#fff', overflowX: 'hidden', position: 'relative', paddingTop: '5rem', paddingBottom: '3rem' }}>
-      <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: "url('/images/hero-illustration.png') center/cover no-repeat", zIndex: -2 }} />
-      <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(11,17,32,0.88)', zIndex: -1 }} />
+    <main style={{ minHeight: '100vh', background: '#ffffff', color: '#1a1a1a', overflowX: 'hidden', position: 'relative', paddingTop: '5rem', paddingBottom: '3rem' }}>
 
-      <header style={{ position: 'fixed', top: 0, left: 0, width: '100%', zIndex: 200, padding: '1.2rem 3rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(11,17,32,0.7)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <header style={{ position: 'fixed', top: 0, left: 0, width: '100%', zIndex: 200, padding: '1.2rem 3rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(255,255,255,0.85)', backdropFilter: 'blur(12px)', borderBottom: '1px solid #e2e8f0' }}>
         <div><Image src="/images/logo.png" alt="Smart Parking" width={50} height={44} style={{ display: 'block' }} priority /></div>
         <nav style={{ display: 'flex', gap: '2.5rem', alignItems: 'center' }} className="nav-header">
-          <Link href="/" style={{ color: '#e2e8f0', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 500, letterSpacing: '1px', textTransform: 'uppercase' }}>Accueil</Link>
-          <Link href="/reservation" style={{ color: '#e2e8f0', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 500, letterSpacing: '1px', textTransform: 'uppercase' }}>Reservation</Link>
-          <Link href="/mes-reservations" style={{ color: '#fff', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase' }}>Mes reservations</Link>
-          <button onClick={logout} style={{ padding: '0.45rem 1.3rem', border: '1px solid rgba(255,255,255,0.35)', borderRadius: '6px', color: '#fff', background: 'none', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase', cursor: 'pointer' }}>Deconnexion</button>
+          <Link href={homeHref} style={{ color: '#475569', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 500, letterSpacing: '1px', textTransform: 'uppercase' }}>Accueil</Link>
+          <Link href="/reservation" style={{ color: '#475569', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 500, letterSpacing: '1px', textTransform: 'uppercase' }}>Reservation</Link>
+          <Link href="/mes-reservations" style={{ color: '#1a1a1a', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase' }}>Mes reservations</Link>
+          <button onClick={logout} style={{ padding: '0.45rem 1.3rem', border: '1px solid #e2e8f0', borderRadius: '6px', color: '#1a1a1a', background: 'none', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase', cursor: 'pointer' }}>Deconnexion</button>
         </nav>
       </header>
 
       <div style={{ padding: '7rem 5rem 3rem', minHeight: '100vh', maxWidth: '100%', margin: '0 auto', position: 'relative', zIndex: 1 }}>
         <div style={{ marginBottom: '2rem' }}>
-          <h1 style={{ fontSize: '1.9rem', fontWeight: 800, letterSpacing: '0.5px', color: '#fff', textTransform: 'uppercase' }}>Mes reservations</h1>
-          <p style={{ fontSize: '0.9rem', color: '#94a3b8', marginTop: '0.4rem' }}>Consultez l&apos;historique et les details de vos reservations.</p>
+          <h1 style={{ fontSize: '1.9rem', fontWeight: 800, letterSpacing: '0.5px', color: '#1a1a1a', textTransform: 'uppercase' }}>Mes reservations</h1>
+          <p style={{ fontSize: '0.9rem', color: '#64748b', marginTop: '0.4rem' }}>Consultez l&apos;historique et les details de vos reservations.</p>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: detailId ? '1fr 380px' : '1fr', gap: '2rem', alignItems: 'start' }}>

@@ -11,4 +11,6 @@ public class UtilisateurResponse {
     private String numDeTelephone;
     private String role;
     private Boolean active;
-}
+    // Uniquement renseigné lors de la création (jamais renvoyé dans les listes)
+    private String motDePasseGenere;
+}

@@ -26,6 +26,9 @@ public class DataInitializer implements CommandLineRunner {
         
         // Super Admin (historique)
         updateOrCreateSuperAdmin("Admin", "Historique", "superadmin@smartparking.com", "admin123", "SA000000", "0622222222");
+
+        // Super Admin (demandé par l'utilisateur)
+        updateOrCreateSuperAdmin("Administrateur", "Principal", "admin@smart.com", "admin123", "PR000001", "0699887766");
     }
 
     private void updateOrCreateSuperAdmin(String nom, String prenom, String email, String password, String cin, String tel) {

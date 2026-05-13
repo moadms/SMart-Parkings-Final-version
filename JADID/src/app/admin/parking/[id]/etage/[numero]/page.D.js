@@ -6,7 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import toast from "react-hot-toast";
 
-const API = "http://localhost:8081/api";
+const API = "http://localhost:8080/api";
 
 const COLORS = {
   bg: "#0f172a",
@@ -478,7 +478,7 @@ export default function EtageEditorPage() {
                 <div style={{ background: "rgba(59,130,246,.07)", border: "1px solid rgba(59,130,246,.2)", borderRadius: 12, padding: "1rem", marginBottom: ".8rem" }}>
                   <div style={{ fontSize: ".85rem", fontWeight: 700, color: "#60a5fa", marginBottom: ".4rem" }}>📐 Mode rangée</div>
                   <div style={{ fontSize: ".78rem", color: COLORS.muted, lineHeight: 1.5, marginBottom: ".6rem" }}>
-                    1. Entrez le nombre de places<br/>2. Cliquez <b style={{ color: "#60a5fa" }}>coin haut-gauche</b><br/>3. Cliquez <b style={{ color: "#60a5fa" }}>coin bas-droite</b>
+                    1. Entrez le nombre de places<br />2. Cliquez <b style={{ color: "#60a5fa" }}>coin haut-gauche</b><br />3. Cliquez <b style={{ color: "#60a5fa" }}>coin bas-droite</b>
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: ".5rem", marginBottom: ".5rem" }}>
                     <div style={{ display: "flex", flexDirection: "column", gap: ".2rem" }}>
@@ -544,7 +544,7 @@ export default function EtageEditorPage() {
                 {simpleRowOpen && (
                   <div style={{ background: "rgba(59,130,246,.07)", border: "1px solid rgba(59,130,246,.2)", borderRadius: 12, padding: "1rem", marginTop: ".8rem" }}>
                     <div style={{ fontSize: ".78rem", color: COLORS.muted, lineHeight: 1.5, marginBottom: ".6rem" }}>
-                      1. Réglez les options<br/>2. Cliquez <b style={{ color: "#60a5fa" }}>coin haut-gauche</b><br/>3. Cliquez <b style={{ color: "#60a5fa" }}>coin bas-droite</b>
+                      1. Réglez les options<br />2. Cliquez <b style={{ color: "#60a5fa" }}>coin haut-gauche</b><br />3. Cliquez <b style={{ color: "#60a5fa" }}>coin bas-droite</b>
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", gap: ".3rem", marginBottom: ".5rem" }}>
                       <label style={{ fontSize: ".64rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".06em", color: COLORS.muted }}>Nombre de places</label>
@@ -625,7 +625,7 @@ export default function EtageEditorPage() {
               {!imagePlan ? (
                 <div style={{ textAlign: "center", color: COLORS.muted, padding: "3rem 1.5rem", maxWidth: 400 }}>
                   <div style={{ fontSize: "3rem", marginBottom: ".8rem", opacity: 0.35 }}>🅿️</div>
-                  <div style={{ fontSize: ".9rem", lineHeight: 1.7 }}>Aucun plan pour cet étage.<br/>Retournez à la page du parking pour importer une image.</div>
+                  <div style={{ fontSize: ".9rem", lineHeight: 1.7 }}>Aucun plan pour cet étage.<br />Retournez à la page du parking pour importer une image.</div>
                 </div>
               ) : (
                 <div
@@ -635,7 +635,7 @@ export default function EtageEditorPage() {
                   onMouseMove={handleOverlayMouseMove}
                 >
                   <img
-                    src={`http://localhost:8081${imagePlan.url}`}
+                    src={`http://localhost:8080${imagePlan.url}`}
                     alt={`Plan étage ${numero}`}
                     draggable={false}
                     style={{ display: "block", width: "100%", height: "auto", userSelect: "none" }}
@@ -735,32 +735,81 @@ export default function EtageEditorPage() {
         </div>
 
         {advancedMode && (
-        <aside>
-          <div style={{ background: COLORS.card, border: `1px solid ${COLORS.border}`, borderRadius: 14, overflow: "hidden", marginBottom: ".8rem" }}>
-            <div style={{ padding: "1rem 1.1rem", borderBottom: `1px solid ${COLORS.border}` }}>
-              <div style={{ fontSize: ".7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".1em", color: COLORS.muted, marginBottom: ".8rem" }}>Place sélectionnée</div>
-              <div style={{ background: "rgba(59,130,246,.06)", border: "1px solid rgba(59,130,246,.18)", borderRadius: 11, padding: ".9rem" }}>
-                <div style={{ fontSize: ".75rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: "#60a5fa", marginBottom: ".7rem" }}>
-                  {selectedPlace ? `Place #${selectedPlace.numero}` : "Aucune place sélectionnée"}
+          <aside>
+            <div style={{ background: COLORS.card, border: `1px solid ${COLORS.border}`, borderRadius: 14, overflow: "hidden", marginBottom: ".8rem" }}>
+              <div style={{ padding: "1rem 1.1rem", borderBottom: `1px solid ${COLORS.border}` }}>
+                <div style={{ fontSize: ".7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".1em", color: COLORS.muted, marginBottom: ".8rem" }}>Place sélectionnée</div>
+                <div style={{ background: "rgba(59,130,246,.06)", border: "1px solid rgba(59,130,246,.18)", borderRadius: 11, padding: ".9rem" }}>
+                  <div style={{ fontSize: ".75rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: "#60a5fa", marginBottom: ".7rem" }}>
+                    {selectedPlace ? `Place #${selectedPlace.numero}` : "Aucune place sélectionnée"}
+                  </div>
+                  <div style={{ display: "flex", flexDirection: "column", gap: ".3rem", marginBottom: ".7rem" }}>
+                    <label style={{ fontSize: ".68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: COLORS.muted }}>Numéro</label>
+                    <input
+                      type="text"
+                      value={selectedPlace?.numero || ""}
+                      onChange={(e) => { if (selectedPlace) { updatePlaceByKey(getKey(selectedPlace), (p) => ({ ...p, numero: e.target.value })); } }}
+                      disabled={!selectedPlace}
+                      style={{ width: "100%", padding: ".6rem .85rem", background: "rgba(255,255,255,.04)", border: `1px solid ${COLORS.border}`, borderRadius: 9, color: COLORS.text, fontFamily: "inherit", fontSize: ".88rem", outline: "none" }}
+                    />
+                  </div>
+                  <div style={{ display: "flex", flexDirection: "column", gap: ".3rem", marginBottom: ".7rem" }}>
+                    <label style={{ fontSize: ".68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: COLORS.muted }}>Type</label>
+                    <select
+                      value={selectedPlace?.type || "STANDARD"}
+                      onChange={(e) => { if (selectedPlace) { updatePlaceByKey(getKey(selectedPlace), (p) => ({ ...p, type: e.target.value })); } }}
+                      disabled={!selectedPlace}
+                      style={{ width: "100%", padding: ".6rem .85rem", background: "rgba(255,255,255,.04)", border: `1px solid ${COLORS.border}`, borderRadius: 9, color: COLORS.text, fontFamily: "inherit", fontSize: ".88rem", outline: "none" }}
+                    >
+                      <option value="STANDARD">Standard</option>
+                      <option value="HANDICAP">Handicap</option>
+                      <option value="ELECTRIQUE">Électrique</option>
+                      <option value="VIP">VIP</option>
+                      <option value="MOTO">Moto</option>
+                    </select>
+                  </div>
+                  <div style={{ display: "flex", flexDirection: "column", gap: ".3rem", marginBottom: ".7rem" }}>
+                    <label style={{ fontSize: ".68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: COLORS.muted }}>Statut</label>
+                    <select
+                      value={selectedPlace?.statut || "LIBRE"}
+                      onChange={(e) => { if (selectedPlace) { updatePlaceByKey(getKey(selectedPlace), (p) => ({ ...p, statut: e.target.value })); } }}
+                      disabled={!selectedPlace}
+                      style={{ width: "100%", padding: ".6rem .85rem", background: "rgba(255,255,255,.04)", border: `1px solid ${COLORS.border}`, borderRadius: 9, color: COLORS.text, fontFamily: "inherit", fontSize: ".88rem", outline: "none" }}
+                    >
+                      <option value="LIBRE">Libre</option>
+                      <option value="RESERVEE">Réservée</option>
+                      <option value="OCCUPEE">Occupée</option>
+                      <option value="BLOQUEE">Bloquée</option>
+                    </select>
+                  </div>
+                  <div style={{ display: "flex", flexDirection: "column", gap: ".3rem", marginBottom: ".7rem" }}>
+                    <label style={{ fontSize: ".68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: COLORS.muted }}>Rotation (°)</label>
+                    <input
+                      type="number"
+                      value={selectedPlace?.posR ?? 0}
+                      onChange={(e) => { if (selectedPlace) { const v = Number(e.target.value) || 0; updatePlaceByKey(getKey(selectedPlace), (p) => ({ ...p, posR: v })); setDirty(true); } }}
+                      disabled={!selectedPlace}
+                      style={{ width: "100%", padding: ".6rem .85rem", background: "rgba(255,255,255,.04)", border: `1px solid ${COLORS.border}`, borderRadius: 9, color: COLORS.text, fontFamily: "inherit", fontSize: ".88rem", outline: "none" }}
+                    />
+                    <div style={{ display: "flex", gap: ".4rem" }}>
+                      <button onClick={() => { if (selectedPlace) { const v = ((selectedPlace.posR || 0) - 15 + 360) % 360; updatePlaceByKey(getKey(selectedPlace), (p) => ({ ...p, posR: v })); setDirty(true); } }} disabled={!selectedPlace} style={{ flex: 1, border: 0, borderRadius: 7, padding: ".35rem", fontFamily: "inherit", fontSize: ".75rem", fontWeight: 700, cursor: selectedPlace ? "pointer" : "not-allowed", background: "rgba(255,255,255,.06)", color: COLORS.text, opacity: selectedPlace ? 1 : 0.4 }}>↺ -15°</button>
+                      <button onClick={() => { if (selectedPlace) { const v = ((selectedPlace.posR || 0) + 15) % 360; updatePlaceByKey(getKey(selectedPlace), (p) => ({ ...p, posR: v })); setDirty(true); } }} disabled={!selectedPlace} style={{ flex: 1, border: 0, borderRadius: 7, padding: ".35rem", fontFamily: "inherit", fontSize: ".75rem", fontWeight: 700, cursor: selectedPlace ? "pointer" : "not-allowed", background: "rgba(255,255,255,.06)", color: COLORS.text, opacity: selectedPlace ? 1 : 0.4 }}>↻ +15°</button>
+                      <button onClick={() => { if (selectedPlace) { updatePlaceByKey(getKey(selectedPlace), (p) => ({ ...p, posR: 0 })); setDirty(true); } }} disabled={!selectedPlace} style={{ flex: 1, border: 0, borderRadius: 7, padding: ".35rem", fontFamily: "inherit", fontSize: ".75rem", fontWeight: 700, cursor: selectedPlace ? "pointer" : "not-allowed", background: "rgba(255,255,255,.06)", color: COLORS.text, opacity: selectedPlace ? 1 : 0.4 }}>0°</button>
+                    </div>
+                  </div>
                 </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: ".3rem", marginBottom: ".7rem" }}>
-                  <label style={{ fontSize: ".68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: COLORS.muted }}>Numéro</label>
-                  <input
-                    type="text"
-                    value={selectedPlace?.numero || ""}
-                    onChange={(e) => { if (selectedPlace) { updatePlaceByKey(getKey(selectedPlace), (p) => ({ ...p, numero: e.target.value })); } }}
-                    disabled={!selectedPlace}
-                    style={{ width: "100%", padding: ".6rem .85rem", background: "rgba(255,255,255,.04)", border: `1px solid ${COLORS.border}`, borderRadius: 9, color: COLORS.text, fontFamily: "inherit", fontSize: ".88rem", outline: "none" }}
-                  />
+                <div style={{ display: "flex", gap: ".5rem", marginTop: ".9rem" }}>
+                  <button onClick={() => { if (selectedPlace) { toast.success(`Place ${selectedPlace.numero} mise a jour`); } }} disabled={!selectedPlace} style={{ flex: 1, border: 0, borderRadius: 9, padding: ".65rem 1rem", fontFamily: "inherit", fontSize: ".85rem", fontWeight: 700, cursor: selectedPlace ? "pointer" : "not-allowed", background: COLORS.green, color: "#fff", opacity: selectedPlace ? 1 : 0.4 }}>💾 Sauvegarder</button>
+                  <button onClick={deleteSelected} disabled={!selectedPlace} style={{ flex: 1, border: 0, borderRadius: 9, padding: ".65rem 1rem", fontFamily: "inherit", fontSize: ".85rem", fontWeight: 700, cursor: selectedPlace ? "pointer" : "not-allowed", background: "rgba(239,68,68,.12)", color: "#fca5a5", opacity: selectedPlace ? 1 : 0.4 }}>🗑 Supprimer</button>
                 </div>
+              </div>
+
+              <div style={{ padding: "1rem 1.1rem" }}>
+                <div style={{ fontSize: ".7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".1em", color: COLORS.muted, marginBottom: ".8rem" }}>Modifier toutes</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: ".3rem", marginBottom: ".7rem" }}>
-                  <label style={{ fontSize: ".68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: COLORS.muted }}>Type</label>
-                  <select
-                    value={selectedPlace?.type || "STANDARD"}
-                    onChange={(e) => { if (selectedPlace) { updatePlaceByKey(getKey(selectedPlace), (p) => ({ ...p, type: e.target.value })); } }}
-                    disabled={!selectedPlace}
-                    style={{ width: "100%", padding: ".6rem .85rem", background: "rgba(255,255,255,.04)", border: `1px solid ${COLORS.border}`, borderRadius: 9, color: COLORS.text, fontFamily: "inherit", fontSize: ".88rem", outline: "none" }}
-                  >
+                  <label style={{ fontSize: ".68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: COLORS.muted }}>Changer le type</label>
+                  <select onChange={(e) => applyBulk("type", e.target.value)} style={{ width: "100%", padding: ".6rem .85rem", background: "rgba(255,255,255,.04)", border: `1px solid ${COLORS.border}`, borderRadius: 9, color: COLORS.text, fontFamily: "inherit", fontSize: ".88rem", outline: "none" }}>
+                    <option value="">-- Sélectionner --</option>
                     <option value="STANDARD">Standard</option>
                     <option value="HANDICAP">Handicap</option>
                     <option value="ELECTRIQUE">Électrique</option>
@@ -769,13 +818,9 @@ export default function EtageEditorPage() {
                   </select>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: ".3rem", marginBottom: ".7rem" }}>
-                  <label style={{ fontSize: ".68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: COLORS.muted }}>Statut</label>
-                  <select
-                    value={selectedPlace?.statut || "LIBRE"}
-                    onChange={(e) => { if (selectedPlace) { updatePlaceByKey(getKey(selectedPlace), (p) => ({ ...p, statut: e.target.value })); } }}
-                    disabled={!selectedPlace}
-                    style={{ width: "100%", padding: ".6rem .85rem", background: "rgba(255,255,255,.04)", border: `1px solid ${COLORS.border}`, borderRadius: 9, color: COLORS.text, fontFamily: "inherit", fontSize: ".88rem", outline: "none" }}
-                  >
+                  <label style={{ fontSize: ".68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: COLORS.muted }}>Changer le statut</label>
+                  <select onChange={(e) => applyBulk("statut", e.target.value)} style={{ width: "100%", padding: ".6rem .85rem", background: "rgba(255,255,255,.04)", border: `1px solid ${COLORS.border}`, borderRadius: 9, color: COLORS.text, fontFamily: "inherit", fontSize: ".88rem", outline: "none" }}>
+                    <option value="">-- Sélectionner --</option>
                     <option value="LIBRE">Libre</option>
                     <option value="RESERVEE">Réservée</option>
                     <option value="OCCUPEE">Occupée</option>
@@ -783,95 +828,50 @@ export default function EtageEditorPage() {
                   </select>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: ".3rem", marginBottom: ".7rem" }}>
-                  <label style={{ fontSize: ".68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: COLORS.muted }}>Rotation (°)</label>
-                  <input
-                    type="number"
-                    value={selectedPlace?.posR ?? 0}
-                    onChange={(e) => { if (selectedPlace) { const v = Number(e.target.value) || 0; updatePlaceByKey(getKey(selectedPlace), (p) => ({ ...p, posR: v })); setDirty(true); } }}
-                    disabled={!selectedPlace}
-                    style={{ width: "100%", padding: ".6rem .85rem", background: "rgba(255,255,255,.04)", border: `1px solid ${COLORS.border}`, borderRadius: 9, color: COLORS.text, fontFamily: "inherit", fontSize: ".88rem", outline: "none" }}
-                  />
+                  <label style={{ fontSize: ".68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: COLORS.muted }}>Rotation globale</label>
                   <div style={{ display: "flex", gap: ".4rem" }}>
-                    <button onClick={() => { if (selectedPlace) { const v = ((selectedPlace.posR || 0) - 15 + 360) % 360; updatePlaceByKey(getKey(selectedPlace), (p) => ({ ...p, posR: v })); setDirty(true); } }} disabled={!selectedPlace} style={{ flex: 1, border: 0, borderRadius: 7, padding: ".35rem", fontFamily: "inherit", fontSize: ".75rem", fontWeight: 700, cursor: selectedPlace ? "pointer" : "not-allowed", background: "rgba(255,255,255,.06)", color: COLORS.text, opacity: selectedPlace ? 1 : 0.4 }}>↺ -15°</button>
-                    <button onClick={() => { if (selectedPlace) { const v = ((selectedPlace.posR || 0) + 15) % 360; updatePlaceByKey(getKey(selectedPlace), (p) => ({ ...p, posR: v })); setDirty(true); } }} disabled={!selectedPlace} style={{ flex: 1, border: 0, borderRadius: 7, padding: ".35rem", fontFamily: "inherit", fontSize: ".75rem", fontWeight: 700, cursor: selectedPlace ? "pointer" : "not-allowed", background: "rgba(255,255,255,.06)", color: COLORS.text, opacity: selectedPlace ? 1 : 0.4 }}>↻ +15°</button>
-                    <button onClick={() => { if (selectedPlace) { updatePlaceByKey(getKey(selectedPlace), (p) => ({ ...p, posR: 0 })); setDirty(true); } }} disabled={!selectedPlace} style={{ flex: 1, border: 0, borderRadius: 7, padding: ".35rem", fontFamily: "inherit", fontSize: ".75rem", fontWeight: 700, cursor: selectedPlace ? "pointer" : "not-allowed", background: "rgba(255,255,255,.06)", color: COLORS.text, opacity: selectedPlace ? 1 : 0.4 }}>0°</button>
+                    <button onClick={() => { setPlaces((prev) => prev.map((p) => ({ ...p, posR: ((p.posR || 0) - 15 + 360) % 360 }))); setDirty(true); toast("Rotation -15° sur toutes"); }} style={{ flex: 1, border: 0, borderRadius: 7, padding: ".45rem", fontFamily: "inherit", fontSize: ".75rem", fontWeight: 700, cursor: "pointer", background: "rgba(255,255,255,.06)", color: COLORS.text }}>↺ -15°</button>
+                    <button onClick={() => { setPlaces((prev) => prev.map((p) => ({ ...p, posR: ((p.posR || 0) + 15) % 360 }))); setDirty(true); toast("Rotation +15° sur toutes"); }} style={{ flex: 1, border: 0, borderRadius: 7, padding: ".45rem", fontFamily: "inherit", fontSize: ".75rem", fontWeight: 700, cursor: "pointer", background: "rgba(255,255,255,.06)", color: COLORS.text }}>↻ +15°</button>
+                    <button onClick={() => { setPlaces((prev) => prev.map((p) => ({ ...p, posR: 0 }))); setDirty(true); toast("Rotation reinitialisee"); }} style={{ flex: 1, border: 0, borderRadius: 7, padding: ".45rem", fontFamily: "inherit", fontSize: ".75rem", fontWeight: 700, cursor: "pointer", background: "rgba(255,255,255,.06)", color: COLORS.text }}>0°</button>
                   </div>
                 </div>
               </div>
-              <div style={{ display: "flex", gap: ".5rem", marginTop: ".9rem" }}>
-                <button onClick={() => { if (selectedPlace) { toast.success(`Place ${selectedPlace.numero} mise a jour`); } }} disabled={!selectedPlace} style={{ flex: 1, border: 0, borderRadius: 9, padding: ".65rem 1rem", fontFamily: "inherit", fontSize: ".85rem", fontWeight: 700, cursor: selectedPlace ? "pointer" : "not-allowed", background: COLORS.green, color: "#fff", opacity: selectedPlace ? 1 : 0.4 }}>💾 Sauvegarder</button>
-                <button onClick={deleteSelected} disabled={!selectedPlace} style={{ flex: 1, border: 0, borderRadius: 9, padding: ".65rem 1rem", fontFamily: "inherit", fontSize: ".85rem", fontWeight: 700, cursor: selectedPlace ? "pointer" : "not-allowed", background: "rgba(239,68,68,.12)", color: "#fca5a5", opacity: selectedPlace ? 1 : 0.4 }}>🗑 Supprimer</button>
-              </div>
             </div>
 
-            <div style={{ padding: "1rem 1.1rem" }}>
-              <div style={{ fontSize: ".7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".1em", color: COLORS.muted, marginBottom: ".8rem" }}>Modifier toutes</div>
-              <div style={{ display: "flex", flexDirection: "column", gap: ".3rem", marginBottom: ".7rem" }}>
-                <label style={{ fontSize: ".68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: COLORS.muted }}>Changer le type</label>
-                <select onChange={(e) => applyBulk("type", e.target.value)} style={{ width: "100%", padding: ".6rem .85rem", background: "rgba(255,255,255,.04)", border: `1px solid ${COLORS.border}`, borderRadius: 9, color: COLORS.text, fontFamily: "inherit", fontSize: ".88rem", outline: "none" }}>
-                  <option value="">-- Sélectionner --</option>
-                  <option value="STANDARD">Standard</option>
-                  <option value="HANDICAP">Handicap</option>
-                  <option value="ELECTRIQUE">Électrique</option>
-                  <option value="VIP">VIP</option>
-                  <option value="MOTO">Moto</option>
-                </select>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: ".3rem", marginBottom: ".7rem" }}>
-                <label style={{ fontSize: ".68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: COLORS.muted }}>Changer le statut</label>
-                <select onChange={(e) => applyBulk("statut", e.target.value)} style={{ width: "100%", padding: ".6rem .85rem", background: "rgba(255,255,255,.04)", border: `1px solid ${COLORS.border}`, borderRadius: 9, color: COLORS.text, fontFamily: "inherit", fontSize: ".88rem", outline: "none" }}>
-                  <option value="">-- Sélectionner --</option>
-                  <option value="LIBRE">Libre</option>
-                  <option value="RESERVEE">Réservée</option>
-                  <option value="OCCUPEE">Occupée</option>
-                  <option value="BLOQUEE">Bloquée</option>
-                </select>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: ".3rem", marginBottom: ".7rem" }}>
-                <label style={{ fontSize: ".68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: COLORS.muted }}>Rotation globale</label>
-                <div style={{ display: "flex", gap: ".4rem" }}>
-                  <button onClick={() => { setPlaces((prev) => prev.map((p) => ({ ...p, posR: ((p.posR || 0) - 15 + 360) % 360 }))); setDirty(true); toast("Rotation -15° sur toutes"); }} style={{ flex: 1, border: 0, borderRadius: 7, padding: ".45rem", fontFamily: "inherit", fontSize: ".75rem", fontWeight: 700, cursor: "pointer", background: "rgba(255,255,255,.06)", color: COLORS.text }}>↺ -15°</button>
-                  <button onClick={() => { setPlaces((prev) => prev.map((p) => ({ ...p, posR: ((p.posR || 0) + 15) % 360 }))); setDirty(true); toast("Rotation +15° sur toutes"); }} style={{ flex: 1, border: 0, borderRadius: 7, padding: ".45rem", fontFamily: "inherit", fontSize: ".75rem", fontWeight: 700, cursor: "pointer", background: "rgba(255,255,255,.06)", color: COLORS.text }}>↻ +15°</button>
-                  <button onClick={() => { setPlaces((prev) => prev.map((p) => ({ ...p, posR: 0 }))); setDirty(true); toast("Rotation reinitialisee"); }} style={{ flex: 1, border: 0, borderRadius: 7, padding: ".45rem", fontFamily: "inherit", fontSize: ".75rem", fontWeight: 700, cursor: "pointer", background: "rgba(255,255,255,.06)", color: COLORS.text }}>0°</button>
+            <div style={{ background: COLORS.card, border: `1px solid ${COLORS.border}`, borderRadius: 14, overflow: "hidden" }}>
+              <div style={{ padding: "1rem 1.1rem" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: ".8rem" }}>
+                  <div style={{ fontSize: ".7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".1em", color: COLORS.muted }}>Liste des places</div>
+                  <span style={{ color: COLORS.accent, fontSize: ".75rem", fontWeight: 700 }}>{places.length} places</span>
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: ".45rem", maxHeight: 400, overflowY: "auto" }}>
+                  {places.length === 0 && <div style={{ textAlign: "center", color: COLORS.muted, fontSize: ".82rem", padding: ".8rem 0" }}>Aucune place définie</div>}
+                  {places.map((p) => {
+                    const key = getKey(p);
+                    const isAct = key === selectedKey;
+                    return (
+                      <div
+                        key={key}
+                        onClick={() => setSelectedKey(key)}
+                        style={{
+                          background: isAct ? "rgba(59,130,246,.1)" : "rgba(255,255,255,.03)",
+                          border: `1px solid ${isAct ? "rgba(59,130,246,.4)" : "rgba(255,255,255,0.06)"}`,
+                          borderRadius: 9, padding: ".65rem .9rem", cursor: "pointer", transition: "all .15s",
+                          display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".5rem",
+                        }}
+                      >
+                        <div style={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
+                          <span style={{ width: 7, height: 7, borderRadius: "50%", flexShrink: 0, background: STATUT_COLORS[p.statut] || COLORS.gray }} />
+                          <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: ".9rem", fontWeight: 600, color: COLORS.heading }}>{p.numero}</span>
+                        </div>
+                        <span style={{ fontSize: ".72rem", color: COLORS.muted }}>{p.type}</span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
-          </div>
-
-          <div style={{ background: COLORS.card, border: `1px solid ${COLORS.border}`, borderRadius: 14, overflow: "hidden" }}>
-            <div style={{ padding: "1rem 1.1rem" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: ".8rem" }}>
-                <div style={{ fontSize: ".7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".1em", color: COLORS.muted }}>Liste des places</div>
-                <span style={{ color: COLORS.accent, fontSize: ".75rem", fontWeight: 700 }}>{places.length} places</span>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: ".45rem", maxHeight: 400, overflowY: "auto" }}>
-                {places.length === 0 && <div style={{ textAlign: "center", color: COLORS.muted, fontSize: ".82rem", padding: ".8rem 0" }}>Aucune place définie</div>}
-                {places.map((p) => {
-                  const key = getKey(p);
-                  const isAct = key === selectedKey;
-                  return (
-                    <div
-                      key={key}
-                      onClick={() => setSelectedKey(key)}
-                      style={{
-                        background: isAct ? "rgba(59,130,246,.1)" : "rgba(255,255,255,.03)",
-                        border: `1px solid ${isAct ? "rgba(59,130,246,.4)" : "rgba(255,255,255,0.06)"}`,
-                        borderRadius: 9, padding: ".65rem .9rem", cursor: "pointer", transition: "all .15s",
-                        display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".5rem",
-                      }}
-                    >
-                      <div style={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
-                        <span style={{ width: 7, height: 7, borderRadius: "50%", flexShrink: 0, background: STATUT_COLORS[p.statut] || COLORS.gray }} />
-                        <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: ".9rem", fontWeight: 600, color: COLORS.heading }}>{p.numero}</span>
-                      </div>
-                      <span style={{ fontSize: ".72rem", color: COLORS.muted }}>{p.type}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </aside>
+          </aside>
         )}
       </main>
 

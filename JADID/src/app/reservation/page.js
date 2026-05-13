@@ -8,8 +8,8 @@ import { useAuth } from '@/hooks/useAuth';
 import api from '@/services/api';
 import synchronisationService from '@/services/synchronisation';
 
-const TL = { standard:'Standard', handicap:'Handicap', electrique:'Electrique (borne)', vip:'VIP', moto:'Moto' };
-const PR = { standard:15, handicap:12, electrique:20, vip:30, moto:10 };
+const TL = { standard: 'Standard', handicap: 'Handicap', electrique: 'Electrique (borne)', vip: 'VIP', moto: 'Moto' };
+const PR = { standard: 15, handicap: 12, electrique: 20, vip: 30, moto: 10 };
 
 export default function ReservationPage() {
   const { user, logout } = useAuth();
@@ -32,36 +32,46 @@ export default function ReservationPage() {
     }
   }, []);
 
-  const [step,setStep] = useState(1);
-  const [search,setSearch] = useState('');
-  const [parking,setParking] = useState(null);
-  const [niveau,setNiveau] = useState(null);
-  const [pName,setPName] = useState('');
-  const [fName,setFName] = useState('');
-  const [places,setPlaces] = useState([]);
-  const [allPlaces,setAllPlaces] = useState([]);
-  const [selId,setSelId] = useState(null);
-  const [bgUrl,setBgUrl] = useState('');
-  const [dateF,setDateF] = useState('');
-  const [timeF,setTimeF] = useState('09:00');
-  const [modal,setModal] = useState(false);
-  const [success,setSuccess] = useState(false);
-  const [ticket,setTicket] = useState(null);
+  const [step, setStep] = useState(1);
+  const [search, setSearch] = useState('');
+  const [parking, setParking] = useState(null);
+  const [niveau, setNiveau] = useState(null);
+  const [pName, setPName] = useState('');
+  const [fName, setFName] = useState('');
+  const [places, setPlaces] = useState([]);
+  const [allPlaces, setAllPlaces] = useState([]);
+  const [selId, setSelId] = useState(null);
+  const [bgUrl, setBgUrl] = useState('');
+  const [dateF, setDateF] = useState('');
+  const [timeF, setTimeF] = useState('09:00');
+  const [modal, setModal] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [ticket, setTicket] = useState(null);
 
   // API states
-  const [parkings,setParkings] = useState([]);
-  const [parkingsLoading,setParkingsLoading] = useState(true);
-  const [placesLoading,setPlacesLoading] = useState(false);
-  const [vehicles,setVehicles] = useState([]);
-  const [selectedVehicleId,setSelectedVehicleId] = useState('');
-  const [duration,setDuration] = useState(1);
-  const [tarifs,setTarifs] = useState([]);
-  const [showAddVehicle,setShowAddVehicle] = useState(false);
-  const [newMatricule,setNewMatricule] = useState('');
-  const [newVehiculeType,setNewVehiculeType] = useState('STANDARD');
+  const [parkings, setParkings] = useState([]);
+  const [parkingsLoading, setParkingsLoading] = useState(true);
+  const [placesLoading, setPlacesLoading] = useState(false);
+  const [vehicles, setVehicles] = useState([]);
+  const [selectedVehicleId, setSelectedVehicleId] = useState('');
+  const [duration, setDuration] = useState(1);
+  const [tarifs, setTarifs] = useState([]);
+  const [showAddVehicle, setShowAddVehicle] = useState(false);
+  const [newMatricule, setNewMatricule] = useState('');
+  const [newVehiculeType, setNewVehiculeType] = useState('STANDARD');
+
+  const [homeHref, setHomeHref] = useState('/');
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const role = localStorage.getItem('role');
+      if (role === 'SUPER_ADMIN') setHomeHref('/superadmin/dashboard');
+      else if (role === 'ADMIN_PARKING') setHomeHref('/admin/dashboard');
+      else if (role) setHomeHref('/reservation');
+    }
+  }, []);
 
   useEffect(() => {
-    setDateF(new Date().toISOString().slice(0,10));
+    setDateF(new Date().toISOString().slice(0, 10));
     setBgUrl('');
     loadParkings();
     if (conducteurId) loadVehicles();
@@ -71,8 +81,8 @@ export default function ReservationPage() {
     if (!u) return '';
     if (typeof u !== 'string') return '';
     if (u.startsWith('http://') || u.startsWith('https://')) return u;
-    if (u.startsWith('/')) return `http://localhost:8081${u}`;
-    return `http://localhost:8081/${u}`;
+    if (u.startsWith('/')) return `http://localhost:8080${u}`;
+    return `http://localhost:8080/${u}`;
   };
 
   const loadBgForPlanAndEtage = async (planId, etage) => {
@@ -122,8 +132,8 @@ export default function ReservationPage() {
         number: p.numero,
         type: (p.type || '').toLowerCase(),
         status: (p.statut || '').toUpperCase() === 'LIBRE' ? 'libre' :
-                (p.statut || '').toUpperCase() === 'OCCUPEE' ? 'occupee' :
-                (p.statut || '').toUpperCase() === 'RESERVEE' ? 'reservee' : 'bloquee',
+          (p.statut || '').toUpperCase() === 'OCCUPEE' ? 'occupee' :
+            (p.statut || '').toUpperCase() === 'RESERVEE' ? 'reservee' : 'bloquee',
         x: p.posX,
         y: p.posY,
         w: p.posW,
@@ -210,14 +220,14 @@ export default function ReservationPage() {
 
   const sv = (pk) => { setParking(pk); setPName(pk.nom); setStep(2); loadPlacesForParking(pk.id); loadTarifs(pk.id); };
   const gv = () => { setParking(null); setNiveau(null); setSelId(null); setStep(1); setSearch(''); setAllPlaces([]); setPlaces([]); };
-  const sn = async (n) => { 
+  const sn = async (n) => {
     const filteredPlaces = allPlaces.filter(p => p.numeroEtage === n.num);
     console.log('Niveau sélectionné:', n);
     console.log('Places filtrées pour ce niveau:', filteredPlaces);
-    setNiveau(n); 
-    setFName(n.label); 
-    setStep(3); 
-    setPlaces(filteredPlaces); 
+    setNiveau(n);
+    setFName(n.label);
+    setStep(3);
+    setPlaces(filteredPlaces);
     setSelId(null);
     if (parking?.planId != null) {
       const url = await loadBgForPlanAndEtage(parking.planId, n.num);
@@ -277,7 +287,7 @@ export default function ReservationPage() {
       };
 
       const data = await synchronisationService.creerReservationSynchronisee(reservationData);
-      
+
       setPlaces(prev => prev.map(p => p.id === selId ? { ...p, status: 'reservee' } : p));
       setAllPlaces(prev => prev.map(p => p.id === selId ? { ...p, status: 'reservee' } : p));
       const t = {
@@ -312,36 +322,34 @@ export default function ReservationPage() {
   const steps = [{ n: 1, l: 'Parking' }, { n: 2, l: 'Niveau' }, { n: 3, l: 'Plan' }];
 
   return (
-    <main style={{ minHeight: '100vh', color: '#fff', overflowX: 'hidden', position: 'relative', paddingTop: '5rem', paddingBottom: '3rem' }}>
-      <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: "url('/images/hero-illustration.png') center/cover no-repeat", zIndex: -2 }} />
-      <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(11,17,32,0.88)', zIndex: -1 }} />
+    <main style={{ minHeight: '100vh', background: '#ffffff', color: '#1a1a1a', overflowX: 'hidden', position: 'relative', paddingTop: '5rem', paddingBottom: '3rem' }}>
 
-      <header style={{ position: 'fixed', top: 0, left: 0, width: '100%', zIndex: 200, padding: '1.2rem 3rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(11,17,32,0.7)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <header style={{ position: 'fixed', top: 0, left: 0, width: '100%', zIndex: 200, padding: '1.2rem 3rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(255,255,255,0.85)', backdropFilter: 'blur(12px)', borderBottom: '1px solid #e2e8f0' }}>
         <div><Image src="/images/logo.png" alt="Smart Parking" width={50} height={44} style={{ display: 'block' }} priority /></div>
         <nav style={{ display: 'flex', gap: '2.5rem', alignItems: 'center' }} className="nav-header">
-          <Link href="/" style={{ color: '#e2e8f0', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 500, letterSpacing: '1px', textTransform: 'uppercase' }}>Accueil</Link>
-          <Link href="/reservation" style={{ color: '#fff', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase' }}>Reservation</Link>
-          <Link href="/mes-reservations" style={{ color: '#e2e8f0', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 500, letterSpacing: '1px', textTransform: 'uppercase' }}>Mes reservations</Link>
-          <button onClick={logout} style={{ padding: '0.45rem 1.3rem', border: '1px solid rgba(255,255,255,0.35)', borderRadius: '6px', color: '#fff', background: 'none', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase', cursor: 'pointer' }}>Deconnexion</button>
+          <Link href={homeHref} style={{ color: '#475569', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 500, letterSpacing: '1px', textTransform: 'uppercase' }}>Accueil</Link>
+          <Link href="/reservation" style={{ color: '#1a1a1a', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase' }}>Reservation</Link>
+          <Link href="/mes-reservations" style={{ color: '#475569', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 500, letterSpacing: '1px', textTransform: 'uppercase' }}>Mes reservations</Link>
+          <button onClick={logout} style={{ padding: '0.45rem 1.3rem', border: '1px solid #e2e8f0', borderRadius: '6px', color: '#1a1a1a', background: 'none', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase', cursor: 'pointer' }}>Deconnexion</button>
         </nav>
       </header>
 
       <div style={{ padding: '7rem 5rem 3rem', minHeight: '100vh', maxWidth: '100%', margin: '0 auto', position: 'relative', zIndex: 1 }}>
 
         {!success && <div style={{ marginBottom: '2rem' }}>
-          <h1 style={{ fontSize: '1.9rem', fontWeight: 800, letterSpacing: '0.5px', color: '#fff', textTransform: 'uppercase' }}>Reserver une place</h1>
-          <p style={{ fontSize: '0.9rem', color: '#94a3b8', marginTop: '0.4rem' }}>Choisissez votre parking, votre etage et votre place pour reserver.</p>
+          <h1 style={{ fontSize: '1.9rem', fontWeight: 800, letterSpacing: '0.5px', color: '#1a1a1a', textTransform: 'uppercase' }}>Reserver une place</h1>
+          <p style={{ fontSize: '0.9rem', color: '#64748b', marginTop: '0.4rem' }}>Choisissez votre parking, votre etage et votre place pour reserver.</p>
         </div>}
 
-        {!success && <div style={{ display: 'flex', alignItems: 'center', gap: 0, marginBottom: '2.5rem', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '0.7rem 1.5rem', width: 'fit-content' }} className="steps-bar">
+        {!success && <div style={{ display: 'flex', alignItems: 'center', gap: 0, marginBottom: '2.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '0.7rem 1.5rem', width: 'fit-content' }} className="steps-bar">
           {steps.map((s, i) => <div key={s.n} style={{ display: 'flex', alignItems: 'center' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', padding: '0.4rem 0.9rem', borderRadius: '8px', transition: 'all 0.3s', cursor: 'default', background: step === s.n ? 'rgba(59,130,246,0.15)' : 'transparent' }}>
-              <div style={{ width: '26px', height: '26px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.72rem', fontWeight: 700, flexShrink: 0, background: step > s.n ? '#10b981' : step === s.n ? '#3b82f6' : 'rgba(255,255,255,0.1)', color: step >= s.n ? '#fff' : '#94a3b8', border: step >= s.n ? '1.5px solid ' + (step > s.n ? '#10b981' : '#3b82f6') : '1.5px solid rgba(255,255,255,0.15)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', padding: '0.4rem 0.9rem', borderRadius: '8px', transition: 'all 0.3s', cursor: 'default', background: step === s.n ? 'rgba(59,130,246,0.1)' : 'transparent' }}>
+              <div style={{ width: '26px', height: '26px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.72rem', fontWeight: 700, flexShrink: 0, background: step > s.n ? '#10b981' : step === s.n ? '#3b82f6' : '#f1f5f9', color: step >= s.n ? '#fff' : '#94a3b8', border: step >= s.n ? '1.5px solid ' + (step > s.n ? '#10b981' : '#3b82f6') : '1.5px solid #e2e8f0' }}>
                 {step > s.n ? '✓' : s.n}
               </div>
-              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: step > s.n ? '#6ee7b7' : step === s.n ? '#e2e8f0' : '#64748b', whiteSpace: 'nowrap' }}>{s.l}</span>
+              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: step > s.n ? '#10b981' : step === s.n ? '#1a1a1a' : '#94a3b8', whiteSpace: 'nowrap' }}>{s.l}</span>
             </div>
-            {i < steps.length - 1 && <span style={{ color: 'rgba(255,255,255,0.2)', fontSize: '0.9rem', margin: '0 0.2rem' }}>›</span>}
+            {i < steps.length - 1 && <span style={{ color: '#e2e8f0', fontSize: '0.9rem', margin: '0 0.2rem' }}>›</span>}
           </div>)}
         </div>}
 
@@ -438,7 +446,7 @@ export default function ReservationPage() {
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', minHeight: '560px' }} className="plan-layout">
-              <div style={{ background: '#030712', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem', overflow: 'auto', minHeight: '560px', borderRight: '1px solid #e2e8f0', position: 'relative' }}>
+              <div style={{ background: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem', overflow: 'auto', minHeight: '560px', borderRight: '1px solid #e2e8f0', position: 'relative' }}>
                 {console.log('Rendu du plan - places:', places, 'bgUrl:', bgUrl)}
                 {!bgUrl && places.length === 0 && (
                   <div style={{ textAlign: 'center', color: '#64748b' }}>
@@ -448,7 +456,7 @@ export default function ReservationPage() {
                   </div>
                 )}
                 {!bgUrl && places.length > 0 && (
-                  <div style={{ position: 'relative', maxWidth: '100%', width: '100%', aspectRatio: '16/9', background: '#0f172a', borderRadius: '10px', overflow: 'hidden', display: 'inline-block' }}>
+                  <div style={{ position: 'relative', maxWidth: '100%', width: '100%', aspectRatio: '16/9', background: '#ffffff', borderRadius: '10px', overflow: 'hidden', display: 'inline-block', boxShadow: '0 4px 20px rgba(0,0,0,0.05)' }}>
                     <div style={{ position: 'absolute', inset: 0 }}>
                       {places.map(p => {
                         const isSelected = p.id === selId;

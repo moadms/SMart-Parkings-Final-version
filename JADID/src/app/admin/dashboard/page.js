@@ -6,6 +6,12 @@ import Image from 'next/image';
 import { useAuth } from '@/hooks/useAuth';
 import api from '@/services/api';
 import toast from 'react-hot-toast';
+import {
+  ResponsiveContainer,
+  PieChart, Pie, Cell,
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
+  AreaChart, Area
+} from 'recharts';
 
 /* ─── Icons ─────────────────────────────────────────── */
 function IconParking({ size = 20 }) {
@@ -107,6 +113,28 @@ export default function AdminParkingDashboard() {
     }
   }, []);
 
+  const [mounted, setMounted] = useState(false);
+  const [sidebarStats, setSidebarStats] = useState({ count: 0, occupancy: 0, parkings: [] });
+
+  useEffect(() => {
+    setMounted(true);
+    const loadSidebar = async () => {
+      try {
+        const adminId = getAdminId();
+        const res = await api.get('/parkings/mes-parkings', { params: { adminId } });
+        const ps = Array.isArray(res.data) ? res.data : [];
+        const total = ps.reduce((s, x) => s + (x.capaciteTotale || 0), 0);
+        const free = ps.reduce((s, x) => s + (x.nbPlacesDisponibles || 0), 0);
+        setSidebarStats({
+          parkings: ps,
+          count: ps.length,
+          occupancy: total > 0 ? Math.round(((total - free) / total) * 100) : 0
+        });
+      } catch { }
+    };
+    loadSidebar();
+  }, []);
+
   const tabs = [
     { key: 'parkings', label: 'Mes Parkings', icon: IconParking },
     { key: 'reservations', label: 'Reservations', icon: IconCalendar },
@@ -114,28 +142,47 @@ export default function AdminParkingDashboard() {
   ];
 
   return (
-    <main style={{ minHeight: '100vh', color: '#fff', position: 'relative', fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif' }}>
-      <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: "url('/images/hero-illustration.png') center/cover no-repeat", zIndex: -2 }} />
-      <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(11,17,32,0.88)', zIndex: -1 }} />
-
-      <GlobalStyles />
+    <main style={{ minHeight: '100vh', color: '#1a1a1a', position: 'relative', fontFamily: 'Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif', background: '#f5f5f0' }}>
 
       <div style={{ display: 'flex', minHeight: '100vh' }}>
-        <aside style={{ width: '260px', flexShrink: 0, background: 'rgba(15,23,42,0.88)', backdropFilter: 'blur(16px)', borderRight: '1px solid rgba(255,255,255,0.06)', padding: '1.25rem 1rem', position: 'sticky', top: 0, height: '100vh' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.6rem 0.75rem', marginBottom: '1.25rem' }}>
-            <Image src="/images/logo.png" alt="Smart Parking" width={36} height={32} priority />
+        {/* ─── Sidebar Noir Élégant ─────────────────────── */}
+        <aside style={{
+          width: '230px',
+          flexShrink: 0,
+          background: '#1a1a1a',
+          padding: '2rem 1.25rem',
+          position: 'sticky',
+          top: 0,
+          height: '100vh',
+          display: 'flex',
+          flexDirection: 'column'
+        }}>
+          {/* Logo */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0 0.75rem', marginBottom: '2.5rem' }}>
+            <Image
+              src="/images/logo.png"
+              alt="Smart Parking"
+              width={40}
+              height={35}
+              priority
+              style={{ objectFit: 'contain' }}
+            />
             <div>
-              <div style={{ fontWeight: 800, fontSize: '0.98rem', color: '#f8fafc', lineHeight: 1.1 }}>Smart Parking</div>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '0.15rem' }}>Admin dashboard</div>
+              <div style={{ fontWeight: 700, fontSize: '1rem', color: '#ffffff', lineHeight: 1.2 }}>Smart Parking</div>
+              <div style={{ fontSize: '0.75rem', color: '#6b7280', marginTop: '0.1rem' }}>Admin Parking</div>
             </div>
           </div>
 
-          <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.08em', padding: '0 0.75rem', marginBottom: '0.6rem' }}>Menu</div>
-
-          <div style={{ display: 'grid', gap: '0.35rem' }}>
+          {/* Menu */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', flex: 1 }}>
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.key;
+
+              let badge = null;
+              if (tab.key === 'parkings') badge = sidebarStats.count;
+              if (tab.key === 'stats') badge = `${sidebarStats.occupancy}%`;
+
               return (
                 <button
                   key={tab.key}
@@ -144,78 +191,137 @@ export default function AdminParkingDashboard() {
                     width: '100%',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '0.65rem',
-                    padding: '0.65rem 0.75rem',
-                    borderRadius: '10px',
-                    border: '1px solid ' + (active ? 'rgba(59,130,246,0.35)' : 'transparent'),
-                    background: active ? 'rgba(59,130,246,0.14)' : 'transparent',
-                    color: active ? '#e2e8f0' : '#94a3b8',
+                    justifyContent: 'space-between',
+                    padding: '1rem',
+                    borderRadius: '20px',
+                    border: 'none',
+                    background: active ? '#ffffff' : 'transparent',
+                    color: active ? '#1a1a1a' : '#9ca3af',
                     fontSize: '0.85rem',
-                    fontWeight: 650,
+                    fontWeight: active ? 700 : 500,
                     cursor: 'pointer',
-                    textAlign: 'left',
+                    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                    boxShadow: active ? '0 10px 25px -5px rgba(0,0,0,0.3)' : 'none',
                   }}
                 >
-                  <span style={{ width: '34px', height: '34px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: active ? 'rgba(59,130,246,0.18)' : 'rgba(255,255,255,0.04)', color: active ? '#60a5fa' : '#94a3b8', flexShrink: 0 }}>
-                    <Icon size={18} />
-                  </span>
-                  <span style={{ flex: 1 }}>{tab.label}</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                    <Icon size={20} color={active ? '#1a1a1a' : '#9ca3af'} />
+                    <span>{tab.label}</span>
+                  </div>
+                  {badge !== null && (
+                    <span style={{
+                      fontSize: '0.75rem',
+                      background: active ? '#f3f4f6' : '#2d2d2d',
+                      color: '#1a1a1a',
+                      padding: '2px 8px',
+                      borderRadius: '8px',
+                      fontWeight: 700
+                    }}>
+                      {badge}
+                    </span>
+                  )}
                 </button>
               );
             })}
           </div>
 
-          <div style={{ marginTop: '1.25rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-            <Link href="/" style={{ display: 'block', padding: '0.6rem 0.75rem', color: '#94a3b8', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 600, borderRadius: '10px' }}>Accueil</Link>
-            <button onClick={logout} style={{ width: '100%', marginTop: '0.4rem', padding: '0.6rem 0.75rem', background: 'none', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '10px', color: '#f8fafc', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer' }}>Deconnexion</button>
+          {/* Bottom Links */}
+          <div style={{ marginTop: 'auto', paddingTop: '1.5rem', borderTop: '1px solid #2d2d2d' }}>
+            <button onClick={logout} style={{
+              width: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.75rem',
+              padding: '0.75rem 1rem',
+              background: 'none',
+              border: 'none',
+              borderRadius: '12px',
+              color: '#9ca3af',
+              fontSize: '0.9rem',
+              fontWeight: 500,
+              cursor: 'pointer',
+              transition: 'all 0.2s'
+            }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              Déconnexion
+            </button>
           </div>
         </aside>
 
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <header style={{ position: 'sticky', top: 0, zIndex: 50, padding: '0.9rem 1.5rem', background: 'rgba(15,23,42,0.55)', backdropFilter: 'blur(14px)', borderBottom: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <div style={{ fontSize: '1.15rem', fontWeight: 900, color: '#f8fafc', lineHeight: 1.1 }}>Dashboard</div>
-              <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginTop: '0.15rem' }}>Mon espace gestionnaire</div>
-            </div>
-            <div style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
-              <div style={{ width: 'min(560px, 100%)', position: 'relative' }}>
-                <input
-                  placeholder="Rechercher..."
-                  style={{ width: '100%', padding: '0.7rem 0.9rem', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.10)', borderRadius: '12px', outline: 'none', color: '#e2e8f0', fontSize: '0.85rem' }}
-                />
-              </div>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', padding: '0.5rem 0.75rem', borderRadius: '12px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', cursor: 'pointer', transition: 'background 0.2s' }}
-                   onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.06)'}
-                   onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.04)'}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '999px', background: 'linear-gradient(135deg, #3b82f6, #1e40af)', border: '2px solid rgba(59,130,246,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 700, fontSize: '0.9rem' }}>
-                  {typeof window !== 'undefined' && localStorage.getItem('role') ? localStorage.getItem('role').charAt(0) : 'A'}
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#f8fafc', lineHeight: 1.2 }}>Admin</span>
-                  <span style={{ fontSize: '0.73rem', color: '#94a3b8', lineHeight: 1 }}>Gestionnaire</span>
-                </div>
-                <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: '#94a3b8', flexShrink: 0 }}>
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </div>
+        {/* ─── Contenu Principal ────────────────────────── */}
+        <div style={{ flex: 1, minWidth: 0, padding: '2rem' }}>
+
+          {/* Header */}
+          <header style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '1rem',
+            marginBottom: '2rem'
+          }}>
+            <div>
+              <h1 style={{ fontSize: '1.75rem', fontWeight: 700, color: '#1a1a1a', lineHeight: 1.2, margin: 0 }}>
+                {activeTab === 'parkings' && 'Mes Parkings'}
+                {activeTab === 'reservations' && 'Réservations'}
+                {activeTab === 'stats' && 'Statistiques'}
+              </h1>
+              <p style={{ fontSize: '0.875rem', color: '#6b7280', margin: '0.25rem 0 0 0' }}>
+                {activeTab === 'parkings' && 'Gérez vos parkings assignés'}
+                {activeTab === 'reservations' && 'Liste des réservations de vos parkings'}
+                {activeTab === 'stats' && 'Vue d\'ensemble des statistiques'}
+              </p>
             </div>
           </header>
 
-          <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '1.5rem', paddingBottom: '3rem' }}>
-            <div style={{ marginBottom: '1.75rem' }}>
-              <h1 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#f8fafc', marginBottom: '0.25rem' }}>Gérez vos parkings</h1>
-              <p style={{ fontSize: '0.9rem', color: '#94a3b8' }}>Gérez vos parkings, vos réservations et consultez vos statistiques.</p>
-            </div>
-
-            {activeTab === 'parkings' && <MesParkingsTab />}
-            {activeTab === 'reservations' && <ReservationsTab />}
-            {activeTab === 'stats' && <StatsTab />}
-          </div>
+          {/* Contenu */}
+          {activeTab === 'parkings' && <MesParkingsTab />}
+          {activeTab === 'reservations' && <ReservationsTab />}
+          {activeTab === 'stats' && <StatsTab parkings={sidebarStats.parkings} mounted={mounted} />}
         </div>
       </div>
     </main>
+  );
+}
+
+/* ─── Status Badge Component ───────────────────────── */
+function StatusBadge({ status }) {
+  const styles = {
+    actif: { bg: '#fef3c7', color: '#92400e', label: 'Actif' },
+    inactif: { bg: '#fee2e2', color: '#991b1b', label: 'Inactif' },
+    complet: { bg: '#d1fae5', color: '#065f46', label: 'Complété' },
+    livre: { bg: '#ffedd5', color: '#9a3412', label: 'Livré' },
+  };
+  const s = styles[status] || styles.actif;
+
+  return (
+    <span style={{
+      fontSize: '0.75rem',
+      fontWeight: 600,
+      padding: '0.35rem 0.875rem',
+      borderRadius: '999px',
+      background: s.bg,
+      color: s.color,
+      display: 'inline-block'
+    }}>
+      {s.label}
+    </span>
+  );
+}
+
+/* ─── Card Component ─────────────────────────────────── */
+function Card({ children, style = {} }) {
+  return (
+    <div style={{
+      background: '#ffffff',
+      borderRadius: '16px',
+      border: '1px solid #e5e5e0',
+      boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.02)',
+      ...style
+    }}>
+      {children}
+    </div>
   );
 }
 
@@ -229,7 +335,23 @@ function MesParkingsTab() {
     try {
       const adminId = getAdminId();
       const res = await api.get('/parkings/mes-parkings', { params: { adminId } });
-      setParkings(Array.isArray(res.data) ? res.data : []);
+      const parkingsList = Array.isArray(res.data) ? res.data : [];
+
+      // Récupérer la première image pour chaque parking
+      const parkingsWithImages = await Promise.all(parkingsList.map(async (p) => {
+        try {
+          const imgRes = await api.get(`/images/parking/${p.id}`);
+          const firstImg = imgRes.data?.[0];
+          return {
+            ...p,
+            _image: firstImg || null
+          };
+        } catch {
+          return { ...p, _image: null };
+        }
+      }));
+
+      setParkings(parkingsWithImages);
     } catch {
       setParkings([]);
       toast.error('Erreur lors du chargement des parkings');
@@ -262,53 +384,95 @@ function MesParkingsTab() {
   }
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
       {parkings.map(p => {
         const total = p.capaciteTotale || 0;
         const free = p.nbPlacesDisponibles || 0;
         const occupied = total - free;
         const pct = total > 0 ? Math.round((occupied / total) * 100) : 0;
+
+        // Image source handling (matching SuperAdmin logic)
+        let imageSrc = null;
+        if (p._image) {
+          const img = p._image;
+          if (img.data) {
+            imageSrc = `data:image/jpeg;base64,${img.data}`;
+          } else {
+            const path = img.url || img.path || `/api/images/${img.id}`;
+            imageSrc = path.startsWith('http') ? path : `http://localhost:8080${path}`;
+          }
+        }
+
         return (
-          <div key={p.id} style={{ background: '#1e293b', borderRadius: '16px', padding: '1.5rem', border: '1px solid rgba(255,255,255,0.06)', transition: 'transform 0.2s' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
-              <div>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#f8fafc', marginBottom: '0.25rem' }}>{p.nom}</h3>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', color: '#94a3b8' }}>
+          <Card key={p.id} style={{ overflow: 'hidden', transition: 'transform 0.2s' }}>
+            {/* Image Preview */}
+            <div style={{ width: '100%', height: '160px', background: '#f3f4f6', position: 'relative', overflow: 'hidden' }}>
+              {imageSrc ? (
+                <img
+                  src={imageSrc}
+                  alt={p.nom}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  onError={(e) => {
+                    e.target.style.display = 'none';
+                    e.target.parentElement.style.background = '#f3f4f6';
+                  }}
+                />
+              ) : (
+                <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#9ca3af' }}>
+                  <IconParking size={40} />
+                </div>
+              )}
+              <div style={{ position: 'absolute', top: '0.75rem', right: '0.75rem' }}>
+                <span style={{
+                  fontSize: '0.7rem',
+                  fontWeight: 700,
+                  padding: '0.25rem 0.75rem',
+                  borderRadius: '999px',
+                  background: pct >= 90 ? '#ef4444' : pct >= 70 ? '#f59e0b' : '#10b981',
+                  color: '#fff',
+                  boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+                }}>
+                  {pct >= 90 ? 'Plein' : pct >= 70 ? 'Chargé' : 'Disponible'}
+                </span>
+              </div>
+            </div>
+
+            <div style={{ padding: '1.25rem' }}>
+              <div style={{ marginBottom: '1rem' }}>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#1a1a1a', marginBottom: '0.25rem' }}>{p.nom}</h3>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', color: '#6b7280' }}>
                   <IconMapPin size={14} /> {p.adresse}
                 </div>
               </div>
-              <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '0.2rem 0.6rem', borderRadius: '999px', background: pct >= 90 ? 'rgba(239,68,68,0.15)' : pct >= 70 ? 'rgba(245,158,11,0.15)' : 'rgba(16,185,129,0.15)', color: pct >= 90 ? '#ef4444' : pct >= 70 ? '#f59e0b' : '#10b981' }}>
-                {pct >= 90 ? 'Plein' : pct >= 70 ? 'Charge' : 'Disponible'}
-              </span>
-            </div>
 
-            {/* Progress bar */}
-            <div style={{ height: '6px', background: '#334155', borderRadius: '3px', marginBottom: '1rem', overflow: 'hidden' }}>
-              <div style={{ height: '100%', width: `${pct}%`, background: pct >= 90 ? '#ef4444' : pct >= 70 ? '#f59e0b' : '#10b981', borderRadius: '3px', transition: 'width 0.5s' }} />
-            </div>
+              {/* Progress bar */}
+              <div style={{ height: '6px', background: '#f0f0eb', borderRadius: '3px', marginBottom: '1rem', overflow: 'hidden' }}>
+                <div style={{ height: '100%', width: `${pct}%`, background: pct >= 90 ? '#dc2626' : pct >= 70 ? '#f59e0b' : '#10b981', borderRadius: '3px', transition: 'width 0.5s' }} />
+              </div>
 
-            {/* Stats row */}
-            <div style={{ display: 'flex', gap: '1.5rem', marginBottom: '1.25rem' }}>
-              <div>
-                <div style={{ fontSize: '0.7rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 600, letterSpacing: '0.05em' }}>Capacite</div>
-                <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc' }}>{total}</div>
+              {/* Stats row */}
+              <div style={{ display: 'flex', gap: '1.5rem', marginBottom: '1.25rem' }}>
+                <div>
+                  <div style={{ fontSize: '0.65rem', color: '#9ca3af', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.05em' }}>Capacité</div>
+                  <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1a1a1a' }}>{total}</div>
+                </div>
+                <div>
+                  <div style={{ fontSize: '0.65rem', color: '#9ca3af', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.05em' }}>Libres</div>
+                  <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#10b981' }}>{free}</div>
+                </div>
+                <div>
+                  <div style={{ fontSize: '0.65rem', color: '#9ca3af', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.05em' }}>Occupés</div>
+                  <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#dc2626' }}>{occupied}</div>
+                </div>
               </div>
-              <div>
-                <div style={{ fontSize: '0.7rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 600, letterSpacing: '0.05em' }}>Libres</div>
-                <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#10b981' }}>{free}</div>
-              </div>
-              <div>
-                <div style={{ fontSize: '0.7rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 600, letterSpacing: '0.05em' }}>Occupes</div>
-                <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#ef4444' }}>{occupied}</div>
-              </div>
-            </div>
 
-            <Link href={`/admin/parking/${p.id}`} style={{ textDecoration: 'none' }}>
-              <button style={{ width: '100%', padding: '0.65rem', border: 'none', borderRadius: '10px', background: '#3b82f6', color: '#fff', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
-                Gerer les etages <IconArrowRight size={16} />
-              </button>
-            </Link>
-          </div>
+              <Link href={`/admin/parking/${p.id}`} style={{ textDecoration: 'none' }}>
+                <button style={{ width: '100%', padding: '0.75rem', border: 'none', borderRadius: '10px', background: '#1a1a1a', color: '#fff', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', transition: 'background 0.2s' }}>
+                  Gérer les étages <IconArrowRight size={16} />
+                </button>
+              </Link>
+            </div>
+          </Card>
         );
       })}
     </div>
@@ -377,12 +541,12 @@ function ReservationsTab() {
   }
 
   return (
-    <div style={{ background: '#1e293b', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.06)', overflow: 'hidden' }}>
+    <Card style={{ overflow: 'hidden' }}>
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead>
-          <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-            {['Parking', 'Place', 'Conducteur', 'Date debut', 'Date fin', 'Statut'].map(h => (
-              <th key={h} style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{h}</th>
+          <tr style={{ borderBottom: '1px solid #f0f0eb' }}>
+            {['Parking', 'Place', 'Conducteur', 'Date début', 'Date fin', 'Statut'].map(h => (
+              <th key={h} style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.75rem', fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{h}</th>
             ))}
           </tr>
         </thead>
@@ -390,14 +554,14 @@ function ReservationsTab() {
           {reservations.map(r => {
             const badge = badgeStyle(r.statut);
             return (
-              <tr key={r.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)', transition: 'background 0.15s' }}>
-                <td style={{ padding: '1rem 1.25rem', fontSize: '0.85rem', fontWeight: 600, color: '#f8fafc' }}>{r._parkingNom || '-'}</td>
-                <td style={{ padding: '1rem 1.25rem', fontSize: '0.85rem', color: '#94a3b8' }}>{r.placeNumero || r.placeId || '-'}</td>
-                <td style={{ padding: '1rem 1.25rem', fontSize: '0.85rem', color: '#94a3b8' }}>{r.conducteurNom || r.conducteurId || '-'}</td>
-                <td style={{ padding: '1rem 1.25rem', fontSize: '0.85rem', color: '#94a3b8' }}>{r.dateDebut ? new Date(r.dateDebut).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : '-'}</td>
-                <td style={{ padding: '1rem 1.25rem', fontSize: '0.85rem', color: '#94a3b8' }}>{r.dateFin ? new Date(r.dateFin).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : '-'}</td>
+              <tr key={r.id} style={{ borderBottom: '1px solid #f0f0eb', transition: 'background 0.15s' }}>
+                <td style={{ padding: '1rem 1.25rem', fontSize: '0.85rem', fontWeight: 600, color: '#1a1a1a' }}>{r._parkingNom || '-'}</td>
+                <td style={{ padding: '1rem 1.25rem', fontSize: '0.85rem', color: '#6b7280' }}>{r.placeNumero || r.placeId || '-'}</td>
+                <td style={{ padding: '1rem 1.25rem', fontSize: '0.85rem', color: '#6b7280' }}>{r.conducteurNom || r.conducteurId || '-'}</td>
+                <td style={{ padding: '1rem 1.25rem', fontSize: '0.85rem', color: '#6b7280' }}>{r.dateDebut ? new Date(r.dateDebut).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : '-'}</td>
+                <td style={{ padding: '1rem 1.25rem', fontSize: '0.85rem', color: '#6b7280' }}>{r.dateFin ? new Date(r.dateFin).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : '-'}</td>
                 <td style={{ padding: '1rem 1.25rem' }}>
-                  <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '0.25rem 0.7rem', borderRadius: '999px', background: badge.bg, color: badge.color, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '0.35rem 0.875rem', borderRadius: '999px', background: badge.bg, color: badge.color }}>
                     {badge.label}
                   </span>
                 </td>
@@ -406,99 +570,116 @@ function ReservationsTab() {
           })}
         </tbody>
       </table>
-    </div>
+    </Card>
   );
 }
 
 /* ─── Stats Tab ─────────────────────────────────────── */
-function StatsTab() {
-  const [stats, setStats] = useState({ parkings: 0, totalCapacity: 0, totalFree: 0, totalReservations: 0, totalOccupied: 0 });
-  const [loading, setLoading] = useState(true);
+function StatsTab({ parkings, mounted }) {
+  if (!mounted) return null;
 
-  const load = async () => {
-    setLoading(true);
-    try {
-      const adminId = getAdminId();
-      const parkRes = await api.get('/parkings/mes-parkings', { params: { adminId } });
-      const parkings = Array.isArray(parkRes.data) ? parkRes.data : [];
-      let totalRes = 0;
-      for (const p of parkings) {
-        try {
-          const r = await api.get(`/reservations/parking/${p.id}`);
-          totalRes += (Array.isArray(r.data) ? r.data : []).length;
-        } catch { /* ignore */ }
-      }
-      setStats({
-        parkings: parkings.length,
-        totalCapacity: parkings.reduce((s, p) => s + (p.capaciteTotale || 0), 0),
-        totalFree: parkings.reduce((s, p) => s + (p.nbPlacesDisponibles || 0), 0),
-        totalReservations: totalRes,
-        totalOccupied: parkings.reduce((s, p) => s + ((p.capaciteTotale || 0) - (p.nbPlacesDisponibles || 0)), 0),
-      });
-    } catch {
-      toast.error('Erreur lors du chargement des statistiques');
-    } finally {
-      setLoading(false);
-    }
-  };
+  const totalCapacity = parkings.reduce((s, p) => s + (p.capaciteTotale || 0), 0);
+  const totalFree = parkings.reduce((s, p) => s + (p.nbPlacesDisponibles || 0), 0);
+  const totalOccupied = totalCapacity - totalFree;
 
-  useEffect(() => { load(); }, []);
+  // Data for Occupancy Pie
+  const occupancyData = [
+    { name: 'Places Libres', value: totalFree, color: '#10b981' },
+    { name: 'Places Occupées', value: totalOccupied, color: '#ef4444' },
+  ];
 
-  if (loading) {
-    return (
-      <div style={{ display: 'flex', justifyContent: 'center', padding: '4rem 0', color: '#94a3b8' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <div style={{ width: '20px', height: '20px', border: '2px solid #334155', borderTopColor: '#60a5fa', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
-          Chargement...
-        </div>
-      </div>
-    );
-  }
+  // Data for Bar Chart: Occupancy by Parking
+  const parkingOccupancy = parkings.map(p => ({
+    name: p.nom,
+    occupé: (p.capaciteTotale || 0) - (p.nbPlacesDisponibles || 0),
+    libre: p.nbPlacesDisponibles || 0
+  }));
 
-  const cards = [
-    { label: 'Parkings', value: stats.parkings, icon: IconParking, color: '#3b82f6', bg: 'rgba(59,130,246,0.1)' },
-    { label: 'Places totales', value: stats.totalCapacity, icon: IconCar, color: '#10b981', bg: 'rgba(16,185,129,0.1)' },
-    { label: 'Places libres', value: stats.totalFree, icon: IconCheck, color: '#06b6d4', bg: 'rgba(6,182,212,0.1)' },
-    { label: 'Places occupees', value: stats.totalOccupied, icon: IconX, color: '#ef4444', bg: 'rgba(239,68,68,0.1)' },
-    { label: 'Reservations', value: stats.totalReservations, icon: IconCalendar, color: '#8b5cf6', bg: 'rgba(139,92,246,0.1)' },
+  // Hourly trend (Simulated)
+  const hourlyTrend = [
+    { time: '08h', value: 12 }, { time: '10h', value: 34 }, { time: '12h', value: 78 },
+    { time: '14h', value: 65 }, { time: '16h', value: 89 }, { time: '18h', value: 45 },
+    { time: '20h', value: 20 }
   ];
 
   return (
-    <div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '1.25rem', marginBottom: '2rem' }}>
-        {cards.map(c => {
-          const Icon = c.icon;
-          return (
-            <div key={c.label} style={{ background: '#1e293b', borderRadius: '16px', padding: '1.5rem', border: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: c.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', color: c.color, flexShrink: 0 }}>
-                <Icon size={24} />
-              </div>
-              <div>
-                <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#f8fafc', lineHeight: 1 }}>{c.value}</div>
-                <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em', marginTop: '0.2rem' }}>{c.label}</div>
-              </div>
-            </div>
-          );
-        })}
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '1.5rem' }}>
+
+      {/* KPI Cards */}
+      <div style={{ gridColumn: 'span 12', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem' }}>
+        <Card style={{ padding: '1.5rem', borderLeft: '4px solid #1a1a1a' }}>
+          <div style={{ fontSize: '0.75rem', color: '#9ca3af', fontWeight: 700 }}>PARKINGS</div>
+          <div style={{ fontSize: '2rem', fontWeight: 900, color: '#111827' }}>{parkings.length}</div>
+        </Card>
+        <Card style={{ padding: '1.5rem', borderLeft: '4px solid #10b981' }}>
+          <div style={{ fontSize: '0.75rem', color: '#9ca3af', fontWeight: 700 }}>CAPACITÉ</div>
+          <div style={{ fontSize: '2rem', fontWeight: 900, color: '#10b981' }}>{totalCapacity}</div>
+        </Card>
+        <Card style={{ padding: '1.5rem', borderLeft: '4px solid #ef4444' }}>
+          <div style={{ fontSize: '0.75rem', color: '#9ca3af', fontWeight: 700 }}>OCCUPATION</div>
+          <div style={{ fontSize: '2rem', fontWeight: 900, color: '#ef4444' }}>{totalCapacity > 0 ? Math.round((totalOccupied / totalCapacity) * 100) : 0}%</div>
+        </Card>
       </div>
 
-      {/* Simple occupancy summary */}
-      <div style={{ background: '#1e293b', borderRadius: '16px', padding: '1.5rem', border: '1px solid rgba(255,255,255,0.06)' }}>
-        <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#f8fafc', marginBottom: '1rem' }}>Taux d'occupation global</h3>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-          <div style={{ flex: 1, height: '10px', background: '#334155', borderRadius: '5px', overflow: 'hidden' }}>
-            <div style={{ height: '100%', width: `${stats.totalCapacity > 0 ? Math.round((stats.totalOccupied / stats.totalCapacity) * 100) : 0}%`, background: '#3b82f6', borderRadius: '5px', transition: 'width 0.5s' }} />
-          </div>
-          <span style={{ fontSize: '1.1rem', fontWeight: 800, color: '#f8fafc', minWidth: '50px', textAlign: 'right' }}>
-            {stats.totalCapacity > 0 ? Math.round((stats.totalOccupied / stats.totalCapacity) * 100) : 0}%
-          </span>
+      {/* Trend Area Chart */}
+      <Card style={{ gridColumn: 'span 8', padding: '1.5rem' }}>
+        <h3 style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: '1.5rem' }}>Affluence du jour</h3>
+        <div style={{ width: '100%', height: 300 }}>
+          <ResponsiveContainer>
+            <AreaChart data={hourlyTrend}>
+              <defs>
+                <linearGradient id="colorVal" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#1a1a1a" stopOpacity={0.1} />
+                  <stop offset="95%" stopColor="#1a1a1a" stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f4f6" />
+              <XAxis dataKey="time" axisLine={false} tickLine={false} />
+              <YAxis hide />
+              <Tooltip />
+              <Area type="monotone" dataKey="value" stroke="#1a1a1a" strokeWidth={3} fillOpacity={1} fill="url(#colorVal)" />
+            </AreaChart>
+          </ResponsiveContainer>
         </div>
-      </div>
+      </Card>
+
+      {/* Occupancy Pie Chart */}
+      <Card style={{ gridColumn: 'span 4', padding: '1.5rem' }}>
+        <h3 style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: '1.5rem' }}>État Actuel</h3>
+        <div style={{ width: '100%', height: 300 }}>
+          <ResponsiveContainer>
+            <PieChart>
+              <Pie data={occupancyData} innerRadius={60} outerRadius={80} paddingAngle={5} dataKey="value">
+                {occupancyData.map((e, index) => <Cell key={`cell-${index}`} fill={e.color} />)}
+              </Pie>
+              <Tooltip />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+      </Card>
+
+      {/* Detail per Parking */}
+      <Card style={{ gridColumn: 'span 12', padding: '1.5rem' }}>
+        <h3 style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: '1.5rem' }}>Disponibilité par Parking</h3>
+        <div style={{ width: '100%', height: 300 }}>
+          <ResponsiveContainer>
+            <BarChart data={parkingOccupancy}>
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f4f6" />
+              <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12 }} />
+              <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12 }} />
+              <Tooltip cursor={{ fill: '#f9fafb' }} />
+              <Legend />
+              <Bar dataKey="occupé" stackId="a" fill="#ef4444" radius={[0, 0, 0, 0]} barSize={40} />
+              <Bar dataKey="libre" stackId="a" fill="#10b981" radius={[6, 6, 0, 0]} barSize={40} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </Card>
     </div>
   );
 }
 
-/* ─── Spinner animation (injected once) ─────────────── */
+/* ─── Global Styles ─────────────────────────────────── */
 function GlobalStyles() {
   return (
     <style>{`
