@@ -8,38 +8,73 @@ import api from '@/services/api';
 import toast from 'react-hot-toast';
 
 /* ─── Icons ─────────────────────────────────────────── */
-function IconParking({ size = 20 }) {
+function IconParking({ size = 20, color = 'currentColor' }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16" /><path d="M12 7v6" /><path d="M10 9h4" />
     </svg>
   );
 }
-function IconUsers({ size = 20 }) {
+function IconUsers({ size = 20, color = 'currentColor' }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
     </svg>
   );
 }
-function IconChart({ size = 20 }) {
+function IconChart({ size = 20, color = 'currentColor' }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" />
     </svg>
   );
 }
-function IconSettings({ size = 20 }) {
+function IconSettings({ size = 20, color = 'currentColor' }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
     </svg>
   );
 }
-function IconArrowRight({ size = 20 }) {
+function IconHome({ size = 20, color = 'currentColor' }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" />
+    </svg>
+  );
+}
+function IconLogout({ size = 20, color = 'currentColor' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" />
+    </svg>
+  );
+}
+function IconSearch({ size = 20, color = 'currentColor' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+    </svg>
+  );
+}
+function IconChevronDown({ size = 16, color = 'currentColor' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="6 9 12 15 18 9" />
+    </svg>
+  );
+}
+function IconMore({ size = 20, color = 'currentColor' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" />
+    </svg>
+  );
+}
+function IconFilter({ size = 18, color = 'currentColor' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
     </svg>
   );
 }
@@ -77,27 +112,46 @@ export default function SuperAdminDashboard() {
     { key: 'parkings', label: 'Parkings', icon: IconParking },
     { key: 'admins', label: 'Admins', icon: IconUsers },
     { key: 'stats', label: 'Statistiques', icon: IconChart },
-    { key: 'settings', label: 'Parametres', icon: IconSettings },
+    { key: 'settings', label: 'Paramètres', icon: IconSettings },
   ];
 
   return (
-    <main style={{ minHeight: '100vh', color: '#1e293b', position: 'relative', fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif', background: '#ffffff' }}>
-
-      <GlobalStyles />
-
+    <main style={{ minHeight: '100vh', color: '#1a1a1a', position: 'relative', fontFamily: 'Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif', background: '#f5f5f0' }}>
+      
       <div style={{ display: 'flex', minHeight: '100vh' }}>
-        <aside style={{ width: '260px', flexShrink: 0, background: '#000000', borderRight: '1px solid #333333', padding: '1.25rem 1rem', position: 'sticky', top: 0, height: '100vh' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.6rem 0.75rem', marginBottom: '1.25rem', background: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)', borderRadius: '12px', padding: '0.75rem 1rem' }}>
-            <Image src="/images/logo.png" alt="Smart Parking" width={36} height={32} priority style={{ filter: 'brightness(0) invert(1)' }} />
+        {/* ─── Sidebar Noir Élégant ─────────────────────── */}
+        <aside style={{ 
+          width: '260px', 
+          flexShrink: 0, 
+          background: '#1a1a1a', 
+          padding: '2rem 1rem', 
+          position: 'sticky', 
+          top: 0, 
+          height: '100vh',
+          display: 'flex',
+          flexDirection: 'column'
+        }}>
+          {/* Logo */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0 0.75rem', marginBottom: '2.5rem' }}>
+            <div style={{ 
+              width: '36px', 
+              height: '36px', 
+              borderRadius: '10px', 
+              background: 'linear-gradient(135deg, #8b5cf6, #6d28d9)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}>
+              <IconParking size={20} color="#fff" />
+            </div>
             <div>
-              <div style={{ fontWeight: 800, fontSize: '0.98rem', color: '#ffffff', lineHeight: 1.1 }}>Smart Parking</div>
-              <div style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.8)', marginTop: '0.15rem' }}>Super Admin</div>
+              <div style={{ fontWeight: 700, fontSize: '1rem', color: '#ffffff', lineHeight: 1.2 }}>Smart Parking</div>
+              <div style={{ fontSize: '0.75rem', color: '#6b7280', marginTop: '0.1rem' }}>Super Admin</div>
             </div>
           </div>
 
-          <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.08em', padding: '0 0.75rem', marginBottom: '0.6rem' }}>Menu</div>
-
-          <div style={{ display: 'grid', gap: '0.35rem' }}>
+          {/* Menu */}
+          <div style={{ display: 'grid', gap: '0.25rem', flex: 1 }}>
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.key;
@@ -109,60 +163,83 @@ export default function SuperAdminDashboard() {
                     width: '100%',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '0.65rem',
-                    padding: '0.65rem 0.75rem',
-                    borderRadius: '10px',
-                    border: '1px solid ' + (active ? '#3b82f6' : 'transparent'),
-                    background: active ? 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)' : '#1a1a1a',
-                    color: active ? '#ffffff' : '#e5e5e5',
-                    fontSize: '0.85rem',
-                    fontWeight: 650,
+                    gap: '0.75rem',
+                    padding: '0.75rem 1rem',
+                    borderRadius: '12px',
+                    border: 'none',
+                    background: active ? '#ffffff' : 'transparent',
+                    color: active ? '#1a1a1a' : '#9ca3af',
+                    fontSize: '0.9rem',
+                    fontWeight: 500,
                     cursor: 'pointer',
                     textAlign: 'left',
                     transition: 'all 0.2s ease',
-                    boxShadow: active ? '0 4px 12px rgba(59, 130, 246, 0.3)' : '0 1px 3px rgba(0,0,0,0.3)',
-                  }}
-                  onMouseEnter={(e) => {
-                    if (!active) {
-                      e.target.style.background = '#2a2a2a';
-                      e.target.style.color = '#ffffff';
-                    }
-                  }}
-                  onMouseLeave={(e) => {
-                    if (!active) {
-                      e.target.style.background = '#1a1a1a';
-                      e.target.style.color = '#e5e5e5';
-                    }
                   }}
                 >
-                  <span style={{ width: '34px', height: '34px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: active ? 'rgba(255,255,255,0.2)' : '#2a2a2a', color: active ? '#ffffff' : '#3b82f6', flexShrink: 0 }}>
-                    <Icon size={18} />
-                  </span>
-                  <span style={{ flex: 1 }}>{tab.label}</span>
+                  <Icon size={20} color={active ? '#1a1a1a' : '#9ca3af'} />
+                  <span>{tab.label}</span>
                 </button>
               );
             })}
           </div>
 
-          <div style={{ marginTop: '1.25rem', paddingTop: '1.25rem', borderTop: '1px solid #333333' }}>
-            <button onClick={logout} style={{ width: '100%', padding: '0.6rem 0.75rem', background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)', border: 'none', borderRadius: '10px', color: '#ffffff', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 2px 8px rgba(239, 68, 68, 0.2)' }} onMouseEnter={(e) => { e.target.style.transform = 'translateY(-1px)'; e.target.style.boxShadow = '0 4px 12px rgba(239, 68, 68, 0.3)'; }} onMouseLeave={(e) => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = '0 2px 8px rgba(239, 68, 68, 0.2)'; }}>Deconnexion</button>
+          {/* Bottom Links */}
+          <div style={{ marginTop: 'auto', paddingTop: '1.5rem', borderTop: '1px solid #2d2d2d' }}>
+           
+            <button onClick={logout} style={{ 
+              width: '100%', 
+              marginTop: '0.25rem', 
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.75rem',
+              padding: '0.75rem 1rem', 
+              background: 'none', 
+              border: 'none', 
+              borderRadius: '12px', 
+              color: '#9ca3af', 
+              fontSize: '0.9rem', 
+              fontWeight: 500, 
+              cursor: 'pointer',
+              transition: 'all 0.2s'
+            }}>
+              <IconLogout size={20} color="#9ca3af" />
+              Déconnexion
+            </button>
           </div>
         </aside>
 
-        <div style={{ flex: 1, minWidth: 0, background: '#ffffff' }}>
-          <header style={{ position: 'sticky', top: 0, zIndex: 50, padding: '0.9rem 1.5rem', background: '#ffffff', borderBottom: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <div style={{ fontSize: '1.15rem', fontWeight: 900, color: '#1e293b', lineHeight: 1.1 }}>Dashboard</div>
-              <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '0.15rem' }}>Espace super administrateur</div>
+        {/* ─── Contenu Principal ────────────────────────── */}
+        <div style={{ flex: 1, minWidth: 0, padding: '2rem' }}>
+          
+          {/* Header */}
+          <header style={{ 
+            display: 'flex', 
+            alignItems: 'center', 
+            justifyContent: 'space-between', 
+            gap: '1rem',
+            marginBottom: '2rem'
+          }}>
+            <div>
+              <h1 style={{ fontSize: '1.75rem', fontWeight: 700, color: '#1a1a1a', lineHeight: 1.2, margin: 0 }}>
+                {activeTab === 'parkings' && 'Parkings'}
+                {activeTab === 'admins' && 'Administrateurs'}
+                {activeTab === 'stats' && 'Statistiques'}
+                {activeTab === 'settings' && 'Paramètres'}
+              </h1>
+              <p style={{ fontSize: '0.875rem', color: '#6b7280', margin: '0.25rem 0 0 0' }}>
+                {activeTab === 'parkings' && 'Gestion et Liste des Parkings'}
+                {activeTab === 'admins' && 'Gestion des Admins de Parking'}
+                {activeTab === 'stats' && 'Vue d\'ensemble des statistiques'}
+                {activeTab === 'settings' && 'Paramètres du système'}
+              </p>
             </div>
           </header>
 
-          <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '1.5rem', paddingBottom: '3rem' }}>
-            {activeTab === 'parkings' && <ParkingsTab />}
-            {activeTab === 'admins' && <AdminsTab />}
-            {activeTab === 'stats' && <StatsTab />}
-            {activeTab === 'settings' && <SettingsTab />}
-          </div>
+          {/* Contenu */}
+          {activeTab === 'parkings' && <ParkingsTab />}
+          {activeTab === 'admins' && <AdminsTab />}
+          {activeTab === 'stats' && <StatsTab />}
+          {activeTab === 'settings' && <SettingsTab />}
         </div>
       </div>
     </main>
@@ -176,6 +253,46 @@ const VILLES_MAROC = [
   'Mohammedia','Nador','Oujda','Ouarzazate','Rabat','Safi',
   'Sale','Settat','Tanger','Taroudant','Taza','Tetouan','Tiznit'
 ];
+
+/* ─── Status Badge Component ───────────────────────── */
+function StatusBadge({ status }) {
+  const styles = {
+    actif: { bg: '#fef3c7', color: '#92400e', label: 'Actif' },
+    inactif: { bg: '#fee2e2', color: '#991b1b', label: 'Inactif' },
+    complet: { bg: '#d1fae5', color: '#065f46', label: 'Complété' },
+    livre: { bg: '#ffedd5', color: '#9a3412', label: 'Livré' },
+  };
+  const s = styles[status] || styles.actif;
+  
+  return (
+    <span style={{ 
+      fontSize: '0.75rem', 
+      fontWeight: 600, 
+      padding: '0.35rem 0.875rem', 
+      borderRadius: '999px', 
+      background: s.bg, 
+      color: s.color,
+      display: 'inline-block'
+    }}>
+      {s.label}
+    </span>
+  );
+}
+
+/* ─── Card Component ─────────────────────────────────── */
+function Card({ children, style = {} }) {
+  return (
+    <div style={{ 
+      background: '#ffffff', 
+      borderRadius: '16px', 
+      border: '1px solid #e5e5e0',
+      boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.02)',
+      ...style 
+    }}>
+      {children}
+    </div>
+  );
+}
 
 function ParkingsTab() {
   const [parkings, setParkings] = useState([]);
@@ -219,7 +336,7 @@ function ParkingsTab() {
     try {
       await api.delete(`/images/${imageId}`);
       setExistingImages(existingImages.filter(img => img.id !== imageId));
-      toast.success('Image supprimee');
+      toast.success('Image supprimée');
     } catch (err) {
       toast.error('Erreur lors de la suppression de l\'image');
     }
@@ -243,14 +360,13 @@ function ParkingsTab() {
       if (editingId) {
         await api.put(`/parkings/${editingId}`, payload);
         parkingId = editingId;
-        toast.success('Parking modifie avec succes');
+        toast.success('Parking modifié avec succès');
       } else {
         const res = await api.post('/parkings', payload);
         parkingId = res.data.id;
-        toast.success('Parking cree avec succes');
+        toast.success('Parking créé avec succès');
       }
       
-      // Upload des images si présentes
       if (form.images.length > 0) {
         for (const image of form.images) {
           const formData = new FormData();
@@ -269,7 +385,7 @@ function ParkingsTab() {
       setExistingImages([]);
       loadParkings();
     } catch (err) {
-      toast.error(err.response?.data?.message || `Erreur lors de la ${editingId ? 'modification' : 'creation'}`);
+      toast.error(err.response?.data?.message || `Erreur lors de la ${editingId ? 'modification' : 'création'}`);
     }
   };
 
@@ -277,7 +393,7 @@ function ParkingsTab() {
     if (!confirm('Supprimer ce parking ?')) return;
     try {
       await api.delete(`/parkings/${id}`);
-      toast.success('Parking supprime');
+      toast.success('Parking supprimé');
       loadParkings();
     } catch (err) {
       toast.error(err.response?.data?.message || 'Erreur lors de la suppression');
@@ -300,82 +416,139 @@ function ParkingsTab() {
     setShowForm(true);
   };
 
+  const filteredParkings = parkings.filter(p => {
+    const matchesSearch = !search || p.nom.toLowerCase().includes(search.toLowerCase()) || p.adresse.toLowerCase().includes(search.toLowerCase());
+    const matchesVille = !villeFilter || p.localisationParking === villeFilter;
+    return matchesSearch && matchesVille;
+  });
+
   return (
     <div>
+      {/* Toolbar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-        <button onClick={() => setShowForm(!showForm)} style={{ padding: '0.55rem 1.2rem', background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)', color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 2px 8px rgba(59, 130, 246, 0.2)' }} onMouseEnter={(e) => { e.target.style.transform = 'translateY(-1px)'; e.target.style.boxShadow = '0 4px 12px rgba(59, 130, 246, 0.3)'; }} onMouseLeave={(e) => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = '0 2px 8px rgba(59, 130, 246, 0.2)'; }}>
+        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+          <div style={{ position: 'relative' }}>
+            <span style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', color: '#9ca3af' }}>
+              <IconSearch size={18} color="#9ca3af" />
+            </span>
+            <input 
+              placeholder="Rechercher un parking..." 
+              value={search} 
+              onChange={e => setSearch(e.target.value)}
+              style={{ 
+                width: '280px', 
+                padding: '0.625rem 0.875rem 0.625rem 2.5rem', 
+                background: '#ffffff', 
+                border: '1px solid #e5e5e0', 
+                borderRadius: '12px', 
+                color: '#1a1a1a', 
+                fontFamily: 'inherit', 
+                fontSize: '0.875rem', 
+                outline: 'none',
+                boxShadow: '0 1px 3px rgba(0,0,0,0.04)'
+              }} 
+            />
+          </div>
+          <select 
+            value={villeFilter} 
+            onChange={e => setVilleFilter(e.target.value)}
+            style={{ 
+              padding: '0.625rem 0.875rem', 
+              background: '#ffffff', 
+              border: '1px solid #e5e5e0', 
+              borderRadius: '12px', 
+              color: '#1a1a1a', 
+              fontFamily: 'inherit', 
+              fontSize: '0.875rem', 
+              outline: 'none',
+              boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
+              cursor: 'pointer'
+            }}
+          >
+            <option value="">Toutes les villes</option>
+            {VILLES_MAROC.map(v => (
+              <option key={v} value={v}>{v}</option>
+            ))}
+          </select>
+        </div>
+        <button 
+          onClick={() => setShowForm(!showForm)} 
+          style={{ 
+            padding: '0.625rem 1.25rem', 
+            background: '#1a1a1a', 
+            color: '#ffffff', 
+            border: 'none', 
+            borderRadius: '12px', 
+            fontFamily: 'inherit', 
+            fontSize: '0.875rem', 
+            fontWeight: 600, 
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
+          }}
+        >
           + Nouveau Parking
         </button>
       </div>
 
-      <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
-        <div style={{ flex: 1, minWidth: '220px', position: 'relative' }}>
-          <span style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: '#64748b', fontSize: '0.85rem' }}>🔍</span>
-          <input placeholder="Rechercher un parking..." value={search} onChange={e => setSearch(e.target.value)}
-            style={{ width: '100%', padding: '0.6rem 0.75rem 0.6rem 2.2rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', color: '#1e293b', fontFamily: 'inherit', fontSize: '0.82rem', outline: 'none' }} />
-        </div>
-        <select value={villeFilter} onChange={e => setVilleFilter(e.target.value)}
-          style={{ padding: '0.6rem 0.75rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', color: '#1e293b', fontFamily: 'inherit', fontSize: '0.82rem', outline: 'none', minWidth: '180px' }}>
-          <option value="">Filtrer par ville</option>
-          {VILLES_MAROC.map(v => (
-            <option key={v} value={v}>{v}</option>
-          ))}
-        </select>
-      </div>
-
+      {/* Form */}
       {showForm && (
-        <div style={{ background: '#fff', borderRadius: '12px', padding: '1.5rem', marginBottom: '1.5rem', border: '1px solid #e2e8f0', boxShadow: '0 8px 32px rgba(0,0,0,0.3)' }}>
-          <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#1e293b', marginBottom: '1rem' }}>{editingId ? 'Modifier le parking' : 'Creer un parking'}</h3>
+        <Card style={{ padding: '1.5rem', marginBottom: '1.5rem' }}>
+          <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#1a1a1a', marginBottom: '1.25rem', marginTop: 0 }}>
+            {editingId ? 'Modifier le parking' : 'Créer un parking'}
+          </h3>
           <form onSubmit={saveParking}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
               <input placeholder="Nom du parking" value={form.nom} onChange={e => setForm({ ...form, nom: e.target.value })} required
-                style={{ padding: '0.6rem 0.75rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '7px', color: '#1e293b', fontFamily: 'inherit', fontSize: '0.85rem', outline: 'none' }} />
-              <input placeholder="Capacite totale" type="number" value={form.capacite} onChange={e => setForm({ ...form, capacite: e.target.value })} required
-                style={{ padding: '0.6rem 0.75rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '7px', color: '#1e293b', fontFamily: 'inherit', fontSize: '0.85rem', outline: 'none' }} />
+                style={{ padding: '0.625rem 0.875rem', background: '#f9f9f7', border: '1px solid #e5e5e0', borderRadius: '10px', color: '#1a1a1a', fontFamily: 'inherit', fontSize: '0.875rem', outline: 'none' }} />
+              <input placeholder="Capacité totale" type="number" value={form.capacite} onChange={e => setForm({ ...form, capacite: e.target.value })} required
+                style={{ padding: '0.625rem 0.875rem', background: '#f9f9f7', border: '1px solid #e5e5e0', borderRadius: '10px', color: '#1a1a1a', fontFamily: 'inherit', fontSize: '0.875rem', outline: 'none' }} />
             </div>
-            <input placeholder="Adresse complete" value={form.adresse} onChange={e => setForm({ ...form, adresse: e.target.value })} required
-              style={{ width: '100%', padding: '0.6rem 0.75rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '7px', color: '#1e293b', fontFamily: 'inherit', fontSize: '0.85rem', outline: 'none', marginBottom: '1rem' }} />
+            <input placeholder="Adresse complète" value={form.adresse} onChange={e => setForm({ ...form, adresse: e.target.value })} required
+              style={{ width: '100%', padding: '0.625rem 0.875rem', background: '#f9f9f7', border: '1px solid #e5e5e0', borderRadius: '10px', color: '#1a1a1a', fontFamily: 'inherit', fontSize: '0.875rem', outline: 'none', marginBottom: '1rem' }} />
             <select value={form.ville} onChange={e => setForm({ ...form, ville: e.target.value })} required
-              style={{ width: '100%', padding: '0.6rem 0.75rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '7px', color: '#1e293b', fontFamily: 'inherit', fontSize: '0.85rem', outline: 'none', marginBottom: '1rem' }}>
-              <option value="">Selectionner une ville</option>
+              style={{ width: '100%', padding: '0.625rem 0.875rem', background: '#f9f9f7', border: '1px solid #e5e5e0', borderRadius: '10px', color: '#1a1a1a', fontFamily: 'inherit', fontSize: '0.875rem', outline: 'none', marginBottom: '1rem', cursor: 'pointer' }}>
+              <option value="">Sélectionner une ville</option>
               {VILLES_MAROC.map(v => (
                 <option key={v} value={v}>{v}</option>
               ))}
             </select>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
-              <input placeholder="Nombre d'etages" type="number" min="1" value={form.nbEtages} onChange={e => setForm({ ...form, nbEtages: e.target.value })} required
-                style={{ padding: '0.6rem 0.75rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '7px', color: '#1e293b', fontFamily: 'inherit', fontSize: '0.85rem', outline: 'none' }} />
-              <input placeholder="Nombre d'entrees" type="number" min="1" value={form.nbEntrees} onChange={e => setForm({ ...form, nbEntrees: e.target.value })} required
-                style={{ padding: '0.6rem 0.75rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '7px', color: '#1e293b', fontFamily: 'inherit', fontSize: '0.85rem', outline: 'none' }} />
+              <input placeholder="Nombre d'étages" type="number" min="1" value={form.nbEtages} onChange={e => setForm({ ...form, nbEtages: e.target.value })} required
+                style={{ padding: '0.625rem 0.875rem', background: '#f9f9f7', border: '1px solid #e5e5e0', borderRadius: '10px', color: '#1a1a1a', fontFamily: 'inherit', fontSize: '0.875rem', outline: 'none' }} />
+              <input placeholder="Nombre d'entrées" type="number" min="1" value={form.nbEntrees} onChange={e => setForm({ ...form, nbEntrees: e.target.value })} required
+                style={{ padding: '0.625rem 0.875rem', background: '#f9f9f7', border: '1px solid #e5e5e0', borderRadius: '10px', color: '#1a1a1a', fontFamily: 'inherit', fontSize: '0.875rem', outline: 'none' }} />
             </div>
             <select value={form.adminId} onChange={e => setForm({ ...form, adminId: e.target.value })} required
-              style={{ width: '100%', padding: '0.6rem 0.75rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '7px', color: '#1e293b', fontFamily: 'inherit', fontSize: '0.85rem', outline: 'none', marginBottom: '1rem' }}>
-              <option value="">Selectionner un admin de parking</option>
+              style={{ width: '100%', padding: '0.625rem 0.875rem', background: '#f9f9f7', border: '1px solid #e5e5e0', borderRadius: '10px', color: '#1a1a1a', fontFamily: 'inherit', fontSize: '0.875rem', outline: 'none', marginBottom: '1rem', cursor: 'pointer' }}>
+              <option value="">Sélectionner un admin de parking</option>
               {admins.map(a => (
                 <option key={a.id} value={a.id}>{a.prenom} {a.nom} ({a.email})</option>
               ))}
             </select>
             <div style={{ marginBottom: '1rem' }}>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#1e293b', marginBottom: '0.5rem' }}>Images du parking (plusieurs)</label>
+              <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: '#374151', marginBottom: '0.5rem' }}>Images du parking (plusieurs)</label>
               <input type="file" accept="image/*" multiple onChange={e => setForm({ ...form, images: Array.from(e.target.files) })}
-                style={{ width: '100%', padding: '0.6rem 0.75rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '7px', color: '#1e293b', fontFamily: 'inherit', fontSize: '0.85rem', outline: 'none' }} />
+                style={{ width: '100%', padding: '0.625rem 0.875rem', background: '#f9f9f7', border: '1px solid #e5e5e0', borderRadius: '10px', color: '#1a1a1a', fontFamily: 'inherit', fontSize: '0.875rem', outline: 'none' }} />
               {form.images.length > 0 && (
-                <div style={{ marginTop: '0.5rem', fontSize: '0.75rem', color: '#64748b' }}>
+                <div style={{ marginTop: '0.5rem', fontSize: '0.75rem', color: '#6b7280' }}>
                   {form.images.length} nouvelle(s) image(s) sélectionnée(s)
                 </div>
               )}
               {existingImages.length > 0 && (
                 <div style={{ marginTop: '1rem' }}>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#1e293b', marginBottom: '0.5rem' }}>Images existantes ({existingImages.length})</label>
+                  <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: '#374151', marginBottom: '0.5rem' }}>Images existantes ({existingImages.length})</label>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))', gap: '0.5rem' }}>
                     {existingImages.map(img => (
-                      <div key={img.id} style={{ position: 'relative', borderRadius: '8px', overflow: 'hidden', border: '1px solid #e2e8f0' }}>
+                      <div key={img.id} style={{ position: 'relative', borderRadius: '10px', overflow: 'hidden', border: '1px solid #e5e5e0' }}>
                         <img 
                           src={img.data ? `data:image/jpeg;base64,${img.data}` : (img.url ? (img.url.startsWith('http') ? img.url : `http://localhost:8081${img.url}`) : (img.path ? (img.path.startsWith('http') ? img.path : `http://localhost:8081${img.path}`) : `http://localhost:8081/api/images/${img.id}`))} 
                           alt={`Image ${img.id}`}
                           style={{ width: '100%', height: '100px', objectFit: 'cover' }}
                           onError={(e) => {
-                            e.target.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect fill="%23e2e8f0" width="100" height="100"/><text fill="%2364748b" font-size="12" x="50%" y="50%" text-anchor="middle">Image</text></svg>';
+                            e.target.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect fill="%23f3f4f6" width="100" height="100"/><text fill="%239ca3af" font-size="12" x="50%" y="50%" text-anchor="middle">Image</text></svg>';
                           }}
                         />
                         <button 
@@ -398,48 +571,66 @@ function ParkingsTab() {
               )}
             </div>
             <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
-              <button type="button" onClick={() => { setShowForm(false); setEditingId(null); setForm({ nom: '', adresse: '', ville: '', capacite: '', nbEtages: '', nbEntrees: '', adminId: '', images: [] }); setExistingImages([]); }} style={{ padding: '0.5rem 1rem', background: 'none', border: '1px solid #e2e8f0', borderRadius: '7px', fontFamily: 'inherit', fontSize: '0.8rem', color: '#64748b', cursor: 'pointer', transition: 'all 0.2s ease' }} onMouseEnter={(e) => { e.target.style.background = '#f1f5f9'; e.target.style.color = '#1e293b'; }} onMouseLeave={(e) => { e.target.style.background = 'none'; e.target.style.color = '#64748b'; }}>Annuler</button>
-              <button type="submit" style={{ padding: '0.5rem 1.2rem', background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)', color: '#fff', border: 'none', borderRadius: '7px', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 2px 8px rgba(59, 130, 246, 0.2)' }} onMouseEnter={(e) => { e.target.style.transform = 'translateY(-1px)'; e.target.style.boxShadow = '0 4px 12px rgba(59, 130, 246, 0.3)'; }} onMouseLeave={(e) => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = '0 2px 8px rgba(59, 130, 246, 0.2)'; }}>{editingId ? 'Enregistrer' : 'Creer'}</button>
+              <button type="button" onClick={() => { setShowForm(false); setEditingId(null); setForm({ nom: '', adresse: '', ville: '', capacite: '', nbEtages: '', nbEntrees: '', adminId: '', images: [] }); setExistingImages([]); }} 
+                style={{ padding: '0.5rem 1rem', background: 'none', border: '1px solid #e5e5e0', borderRadius: '10px', fontFamily: 'inherit', fontSize: '0.875rem', color: '#6b7280', cursor: 'pointer', fontWeight: 500 }}>Annuler</button>
+              <button type="submit" 
+                style={{ padding: '0.5rem 1.25rem', background: '#1a1a1a', color: '#fff', border: 'none', borderRadius: '10px', fontFamily: 'inherit', fontSize: '0.875rem', fontWeight: 600, cursor: 'pointer' }}>
+                {editingId ? 'Enregistrer' : 'Créer'}
+              </button>
             </div>
           </form>
-        </div>
+        </Card>
       )}
 
-      <div style={{ background: '#ffffff', borderRadius: '12px', border: '1px solid #e2e8f0', overflow: 'hidden', boxShadow: '0 4px 16px rgba(0,0,0,0.08)' }}>
+      {/* Table */}
+      <Card style={{ overflow: 'hidden' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
-            <tr style={{ borderBottom: '1px solid #e2e8f0', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>
-              <th style={{ padding: '1rem 1.2rem', textAlign: 'left', fontSize: '0.68rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Nom du Parking</th>
-              <th style={{ padding: '1rem 1.2rem', textAlign: 'left', fontSize: '0.68rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Adresse</th>
-              <th style={{ padding: '1rem 1.2rem', textAlign: 'left', fontSize: '0.68rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Admin</th>
-              <th style={{ padding: '1rem 1.2rem', textAlign: 'left', fontSize: '0.68rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Status</th>
-              <th style={{ padding: '1rem 1.2rem', textAlign: 'center', fontSize: '0.68rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.06em', width: '100px' }}>Actions</th>
+            <tr style={{ borderBottom: '1px solid #f0f0eb' }}>
+              <th style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.75rem', fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Nom du Parking</th>
+              <th style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.75rem', fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Adresse</th>
+              <th style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.75rem', fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Ville</th>
+              <th style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.75rem', fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Admin</th>
+              <th style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.75rem', fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Capacité</th>
+              <th style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.75rem', fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Statut</th>
+              <th style={{ padding: '1rem 1.25rem', textAlign: 'center', fontSize: '0.75rem', fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em', width: '80px' }}></th>
             </tr>
           </thead>
           <tbody>
-            {parkings.filter(p => {
-              const matchesSearch = !search || p.nom.toLowerCase().includes(search.toLowerCase()) || p.adresse.toLowerCase().includes(search.toLowerCase());
-              const matchesVille = !villeFilter || p.localisationParking === villeFilter;
-              return matchesSearch && matchesVille;
-            }).map(p => (
-              <tr key={p.id} style={{ borderBottom: '1px solid #f1f5f9', transition: 'background 0.2s ease' }} onMouseEnter={(e) => e.currentTarget.style.background = '#f8fafc'} onMouseLeave={(e) => e.currentTarget.style.background = '#ffffff'}>
-                <td style={{ padding: '1rem 1.2rem', fontSize: '0.85rem', fontWeight: 600, color: '#1e293b' }}>{p.nom}</td>
-                <td style={{ padding: '1rem 1.2rem', fontSize: '0.82rem', color: '#64748b' }}>{p.adresse}</td>
-                <td style={{ padding: '1rem 1.2rem', fontSize: '0.82rem', color: '#64748b' }}>{p.adminParkingNom || 'Non assigne'}</td>
-                <td style={{ padding: '1rem 1.2rem' }}>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 600, padding: '0.25rem 0.7rem', borderRadius: '999px', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: '#ffffff' }}>Actif</span>
+            {filteredParkings.map(p => (
+              <tr key={p.id} style={{ borderBottom: '1px solid #f0f0eb', transition: 'background 0.15s' }}>
+                <td style={{ padding: '1rem 1.25rem', fontSize: '0.875rem', fontWeight: 600, color: '#1a1a1a' }}>{p.nom}</td>
+                <td style={{ padding: '1rem 1.25rem', fontSize: '0.875rem', color: '#6b7280' }}>{p.adresse}</td>
+                <td style={{ padding: '1rem 1.25rem', fontSize: '0.875rem', color: '#6b7280' }}>{p.localisationParking}</td>
+                <td style={{ padding: '1rem 1.25rem', fontSize: '0.875rem', color: '#6b7280' }}>{p.adminParkingNom || 'Non assigné'}</td>
+                <td style={{ padding: '1rem 1.25rem', fontSize: '0.875rem', color: '#6b7280' }}>{p.capaciteTotale} places</td>
+                <td style={{ padding: '1rem 1.25rem' }}>
+                  <StatusBadge status="actif" />
                 </td>
-                <td style={{ padding: '1rem 1.2rem', textAlign: 'center' }}>
+                <td style={{ padding: '1rem 1.25rem', textAlign: 'center' }}>
                   <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
-                    <button onClick={() => startEdit(p)} style={{ width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)', border: 'none', borderRadius: '6px', color: '#ffffff', fontSize: '0.8rem', cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 2px 4px rgba(59, 130, 246, 0.2)' }} onMouseEnter={(e) => { e.target.style.transform = 'scale(1.1)'; e.target.style.boxShadow = '0 4px 8px rgba(59, 130, 246, 0.3)'; }} onMouseLeave={(e) => { e.target.style.transform = 'scale(1)'; e.target.style.boxShadow = '0 2px 4px rgba(59, 130, 246, 0.2)'; }}>✎</button>
-                    <button onClick={() => deleteParking(p.id)} style={{ width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)', border: 'none', borderRadius: '6px', color: '#ffffff', fontSize: '0.8rem', cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 2px 4px rgba(239, 68, 68, 0.2)' }} onMouseEnter={(e) => { e.target.style.transform = 'scale(1.1)'; e.target.style.boxShadow = '0 4px 8px rgba(239, 68, 68, 0.3)'; }} onMouseLeave={(e) => { e.target.style.transform = 'scale(1)'; e.target.style.boxShadow = '0 2px 4px rgba(239, 68, 68, 0.2)'; }}>✕</button>
+                    <button onClick={() => startEdit(p)} style={{ 
+                      width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', 
+                      background: '#f3f4f6', border: 'none', borderRadius: '8px', color: '#4b5563', fontSize: '0.875rem', 
+                      cursor: 'pointer', transition: 'all 0.15s'
+                    }}>✎</button>
+                    <button onClick={() => deleteParking(p.id)} style={{ 
+                      width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', 
+                      background: '#fef2f2', border: 'none', borderRadius: '8px', color: '#dc2626', fontSize: '0.875rem', 
+                      cursor: 'pointer', transition: 'all 0.15s'
+                    }}>✕</button>
                   </div>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-      </div>
+        {filteredParkings.length === 0 && (
+          <div style={{ padding: '3rem', textAlign: 'center', color: '#9ca3af', fontSize: '0.875rem' }}>
+            Aucun parking trouvé
+          </div>
+        )}
+      </Card>
     </div>
   );
 }
@@ -450,11 +641,9 @@ function AdminsTab() {
   const [showForm, setShowForm] = useState(false);
   const [editingAdminId, setEditingAdminId] = useState(null);
   const [search, setSearch] = useState('');
-  const [typeFilter, setTypeFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
-  const [parkingFilter, setParkingFilter] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 6;
+  const itemsPerPage = 8;
   const [form, setForm] = useState({ nom: '', prenom: '', email: '', cin: '', numDeTelephone: '', motDePasse: '' });
 
   const loadAdmins = async () => {
@@ -482,10 +671,9 @@ function AdminsTab() {
     try {
       if (editingAdminId) {
         await api.put(`/super-admin/admin-parkings/${editingAdminId}`, form);
-        toast.success('Admin mis a jour avec succes');
+        toast.success('Admin mis à jour avec succès');
       } else {
         const generatedPassword = generatePassword();
-        // Générer un numéro de téléphone valide (10 chiffres) si non fourni
         const phone = form.numDeTelephone && form.numDeTelephone.replace(/\D/g, '').length === 10 
           ? form.numDeTelephone.replace(/\D/g, '') 
           : '0' + Math.floor(Math.random() * 9000000000 + 1000000000).toString();
@@ -496,8 +684,9 @@ function AdminsTab() {
         });
         toast.success((t) => (
           <div>
-            <div>Admin cree ! Mot de passe : <b>{generatedPassword}</b></div>
-            <button onClick={() => { navigator.clipboard.writeText(generatedPassword); toast.dismiss(t.id); toast.success('Mot de passe copie !'); }} style={{ marginTop: '0.5rem', padding: '0.3rem 0.6rem', background: '#3b82f6', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '0.75rem' }}>Copier le mot de passe</button>
+            <div>Admin créé ! Mot de passe : <b>{generatedPassword}</b></div>
+            <button onClick={() => { navigator.clipboard.writeText(generatedPassword); toast.dismiss(t.id); toast.success('Mot de passe copié !'); }} 
+              style={{ marginTop: '0.5rem', padding: '0.3rem 0.6rem', background: '#1a1a1a', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '0.75rem', fontWeight: 500 }}>Copier le mot de passe</button>
           </div>
         ), { duration: 10000 });
       }
@@ -514,7 +703,7 @@ function AdminsTab() {
     if (!confirm('Supprimer cet admin ?')) return;
     try {
       await api.delete(`/super-admin/admin-parkings/${id}`);
-      toast.success('Admin supprime');
+      toast.success('Admin supprimé');
       loadAdmins();
       loadParkings();
     } catch (err) {
@@ -553,81 +742,162 @@ function AdminsTab() {
 
   return (
     <div>
+      {/* Toolbar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-        <button onClick={() => { setEditingAdminId(null); setForm({ nom: '', prenom: '', email: '', cin: '', numDeTelephone: '', motDePasse: '' }); setShowForm(!showForm); }} style={{ padding: '0.55rem 1.2rem', background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)', color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 2px 8px rgba(59, 130, 246, 0.2)' }} onMouseEnter={(e) => { e.target.style.transform = 'translateY(-1px)'; e.target.style.boxShadow = '0 4px 12px rgba(59, 130, 246, 0.3)'; }} onMouseLeave={(e) => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = '0 2px 8px rgba(59, 130, 246, 0.2)'; }}>
+        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+          <div style={{ position: 'relative' }}>
+            <span style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', color: '#9ca3af' }}>
+              <IconSearch size={18} color="#9ca3af" />
+            </span>
+            <input 
+              placeholder="Rechercher..." 
+              value={search} 
+              onChange={e => { setSearch(e.target.value); setCurrentPage(1); }}
+              style={{ 
+                width: '280px', 
+                padding: '0.625rem 0.875rem 0.625rem 2.5rem', 
+                background: '#ffffff', 
+                border: '1px solid #e5e5e0', 
+                borderRadius: '12px', 
+                color: '#1a1a1a', 
+                fontFamily: 'inherit', 
+                fontSize: '0.875rem', 
+                outline: 'none',
+                boxShadow: '0 1px 3px rgba(0,0,0,0.04)'
+              }} 
+            />
+          </div>
+          <select 
+            value={statusFilter} 
+            onChange={e => { setStatusFilter(e.target.value); setCurrentPage(1); }}
+            style={{ 
+              padding: '0.625rem 0.875rem', 
+              background: '#ffffff', 
+              border: '1px solid #e5e5e0', 
+              borderRadius: '12px', 
+              color: '#1a1a1a', 
+              fontFamily: 'inherit', 
+              fontSize: '0.875rem', 
+              outline: 'none',
+              boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
+              cursor: 'pointer'
+            }}
+          >
+            <option value="">Tous les statuts</option>
+            <option value="actif">Actif</option>
+            <option value="inactif">Inactif</option>
+          </select>
+        </div>
+        <button 
+          onClick={() => { setEditingAdminId(null); setForm({ nom: '', prenom: '', email: '', cin: '', numDeTelephone: '', motDePasse: '' }); setShowForm(!showForm); }} 
+          style={{ 
+            padding: '0.625rem 1.25rem', 
+            background: '#1a1a1a', 
+            color: '#ffffff', 
+            border: 'none', 
+            borderRadius: '12px', 
+            fontFamily: 'inherit', 
+            fontSize: '0.875rem', 
+            fontWeight: 600, 
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
+          }}
+        >
           + Nouvel Admin
         </button>
       </div>
 
+      {/* Form */}
       {showForm && (
-        <div style={{ background: '#ffffff', borderRadius: '12px', padding: '1.5rem', marginBottom: '1.5rem', border: '1px solid #e2e8f0', boxShadow: '0 4px 16px rgba(0,0,0,0.08)' }}>
-          <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#1e293b', marginBottom: '1rem' }}>{editingAdminId ? 'Modifier un admin de parking' : 'Creer un admin de parking'}</h3>
+        <Card style={{ padding: '1.5rem', marginBottom: '1.5rem' }}>
+          <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#1a1a1a', marginBottom: '1.25rem', marginTop: 0 }}>
+            {editingAdminId ? 'Modifier un admin' : 'Créer un admin'}
+          </h3>
           <form onSubmit={handleAdminSubmit}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
-              <input placeholder="Nom" value={form.nom} onChange={e => setForm({ ...form, nom: e.target.value })} required style={{ padding: '0.6rem 0.75rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '7px', color: '#1e293b', fontFamily: 'inherit', fontSize: '0.85rem', outline: 'none' }} />
-              <input placeholder="Prenom" value={form.prenom} onChange={e => setForm({ ...form, prenom: e.target.value })} required style={{ padding: '0.6rem 0.75rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '7px', color: '#1e293b', fontFamily: 'inherit', fontSize: '0.85rem', outline: 'none' }} />
-              <input placeholder="Email" type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required style={{ padding: '0.6rem 0.75rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '7px', color: '#1e293b', fontFamily: 'inherit', fontSize: '0.85rem', outline: 'none' }} />
-              <input placeholder="Telephone" value={form.numDeTelephone} onChange={e => setForm({ ...form, numDeTelephone: e.target.value })} required style={{ padding: '0.6rem 0.75rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '7px', color: '#1e293b', fontFamily: 'inherit', fontSize: '0.85rem', outline: 'none' }} />
-              <input placeholder="CIN" value={form.cin} onChange={e => setForm({ ...form, cin: e.target.value })} required style={{ padding: '0.6rem 0.75rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '7px', color: '#1e293b', fontFamily: 'inherit', fontSize: '0.85rem', outline: 'none' }} />
+              <input placeholder="Nom" value={form.nom} onChange={e => setForm({ ...form, nom: e.target.value })} required 
+                style={{ padding: '0.625rem 0.875rem', background: '#f9f9f7', border: '1px solid #e5e5e0', borderRadius: '10px', color: '#1a1a1a', fontFamily: 'inherit', fontSize: '0.875rem', outline: 'none' }} />
+              <input placeholder="Prénom" value={form.prenom} onChange={e => setForm({ ...form, prenom: e.target.value })} required 
+                style={{ padding: '0.625rem 0.875rem', background: '#f9f9f7', border: '1px solid #e5e5e0', borderRadius: '10px', color: '#1a1a1a', fontFamily: 'inherit', fontSize: '0.875rem', outline: 'none' }} />
+              <input placeholder="Email" type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required 
+                style={{ padding: '0.625rem 0.875rem', background: '#f9f9f7', border: '1px solid #e5e5e0', borderRadius: '10px', color: '#1a1a1a', fontFamily: 'inherit', fontSize: '0.875rem', outline: 'none' }} />
+              <input placeholder="Téléphone" value={form.numDeTelephone} onChange={e => setForm({ ...form, numDeTelephone: e.target.value })} required 
+                style={{ padding: '0.625rem 0.875rem', background: '#f9f9f7', border: '1px solid #e5e5e0', borderRadius: '10px', color: '#1a1a1a', fontFamily: 'inherit', fontSize: '0.875rem', outline: 'none' }} />
+              <input placeholder="CIN" value={form.cin} onChange={e => setForm({ ...form, cin: e.target.value })} required 
+                style={{ padding: '0.625rem 0.875rem', background: '#f9f9f7', border: '1px solid #e5e5e0', borderRadius: '10px', color: '#1a1a1a', fontFamily: 'inherit', fontSize: '0.875rem', outline: 'none' }} />
               {editingAdminId && (
                 <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                  <input placeholder="Nouveau mot de passe (laisser vide pour ne pas changer)" type="text" value={form.motDePasse} onChange={e => setForm({ ...form, motDePasse: e.target.value })} style={{ padding: '0.6rem 0.75rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '7px', color: '#1e293b', fontFamily: 'inherit', fontSize: '0.85rem', outline: 'none', flex: 1 }} />
-                  <button type="button" onClick={() => { const pwd = generatePassword(); setForm({ ...form, motDePasse: pwd }); toast.success(`Mot de passe genere : ${pwd}`); }} style={{ padding: '0.6rem 0.75rem', background: '#f59e0b', color: '#fff', border: 'none', borderRadius: '7px', fontFamily: 'inherit', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}>Regenerer</button>
+                  <input placeholder="Nouveau mot de passe (vide = inchangé)" type="text" value={form.motDePasse} onChange={e => setForm({ ...form, motDePasse: e.target.value })} 
+                    style={{ padding: '0.625rem 0.875rem', background: '#f9f9f7', border: '1px solid #e5e5e0', borderRadius: '10px', color: '#1a1a1a', fontFamily: 'inherit', fontSize: '0.875rem', outline: 'none', flex: 1 }} />
+                  <button type="button" onClick={() => { const pwd = generatePassword(); setForm({ ...form, motDePasse: pwd }); toast.success(`Mot de passe généré : ${pwd}`); }} 
+                    style={{ padding: '0.625rem 0.875rem', background: '#f59e0b', color: '#fff', border: 'none', borderRadius: '10px', fontFamily: 'inherit', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}>Régénérer</button>
                 </div>
               )}
             </div>
             <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
-              <button type="button" onClick={() => { setShowForm(false); setEditingAdminId(null); setForm({ nom: '', prenom: '', email: '', cin: '', numDeTelephone: '', motDePasse: '' }); }} style={{ padding: '0.5rem 1rem', background: 'none', border: '1px solid #e2e8f0', borderRadius: '7px', fontFamily: 'inherit', fontSize: '0.8rem', color: '#64748b', cursor: 'pointer', transition: 'all 0.2s ease' }} onMouseEnter={(e) => { e.target.style.background = '#f1f5f9'; e.target.style.color = '#1e293b'; }} onMouseLeave={(e) => { e.target.style.background = 'none'; e.target.style.color = '#64748b'; }}>Annuler</button>
-              <button type="submit" style={{ padding: '0.5rem 1.2rem', background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)', color: '#fff', border: 'none', borderRadius: '7px', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 2px 8px rgba(59, 130, 246, 0.2)' }} onMouseEnter={(e) => { e.target.style.transform = 'translateY(-1px)'; e.target.style.boxShadow = '0 4px 12px rgba(59, 130, 246, 0.3)'; }} onMouseLeave={(e) => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = '0 2px 8px rgba(59, 130, 246, 0.2)'; }}>{editingAdminId ? 'Enregistrer' : 'Creer'}</button>
+              <button type="button" onClick={() => { setShowForm(false); setEditingAdminId(null); setForm({ nom: '', prenom: '', email: '', cin: '', numDeTelephone: '', motDePasse: '' }); }} 
+                style={{ padding: '0.5rem 1rem', background: 'none', border: '1px solid #e5e5e0', borderRadius: '10px', fontFamily: 'inherit', fontSize: '0.875rem', color: '#6b7280', cursor: 'pointer', fontWeight: 500 }}>Annuler</button>
+              <button type="submit" 
+                style={{ padding: '0.5rem 1.25rem', background: '#1a1a1a', color: '#fff', border: 'none', borderRadius: '10px', fontFamily: 'inherit', fontSize: '0.875rem', fontWeight: 600, cursor: 'pointer' }}>
+                {editingAdminId ? 'Enregistrer' : 'Créer'}
+              </button>
             </div>
           </form>
-        </div>
+        </Card>
       )}
 
-      <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
-        <div style={{ flex: 1, minWidth: '220px', position: 'relative' }}>
-          <span style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: '#64748b', fontSize: '0.85rem' }}>🔍</span>
-          <input placeholder="Recherche..." value={search} onChange={e => { setSearch(e.target.value); setCurrentPage(1); }}
-            style={{ width: '100%', padding: '0.6rem 0.75rem 0.6rem 2.2rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', color: '#1e293b', fontFamily: 'inherit', fontSize: '0.82rem', outline: 'none' }} />
-        </div>
-        <select value={statusFilter} onChange={e => { setStatusFilter(e.target.value); setCurrentPage(1); }}
-          style={{ padding: '0.6rem 0.75rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', color: '#1e293b', fontFamily: 'inherit', fontSize: '0.82rem', outline: 'none', minWidth: '160px' }}>
-          <option value="">Status : Actif/Inactif</option>
-          <option value="actif">Actif</option>
-          <option value="inactif">Inactif</option>
-        </select>
-      </div>
-
-      <div style={{ background: '#fff', borderRadius: '12px', border: '1px solid #e2e8f0', overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,0,0,0.3)' }}>
+      {/* Table */}
+      <Card style={{ overflow: 'hidden' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
-            <tr style={{ borderBottom: '1px solid #e2e8f0', background: '#f8fafc' }}>
-              <th style={{ padding: '1rem 1.2rem', textAlign: 'left', fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Nom</th>
-              <th style={{ padding: '1rem 1.2rem', textAlign: 'left', fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Email</th>
-              <th style={{ padding: '1rem 1.2rem', textAlign: 'left', fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Telephone</th>
-              <th style={{ padding: '1rem 1.2rem', textAlign: 'left', fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Parking(s) Assigne(s)</th>
-              <th style={{ padding: '1rem 1.2rem', textAlign: 'left', fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Statut</th>
-              <th style={{ padding: '1rem 1.2rem', textAlign: 'center', fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em', width: '100px' }}>Actions</th>
+            <tr style={{ borderBottom: '1px solid #f0f0eb' }}>
+              <th style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.75rem', fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Nom</th>
+              <th style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.75rem', fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Email</th>
+              <th style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.75rem', fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Téléphone</th>
+              <th style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.75rem', fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Parking(s)</th>
+              <th style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.75rem', fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Statut</th>
+              <th style={{ padding: '1rem 1.25rem', textAlign: 'center', fontSize: '0.75rem', fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em', width: '80px' }}></th>
             </tr>
           </thead>
           <tbody>
             {paginatedAdmins.map(a => {
               const assignedParkings = parkings.filter(p => p.adminParkingId === a.id).map(p => p.nom).join(', ');
               return (
-                <tr key={a.id} style={{ borderBottom: '1px solid #f1f5f9', transition: 'background 0.2s ease' }} onMouseEnter={(e) => e.currentTarget.style.background = '#f8fafc'} onMouseLeave={(e) => e.currentTarget.style.background = '#ffffff'}>
-                  <td style={{ padding: '1rem 1.2rem', fontSize: '0.85rem', fontWeight: 600, color: '#1e293b' }}>{a.prenom} {a.nom}</td>
-                  <td style={{ padding: '1rem 1.2rem', fontSize: '0.82rem', color: '#64748b' }}>{a.email}</td>
-                  <td style={{ padding: '1rem 1.2rem', fontSize: '0.82rem', color: '#64748b' }}>{a.numDeTelephone || '-'}</td>
-                  <td style={{ padding: '1rem 1.2rem', fontSize: '0.82rem', color: '#64748b' }}>{assignedParkings || '-'}</td>
-                  <td style={{ padding: '1rem 1.2rem' }}>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 600, padding: '0.25rem 0.7rem', borderRadius: '999px', background: a.active ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' : 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)', color: '#ffffff' }}>
-                      {a.active ? 'Actif' : 'Inactif'}
-                    </span>
+                <tr key={a.id} style={{ borderBottom: '1px solid #f0f0eb' }}>
+                  <td style={{ padding: '1rem 1.25rem', fontSize: '0.875rem', fontWeight: 600, color: '#1a1a1a' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                      <div style={{ 
+                        width: '36px', height: '36px', borderRadius: '999px', 
+                        background: `linear-gradient(135deg, hsl(${a.id * 50 % 360}, 70%, 60%), hsl(${a.id * 50 % 360 + 40}, 70%, 50%))`,
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        color: '#fff', fontWeight: 600, fontSize: '0.875rem'
+                      }}>
+                        {a.prenom?.charAt(0)}{a.nom?.charAt(0)}
+                      </div>
+                      <span>{a.prenom} {a.nom}</span>
+                    </div>
                   </td>
-                  <td style={{ padding: '1rem 1.2rem', textAlign: 'center' }}>
+                  <td style={{ padding: '1rem 1.25rem', fontSize: '0.875rem', color: '#6b7280' }}>{a.email}</td>
+                  <td style={{ padding: '1rem 1.25rem', fontSize: '0.875rem', color: '#6b7280' }}>{a.numDeTelephone || '-'}</td>
+                  <td style={{ padding: '1rem 1.25rem', fontSize: '0.875rem', color: '#6b7280' }}>{assignedParkings || '-'}</td>
+                  <td style={{ padding: '1rem 1.25rem' }}>
+                    <StatusBadge status={a.active ? 'actif' : 'inactif'} />
+                  </td>
+                  <td style={{ padding: '1rem 1.25rem', textAlign: 'center' }}>
                     <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
-                      <button onClick={() => startEditAdmin(a)} style={{ width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)', border: 'none', borderRadius: '6px', color: '#ffffff', fontSize: '0.8rem', cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 2px 4px rgba(59, 130, 246, 0.2)' }} onMouseEnter={(e) => { e.target.style.transform = 'scale(1.1)'; e.target.style.boxShadow = '0 4px 8px rgba(59, 130, 246, 0.3)'; }} onMouseLeave={(e) => { e.target.style.transform = 'scale(1)'; e.target.style.boxShadow = '0 2px 4px rgba(59, 130, 246, 0.2)'; }}>✎</button>
-                      <button onClick={() => deleteAdmin(a.id)} style={{ width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)', border: 'none', borderRadius: '6px', color: '#ffffff', fontSize: '0.8rem', cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 2px 4px rgba(239, 68, 68, 0.2)' }} onMouseEnter={(e) => { e.target.style.transform = 'scale(1.1)'; e.target.style.boxShadow = '0 4px 8px rgba(239, 68, 68, 0.3)'; }} onMouseLeave={(e) => { e.target.style.transform = 'scale(1)'; e.target.style.boxShadow = '0 2px 4px rgba(239, 68, 68, 0.2)'; }}>✕</button>
+                      <button onClick={() => startEditAdmin(a)} style={{ 
+                        width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', 
+                        background: '#f3f4f6', border: 'none', borderRadius: '8px', color: '#4b5563', fontSize: '0.875rem', 
+                        cursor: 'pointer'
+                      }}>✎</button>
+                      <button onClick={() => deleteAdmin(a.id)} style={{ 
+                        width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', 
+                        background: '#fef2f2', border: 'none', borderRadius: '8px', color: '#dc2626', fontSize: '0.875rem', 
+                        cursor: 'pointer'
+                      }}>✕</button>
                     </div>
                   </td>
                 </tr>
@@ -635,35 +905,37 @@ function AdminsTab() {
             })}
           </tbody>
         </table>
-      </div>
+        {paginatedAdmins.length === 0 && (
+          <div style={{ padding: '3rem', textAlign: 'center', color: '#9ca3af', fontSize: '0.875rem' }}>
+            Aucun administrateur trouvé
+          </div>
+        )}
+      </Card>
 
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.4rem', marginTop: '1.5rem' }}>
+      {/* Pagination */}
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.25rem', marginTop: '1.5rem' }}>
         {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
           <button key={page} onClick={() => setCurrentPage(page)}
             style={{
-              width: '32px',
-              height: '32px',
+              width: '36px',
+              height: '36px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              borderRadius: '6px',
+              borderRadius: '10px',
               border: 'none',
               fontFamily: 'inherit',
-              fontSize: '0.8rem',
+              fontSize: '0.875rem',
               fontWeight: 600,
               cursor: 'pointer',
-              background: currentPage === page ? '#3b82f6' : '#f8fafc',
-              color: currentPage === page ? '#fff' : '#64748b',
+              background: currentPage === page ? '#1a1a1a' : '#ffffff',
+              color: currentPage === page ? '#ffffff' : '#6b7280',
+              boxShadow: currentPage === page ? '0 1px 3px rgba(0,0,0,0.1)' : '0 1px 3px rgba(0,0,0,0.04)',
+              transition: 'all 0.15s'
             }}>
             {page}
           </button>
         ))}
-        {totalPages > 1 && (
-          <button onClick={() => setCurrentPage(p => Math.min(p + 1, totalPages))}
-            style={{ width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '6px', border: 'none', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', background: '#f8fafc', color: '#64748b' }}>
-            {'\u00BB'}
-          </button>
-        )}
       </div>
     </div>
   );
@@ -671,8 +943,9 @@ function AdminsTab() {
 
 function StatsTab() {
   const [stats, setStats] = useState([
-    { label: 'Total Parkings', value: 0, color: '#3b82f6' },
-    { label: 'Admins Actifs', value: 0, color: '#10b981' },
+    { label: 'Total Parkings', value: 0, color: '#1a1a1a', icon: IconParking },
+    { label: 'Admins Actifs', value: 0, color: '#059669', icon: IconUsers },
+    { label: 'Capacité Totale', value: 0, color: '#d97706', icon: IconChart },
   ]);
 
   useEffect(() => {
@@ -685,9 +958,11 @@ function StatsTab() {
         const parkings = Array.isArray(parkingsRes.data) ? parkingsRes.data : [];
         const admins = Array.isArray(adminsRes.data) ? adminsRes.data : [];
         const adminsActifs = admins.filter(a => a.active).length;
+        const capaciteTotale = parkings.reduce((sum, p) => sum + (p.capaciteTotale || 0), 0);
         setStats([
-          { label: 'Total Parkings', value: parkings.length, color: '#3b82f6' },
-          { label: 'Admins Actifs', value: adminsActifs, color: '#10b981' },
+          { label: 'Total Parkings', value: parkings.length, color: '#1a1a1a', icon: IconParking },
+          { label: 'Admins Actifs', value: adminsActifs, color: '#059669', icon: IconUsers },
+          { label: 'Capacité Totale', value: capaciteTotale, color: '#d97706', icon: IconChart },
         ]);
       } catch {
         // keep defaults
@@ -697,22 +972,36 @@ function StatsTab() {
   }, []);
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '1.5rem' }}>
-      {stats.map(s => (
-        <div key={s.label} style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)', borderRadius: '12px', padding: '2rem', boxShadow: '0 4px 16px rgba(0,0,0,0.08)', textAlign: 'center', border: '1px solid #e2e8f0', transition: 'all 0.2s ease' }} onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.12)'; }} onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(0,0,0,0.08)'; }}>
-          <div style={{ fontSize: '2.5rem', fontWeight: 800, background: `linear-gradient(135deg, ${s.color} 0%, ${s.color}dd 100%)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', marginBottom: '0.5rem' }}>{s.value}</div>
-          <div style={{ fontSize: '0.82rem', fontWeight: 600, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{s.label}</div>
-        </div>
-      ))}
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.5rem' }}>
+      {stats.map(s => {
+        const Icon = s.icon;
+        return (
+          <Card key={s.label} style={{ padding: '1.75rem', display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+            <div style={{ 
+              width: '56px', height: '56px', borderRadius: '14px', 
+              background: `${s.color}15`,
+              display: 'flex', alignItems: 'center', justifyContent: 'center'
+            }}>
+              <Icon size={28} color={s.color} />
+            </div>
+            <div>
+              <div style={{ fontSize: '2rem', fontWeight: 700, color: s.color, lineHeight: 1.2 }}>{s.value}</div>
+              <div style={{ fontSize: '0.875rem', fontWeight: 500, color: '#6b7280', marginTop: '0.25rem' }}>{s.label}</div>
+            </div>
+          </Card>
+        );
+      })}
     </div>
   );
 }
 
 function SettingsTab() {
   return (
-    <div style={{ background: '#ffffff', borderRadius: '12px', padding: '2rem', border: '1px solid #e2e8f0', color: '#64748b', textAlign: 'center' }}>
-      Parametres du systeme - En cours de developpement
-    </div>
+    <Card style={{ padding: '3rem', textAlign: 'center' }}>
+      <div style={{ fontSize: '1rem', color: '#9ca3af', fontWeight: 500 }}>
+        Paramètres du système — En cours de développement
+      </div>
+    </Card>
   );
 }
 
