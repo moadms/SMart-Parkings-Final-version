@@ -1,7 +1,5 @@
 package com.smartparking.backend.service.impl;
 
-
-
 import com.smartparking.backend.repository.*;
 
 import com.smartparking.backend.service.interfaces.ISuperAdminService;
@@ -9,8 +7,6 @@ import com.smartparking.backend.service.interfaces.ISuperAdminService;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import org.springframework.stereotype.Service;
-
-
 
 import java.util.ArrayList;
 
@@ -20,53 +16,35 @@ import java.util.List;
 
 import java.util.Map;
 
-
-
 import org.springframework.transaction.annotation.Transactional;
-
-
 
 @Service
 
 public class SuperAdminService implements ISuperAdminService {
 
-
-
     @Autowired
 
     private SuperAdministrateurRepository superAdminRepository;
-
-
 
     @Autowired
 
     private AdminParkingRepository adminParkingRepository;
 
-
-
     @Autowired
 
     private ParkingRepository parkingRepository;
-
-
 
     @Autowired
 
     private UtilisateurRepository utilisateurRepository;
 
-
-
     @Autowired
 
     private ReservationRepository reservationRepository;
 
-
-
     @Autowired
 
     private PaiementRepository paiementRepository;
-
-
 
     @Override
 
@@ -84,8 +62,6 @@ public class SuperAdminService implements ISuperAdminService {
 
     }
 
-
-
     @Override
 
     @Transactional
@@ -102,8 +78,6 @@ public class SuperAdminService implements ISuperAdminService {
 
     }
 
-
-
     @Override
 
     public String genererRapport() {
@@ -113,8 +87,6 @@ public class SuperAdminService implements ISuperAdminService {
         long nbReservations = reservationRepository.count();
 
         long nbUtilisateurs = utilisateurRepository.count();
-
-
 
         return String.format("Rapport Global du Système Smart Parking:\n" +
 
@@ -130,15 +102,11 @@ public class SuperAdminService implements ISuperAdminService {
 
     }
 
-
-
     @Override
 
     public List<Map<String, Object>> consulterStateGlobales() {
 
         List<Map<String, Object>> statsList = new ArrayList<>();
-
-
 
         Map<String, Object> usersStat = new HashMap<>();
 
@@ -148,8 +116,6 @@ public class SuperAdminService implements ISuperAdminService {
 
         statsList.add(usersStat);
 
-
-
         Map<String, Object> parkingsStat = new HashMap<>();
 
         parkingsStat.put("metrique", "Parkings Actifs");
@@ -157,8 +123,6 @@ public class SuperAdminService implements ISuperAdminService {
         parkingsStat.put("valeur", parkingRepository.count());
 
         statsList.add(parkingsStat);
-
-
 
         Map<String, Object> reservationsStat = new HashMap<>();
 
@@ -168,8 +132,6 @@ public class SuperAdminService implements ISuperAdminService {
 
         statsList.add(reservationsStat);
 
-
-
         Map<String, Object> paiementsStat = new HashMap<>();
 
         paiementsStat.put("metrique", "Paiements Enregistrés");
@@ -178,25 +140,17 @@ public class SuperAdminService implements ISuperAdminService {
 
         statsList.add(paiementsStat);
 
-
-
         return statsList;
 
     }
-
-
 
     @Autowired
 
     private org.springframework.security.crypto.password.PasswordEncoder passwordEncoder;
 
-
-
     @Autowired
 
     private com.smartparking.backend.jms.EmailMessageProducer emailMessageProducer;
-
-
 
     @Override
 
@@ -212,15 +166,11 @@ public class SuperAdminService implements ISuperAdminService {
 
         }
 
-
-
         if (utilisateurRepository.existsByCin(request.getCin())) {
 
             throw new RuntimeException("CIN déjà utilisé : " + request.getCin());
 
         }
-
-
 
         com.smartparking.backend.entities.AdminParking admin = new com.smartparking.backend.entities.AdminParking();
 
@@ -230,8 +180,6 @@ public class SuperAdminService implements ISuperAdminService {
 
         admin.setEmail(request.getEmail());
 
-
-
         // Génération automatique du mot de passe
 
         String randomDigits = String.format("%04d", new java.util.Random().nextInt(10000));
@@ -239,8 +187,6 @@ public class SuperAdminService implements ISuperAdminService {
         String generatedPassword = request.getPrenom() + request.getNom() + randomDigits;
 
         generatedPassword = generatedPassword.replaceAll("\\s+", ""); // Supprimer les espaces
-
-
 
         System.out.println("=========================================");
 
@@ -252,8 +198,6 @@ public class SuperAdminService implements ISuperAdminService {
 
         System.out.println("=========================================");
 
-
-
         admin.setMotDePasse(passwordEncoder.encode(generatedPassword));
 
         admin.setCin(request.getCin());
@@ -264,11 +208,7 @@ public class SuperAdminService implements ISuperAdminService {
 
         admin.setActive(true);
 
-
-
         com.smartparking.backend.entities.AdminParking savedAdmin = adminParkingRepository.save(admin);
-
-
 
         // Envoi de l'email via ActiveMQ (JMS)
 
@@ -290,11 +230,7 @@ public class SuperAdminService implements ISuperAdminService {
 
                 "L'équipe Smart Parking System";
 
-
-
         emailMessageProducer.envoyerEmail(request.getEmail(), subject, body);
-
-
 
         com.smartparking.backend.dto.response.UtilisateurResponse response = new com.smartparking.backend.dto.response.UtilisateurResponse();
 
@@ -312,14 +248,13 @@ public class SuperAdminService implements ISuperAdminService {
 
         response.setActive(savedAdmin.isActive());
 
-        // Retourner le mot de passe généré pour que le super admin puisse le communiquer
+        // Retourner le mot de passe généré pour que le super admin puisse le
+        // communiquer
         response.setMotDePasseGenere(generatedPassword);
 
         return response;
 
     }
-
-
 
     @Override
 
@@ -349,13 +284,12 @@ public class SuperAdminService implements ISuperAdminService {
 
     }
 
-
-
     @Override
 
     @Transactional
 
-    public com.smartparking.backend.dto.response.UtilisateurResponse modifierAdminParking(Long id, com.smartparking.backend.dto.request.AdminParkingRequest request) {
+    public com.smartparking.backend.dto.response.UtilisateurResponse modifierAdminParking(Long id,
+            com.smartparking.backend.dto.request.AdminParkingRequest request) {
 
         com.smartparking.backend.entities.AdminParking admin = adminParkingRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Admin Parking non trouvé avec l'id : " + id));

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Smart Parking - Détection IoT synchronisée avec réservations
-Version améliorée qui communique avec l'API de synchronisation
+Smart Parking - Detection IoT synchronisee avec reservations
+Version amelioree qui communique avec l'API de synchronisation
 """
 
 import cv2
@@ -15,22 +15,22 @@ import sys
 from datetime import datetime
 
 # ==================== CONFIGURATION ====================
-# Configuration API - À MODIFIER
-API_URL = "http://localhost:8081/api/iot/detection"
-SYNC_API_URL = "http://localhost:8081/api/synchronisation/iot/synchroniser"
+# Configuration API
+API_URL = "http://localhost:8080/api/iot/detection"
+SYNC_API_URL = "http://localhost:8080/api/synchronisation/iot/synchroniser"
 PARKING_ID = 1
-IP_RASPBERRY = "172.20.10.4"  # ← IP de votre Pi
+IP_RASPBERRY = "172.20.10.4"  # IP du Pi
 ID_CAMERA = "CAM-01"
 
-# Configuration vidéo
+# Configuration video
 VIDEO_SOURCE = 'carPark.mp4'
 INTERVALLE_DETECTION = 3  # Secondes entre chaque analyse
 
-# Dimensions des places (doivent correspondre à la calibration)
+# Dimensions des places (doivent correspondre a la calibration)
 PLACE_WIDTH = 108   # 158 - 50
 PLACE_HEIGHT = 48   # 240 - 192
 
-# Seuil de détection
+# Seuil de detection
 SEUIL_LIBRE = 900
 
 # ==================== CHARGEMENT POSITIONS ====================
@@ -39,19 +39,19 @@ def load_positions():
     try:
         with open('CarParkPos', 'rb') as f:
             positions = pickle.load(f)
-        print(f"✓ {len(positions)} places chargées")
+        print(f"OK: {len(positions)} places chargees")
         return positions
     except FileNotFoundError:
-        print("❌ Fichier CarParkPos non trouvé!")
-        print("   Lancez d'abord: python3 parkingspacepicker.py")
+        print("Erreur: Fichier CarParkPos non trouve!")
+        print("Lancez d'abord: python parkingspacepicker.py")
         return []
     except Exception as e:
-        print(f"❌ Erreur chargement: {e}")
+        print(f"Erreur chargement: {e}")
         return []
 
 # ==================== TRAITEMENT IMAGE ====================
 def preprocess_image(img):
-    """Prétraitement de l'image pour la détection"""
+    """Pretraitement de l'image pour la detection"""
     imgGray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     imgBlur = cv2.GaussianBlur(imgGray, (3, 3), 1)
     imgThreshold = cv2.adaptiveThreshold(
@@ -64,7 +64,7 @@ def preprocess_image(img):
     return imgDilate
 
 def detecter_place(img_proc, x, y):
-    """Détecte si une place est libre ou occupée"""
+    """Detecte si une place est libre ou occupee"""
     zone = img_proc[y:y + PLACE_HEIGHT, x:x + PLACE_WIDTH]
     pixel_count = cv2.countNonZero(zone)
     
@@ -72,13 +72,13 @@ def detecter_place(img_proc, x, y):
         etat = 0  # Libre
         confidence = 1.0 - (pixel_count / SEUIL_LIBRE)
     else:
-        etat = 1  # Occupée
+        etat = 1  # Occupee
         confidence = min(1.0, (pixel_count - SEUIL_LIBRE) / (PLACE_WIDTH * PLACE_HEIGHT - SEUIL_LIBRE))
     
     confidence = round(min(1.0, max(0.0, confidence)), 2)
     return etat, confidence, pixel_count
 
-# ==================== ENVOI API SYNCHRONISÉE ====================
+# ==================== ENVOI API SYNCHRONISEE ====================
 class DetectionSynchroniseeAPI:
     def __init__(self):
         self.derniers_etats = {}
@@ -87,7 +87,7 @@ class DetectionSynchroniseeAPI:
         self.parking_id = PARKING_ID
         
     def envoyer_detections_synchronisees(self, detections):
-        """Envoyer les détections à l'API de synchronisation Spring Boot"""
+        """Envoyer les detections a l'API de synchronisation Spring Boot"""
         if not detections:
             return True
             
@@ -109,23 +109,23 @@ class DetectionSynchroniseeAPI:
             
             if response.status_code == 200:
                 data = response.json()
-                print(f"  ✓ Synchronisation réussie: {data.get('message', 'OK')}")
+                print(f"Synchronisation reussie: {data.get('message', 'OK')}")
                 return True
             else:
-                print(f"  ✗ Erreur API synchronisation: {response.status_code}")
-                # Fallback sur l'API standard si synchronisation échoue
+                print(f"Erreur API synchronisation: {response.status_code}")
+                # Fallback sur l'API standard si synchronisation echoue
                 return self.envoyer_detections_standard(detections)
                 
         except requests.exceptions.ConnectionError:
-            print(f"  ✗ Impossible de se connecter à {self.sync_api_url}")
+            print(f"Impossible de se connecter a {self.sync_api_url}")
             # Fallback sur l'API standard
             return self.envoyer_detections_standard(detections)
         except Exception as e:
-            print(f"  ✗ Erreur: {e}")
+            print(f"Erreur: {e}")
             return False
     
     def envoyer_detections_standard(self, detections):
-        """Fallback: envoyer les détections à l'API standard"""
+        """Fallback: envoyer les detections a l'API standard"""
         payload = {
             "parkingId": self.parking_id,
             "ipRaspberry": IP_RASPBERRY,
@@ -142,18 +142,18 @@ class DetectionSynchroniseeAPI:
             )
             
             if response.status_code == 200:
-                print(f"  ✓ Envoi standard réussi")
+                print(f"Envoi standard reussi")
                 return True
             else:
-                print(f"  ✗ Erreur API standard: {response.status_code}")
+                print(f"Erreur API standard: {response.status_code}")
                 return False
                 
         except Exception as e:
-            print(f"  ✗ Erreur envoi standard: {e}")
+            print(f"Erreur envoi standard: {e}")
             return False
     
     def traiter_et_envoyer(self, positions, etats_detectes):
-        """Comparer avec derniers états et envoyer uniquement les changements"""
+        """Comparer avec derniers etats et envoyer uniquement les changements"""
         changements = []
         
         for i, pos in enumerate(positions):
@@ -170,7 +170,7 @@ class DetectionSynchroniseeAPI:
                 self.derniers_etats[place_id] = nouvel_etat
                 # Afficher le changement
                 statut = "LIBRE" if nouvel_etat == 0 else "OCCUPEE"
-                print(f"  Place {place_id}: {statut}")
+                print(f"Place {place_id}: {statut}")
         
         if changements:
             return self.envoyer_detections_synchronisees(changements)
@@ -179,7 +179,7 @@ class DetectionSynchroniseeAPI:
 # ==================== FONCTION PRINCIPALE ====================
 def main():
     print("=" * 60)
-    print("🚗 SMART PARKING - DÉTECTION SYNCHRONISÉE")
+    print("SMART PARKING - DETECTION SYNCHRONISEE")
     print("=" * 60)
     
     # 1. Charger les positions
@@ -187,16 +187,15 @@ def main():
     if not positions:
         return
     
-    print(f"✓ Positions chargées: {len(positions)} places")
+    print(f"OK: Positions chargees: {len(positions)} places")
     
-    # 2. Ouvrir la vidéo
+    # 2. Ouvrir la video
     cap = cv2.VideoCapture(VIDEO_SOURCE)
     if not cap.isOpened():
-        print(f"❌ Impossible d'ouvrir la vidéo: {VIDEO_SOURCE}")
-        print("   Vérifiez que le fichier carPark.mp4 existe")
+        print(f"Erreur: Impossible d'ouvrir la video: {VIDEO_SOURCE}")
         return
     
-    print(f"✓ Vidéo chargée: {VIDEO_SOURCE}")
+    print(f"OK: Video chargee: {VIDEO_SOURCE}")
     
     # 3. Initialiser l'API
     api = DetectionSynchroniseeAPI()
@@ -206,28 +205,24 @@ def main():
     print(f"API URL: {API_URL}")
     print(f"Sync API URL: {SYNC_API_URL}")
     print(f"Intervalle: {INTERVALLE_DETECTION}s")
-    print(f"Seuil détection: {SEUIL_LIBRE}")
     print("-" * 60)
-    print("Appuyez sur Ctrl+C pour arrêter")
+    print("Ctrl+C pour arreter")
     print("=" * 60)
     
-    frame_count = 0
     last_send_time = time.time()
     
     try:
         while True:
             success, img = cap.read()
             if not success:
-                # Boucler la vidéo
+                # Boucler la video
                 cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
                 continue
             
-            frame_count += 1
-            
-            # Prétraitement de l'image
+            # Pretraitement de l'image
             img_proc = preprocess_image(img)
             
-            # Détection pour chaque place
+            # Detection pour chaque place
             etats = []
             
             for pos in positions:
@@ -235,22 +230,24 @@ def main():
                 etat, confidence, pixel_count = detecter_place(img_proc, x, y)
                 etats.append(etat)
             
-            # Envoi à l'API à intervalle régulier
+            # Envoi a l'API a intervalle regulier
             current_time = time.time()
             if current_time - last_send_time >= INTERVALLE_DETECTION:
                 api.traiter_et_envoyer(positions, etats)
                 last_send_time = current_time
                 
-                # Afficher un résumé périodique
+                # Afficher un resume periodique
                 places_libres = etats.count(0)
-                print(f"⏺ {datetime.now().strftime('%H:%M:%S')} - "
-                      f"Libres: {places_libres}/{len(positions)}")
+                print(f"{datetime.now().strftime('%H:%M:%S')} - Libres: {places_libres}/{len(positions)}")
                 
     except KeyboardInterrupt:
-        print("\n⏹ Arrêt demandé...")
+        print("\nArret demande...")
     finally:
         cap.release()
-        print("✅ Système arrêté")
+        print("Systeme arrete")
+
+if __name__ == "__main__":
+    main()
 
 if __name__ == "__main__":
     main()

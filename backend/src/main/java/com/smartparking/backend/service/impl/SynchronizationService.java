@@ -43,7 +43,7 @@ public class SynchronizationService {
     @Transactional
     public boolean synchroniserReservation(ReservationRequest request) {
         logger.info("Synchronisation réservation pour place " + request.getPlaceId());
-        
+
         Place place = placeRepository.findById(request.getPlaceId())
                 .orElseThrow(() -> new RuntimeException("Place non trouvée"));
 
@@ -55,9 +55,9 @@ public class SynchronizationService {
         if (derniereDetection != null) {
             boolean estLibreSelonIoT = "LIBRE".equals(derniereDetection.getStatutDetecte());
             boolean estLibreSelonBD = "LIBRE".equals(place.getStatut());
-            
-            logger.info("Dernière détection IoT: " + derniereDetection.getStatutDetecte() + 
-                       ", Statut BD: " + place.getStatut());
+
+            logger.info("Dernière détection IoT: " + derniereDetection.getStatutDetecte() +
+                    ", Statut BD: " + place.getStatut());
 
             // Si l'IoT dit que la place est occupée mais la BD dit libre
             if (!estLibreSelonIoT && estLibreSelonBD) {
@@ -66,7 +66,7 @@ public class SynchronizationService {
                 placeRepository.save(place);
                 return false; // Bloquer la réservation
             }
-            
+
             // Si l'IoT dit que la place est libre mais la BD dit occupée
             if (estLibreSelonIoT && !estLibreSelonBD) {
                 logger.info("Mise à jour: IoT dit libre, BD dit occupé. Synchronisation...");
@@ -105,42 +105,63 @@ public class SynchronizationService {
             // Vérifier s'il y a une réservation active/future
             boolean aReservationActive = reservationRepository.hasActiveOrFutureReservation(det.getPlaceId());
 
-            logger.info("Place " + det.getPlaceId() + 
-                       " - IoT: " + statutIoT + 
-                       ", BD: " + statutBD + 
-                       ", Réservation active/future: " + aReservationActive);
+            logger.info("Place " + det.getPlaceId() +
+                    " - IoT: " + statutIoT +
+                    ", BD: " + statutBD +
+                    ", Réservation active/future: " + aReservationActive);
 
             // Matrice de décision
             if (aReservationActive) {
-                // Scénario 1 & 2 : Réservation = OUI. La place DOIT être OCCUPEE.
-                if (!"OCCUPEE".equals(statutBD)) {
-                    place.setStatut("OCCUPEE");
-                    placeRepository.save(place);
-                    logger.info("Place marquée comme occupée car elle est réservée.");
+                // Scénario 1 & 2 : Réservation = OUI.
+                if ("OCCUPEE".equals(statutIoT)) {
+                    // La voiture est physiquement là
+                    if (!"OCCUPEE".equals(statutBD)) {
+                        place.setStatut("OCCUPEE");
+                        placeRepository.save(place);
+                        logger.info("Place " + place.getNumero() + " : Voiture détectée sur place réservée -> OCCUPEE");
+                    }
+                } else {
+                    // Réservée mais la voiture n'est pas encore là (ou est partie temporairement)
+                    if (!"RESERVEE".equals(statutBD)) {
+                        place.setStatut("RESERVEE");
+                        placeRepository.save(place);
+                        logger.info("Place " + place.getNumero() + " : Place réservée mais vide -> RESERVEE");
+                    }
                 }
             } else {
                 // Scénario 3 & 4 : Réservation = NON.
-                if ("OCCUPEE".equals(statutIoT) && "LIBRE".equals(statutBD)) {
-                    // Scénario 4 : Voiture garée sans réservation !
-                    logger.warning("ALERTE : Stationnement non autorisé détecté sur la place " + place.getNumero());
-                    
-                    // Générer une notification
-                    Notification alerte = new Notification();
-                    alerte.setObjet("Stationnement non autorisé");
-                    alerte.setMessage("La caméra a détecté un véhicule sur la place " + place.getNumero() + " (Parking: " + place.getParking().getNom() + ") mais aucune réservation n'est active.");
-                    alerte.setType("ALERTE");
-                    alerte.setDateEnvoi(LocalDateTime.now());
-                    alerte.setLue(false);
-                    if (place.getParking().getAdminParking() != null) {
-                        alerte.setDestinataire(place.getParking().getAdminParking());
-                    }
-                    notificationRepository.save(alerte);
-                }
+                if ("OCCUPEE".equals(statutIoT)) {
+                    if ("LIBRE".equals(statutBD)) {
+                        // Scénario 4 : Voiture garée sans réservation !
+                        logger.warning("ALERTE : Stationnement non autorisé détecté sur la place " + place.getNumero());
 
-                if (!statutIoT.equals(statutBD)) {
-                    place.setStatut(statutIoT);
-                    placeRepository.save(place);
-                    logger.info("Statut de la place mis à jour: " + statutBD + " -> " + statutIoT);
+                        // Générer une notification
+                        Notification alerte = new Notification();
+                        alerte.setObjet("Stationnement non autorisé");
+                        alerte.setMessage(
+                                "La caméra a détecté un véhicule sur la place " + place.getNumero() + " (Parking: "
+                                        + place.getParking().getNom() + ") mais aucune réservation n'est active.");
+                        alerte.setType("ALERTE");
+                        alerte.setDateEnvoi(LocalDateTime.now());
+                        alerte.setLue(false);
+                        if (place.getParking().getAdminParking() != null) {
+                            alerte.setDestinataire(place.getParking().getAdminParking());
+                        }
+                        notificationRepository.save(alerte);
+                    }
+
+                    if (!"OCCUPEE".equals(statutBD)) {
+                        place.setStatut("OCCUPEE");
+                        placeRepository.save(place);
+                        logger.info("Place " + place.getNumero() + " : Occupée sans réservation.");
+                    }
+                } else {
+                    // Ni réservation, ni voiture
+                    if (!"LIBRE".equals(statutBD)) {
+                        place.setStatut("LIBRE");
+                        placeRepository.save(place);
+                        logger.info("Place " + place.getNumero() + " : Libre.");
+                    }
                 }
             }
         }
@@ -159,7 +180,7 @@ public class SynchronizationService {
         long placesLibres = placeRepository.countPlacesLibres(parkingId);
         parking.setNbPlacesDisponibles((int) placesLibres);
         parkingRepository.save(parking);
-        
+
         logger.info("Parking " + parkingId + " - Places disponibles mises à jour: " + placesLibres);
     }
 
@@ -180,8 +201,8 @@ public class SynchronizationService {
                 String statutBD = place.getStatut();
 
                 if (!statutIoT.equals(statutBD)) {
-                    logger.warning("Place " + place.getId() + " non synchronisée: IoT=" + 
-                                 statutIoT + ", BD=" + statutBD);
+                    logger.warning("Place " + place.getId() + " non synchronisée: IoT=" +
+                            statutIoT + ", BD=" + statutBD);
                     synchronise = false;
                 }
             }
@@ -196,7 +217,7 @@ public class SynchronizationService {
     @Transactional
     public void forcerSynchronisationParking(Long parkingId) {
         logger.info("Forçage de la synchronisation pour le parking " + parkingId);
-        
+
         List<Place> places = placeRepository.findByParkingId(parkingId);
         LocalDateTime maintenant = LocalDateTime.now();
 

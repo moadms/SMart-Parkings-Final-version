@@ -27,18 +27,17 @@ public class SynchronizationController {
     public ResponseEntity<Map<String, Object>> verifierSynchronisationReservation(
             @RequestBody ReservationRequest request) {
         Map<String, Object> response = new HashMap<>();
-        
+
         try {
             boolean peutReserver = synchronizationService.synchroniserReservation(request);
-            
+
             response.put("success", true);
             response.put("peutReserver", peutReserver);
-            response.put("message", peutReserver ? 
-                "Place disponible et synchronisée" : 
-                "Conflit détecté, réservation impossible");
-                
+            response.put("message",
+                    peutReserver ? "Place disponible et synchronisée" : "Conflit détecté, réservation impossible");
+
             return ResponseEntity.ok(response);
-            
+
         } catch (Exception e) {
             response.put("success", false);
             response.put("message", "Erreur: " + e.getMessage());
@@ -53,17 +52,17 @@ public class SynchronizationController {
     public ResponseEntity<Map<String, Object>> synchroniserDetectionIoT(
             @RequestBody DetectionRequest request) {
         Map<String, Object> response = new HashMap<>();
-        
+
         try {
             synchronizationService.synchroniserDetectionIoT(request);
-            
+
             response.put("success", true);
             response.put("message", "Synchronisation IoT effectuée");
             response.put("parkingId", request.getParkingId());
             response.put("nombreDetections", request.getDetections().size());
-                
+
             return ResponseEntity.ok(response);
-            
+
         } catch (Exception e) {
             response.put("success", false);
             response.put("message", "Erreur: " + e.getMessage());
@@ -78,19 +77,17 @@ public class SynchronizationController {
     public ResponseEntity<Map<String, Object>> verifierEtatSynchronisation(
             @PathVariable Long parkingId) {
         Map<String, Object> response = new HashMap<>();
-        
+
         try {
             boolean synchronise = synchronizationService.verifierSynchronisationParking(parkingId);
-            
+
             response.put("success", true);
             response.put("parkingId", parkingId);
             response.put("synchronise", synchronise);
-            response.put("message", synchronise ? 
-                "Parking synchronisé" : 
-                "Désynchronisation détectée");
-                
+            response.put("message", synchronise ? "Parking synchronisé" : "Désynchronisation détectée");
+
             return ResponseEntity.ok(response);
-            
+
         } catch (Exception e) {
             response.put("success", false);
             response.put("message", "Erreur: " + e.getMessage());
@@ -105,16 +102,16 @@ public class SynchronizationController {
     public ResponseEntity<Map<String, Object>> forcerSynchronisationParking(
             @PathVariable Long parkingId) {
         Map<String, Object> response = new HashMap<>();
-        
+
         try {
             synchronizationService.forcerSynchronisationParking(parkingId);
-            
+
             response.put("success", true);
             response.put("parkingId", parkingId);
             response.put("message", "Synchronisation forcée effectuée");
-                
+
             return ResponseEntity.ok(response);
-            
+
         } catch (Exception e) {
             response.put("success", false);
             response.put("message", "Erreur: " + e.getMessage());

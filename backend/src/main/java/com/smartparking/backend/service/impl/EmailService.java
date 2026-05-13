@@ -17,7 +17,7 @@ public class EmailService {
         message.setTo(to);
         message.setSubject(subject);
         message.setText(body);
-        
+
         try {
             mailSender.send(message);
         } catch (Exception e) {
@@ -30,7 +30,7 @@ public class EmailService {
         SimpleMailMessage message = new SimpleMailMessage();
         message.setTo(emailDestinataire);
         message.setSubject("Bienvenue sur Smart Parking System - Vos Identifiants");
-        
+
         String texte = "Bonjour,\n\n" +
                 "Votre compte administrateur de parking a été créé avec succès par le Super Administrateur.\n\n" +
                 "Voici vos identifiants de connexion :\n" +
@@ -39,9 +39,9 @@ public class EmailService {
                 "Nous vous recommandons de vous connecter dès que possible.\n\n" +
                 "Cordialement,\n" +
                 "L'équipe Smart Parking System";
-                
+
         message.setText(texte);
-        
+
         try {
             mailSender.send(message);
         } catch (Exception e) {

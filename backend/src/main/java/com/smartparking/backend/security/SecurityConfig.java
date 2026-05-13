@@ -66,6 +66,8 @@ public class SecurityConfig {
                                 "/api/images/**",
                                 "/api/images-plan/**",
                                 "/api/plans/**",
+                                "/api/iot/**",
+                                "/api/synchronisation/**",
                                 "/images/**",
                                 "/images/parkings/**"
                         ).permitAll()

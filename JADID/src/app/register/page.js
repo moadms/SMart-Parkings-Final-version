@@ -23,6 +23,15 @@ export default function RegisterPage() {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const role = localStorage.getItem('role');
+      const token = localStorage.getItem('token');
+      
+      if (token && role) {
+        if (role === 'SUPER_ADMIN') window.location.href = '/superadmin/dashboard';
+        else if (role === 'ADMIN_PARKING') window.location.href = '/admin/dashboard';
+        else window.location.href = '/reservation';
+        return;
+      }
+
       if (role === 'SUPER_ADMIN') setHomeHref('/superadmin/dashboard');
       else if (role === 'ADMIN_PARKING') setHomeHref('/admin/dashboard');
       else if (role) setHomeHref('/reservation');

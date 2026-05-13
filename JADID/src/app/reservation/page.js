@@ -327,7 +327,6 @@ export default function ReservationPage() {
       <header style={{ position: 'fixed', top: 0, left: 0, width: '100%', zIndex: 200, padding: '1.2rem 3rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(255,255,255,0.85)', backdropFilter: 'blur(12px)', borderBottom: '1px solid #e2e8f0' }}>
         <div><Image src="/images/logo.png" alt="Smart Parking" width={50} height={44} style={{ display: 'block' }} priority /></div>
         <nav style={{ display: 'flex', gap: '2.5rem', alignItems: 'center' }} className="nav-header">
-          <Link href={homeHref} style={{ color: '#475569', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 500, letterSpacing: '1px', textTransform: 'uppercase' }}>Accueil</Link>
           <Link href="/reservation" style={{ color: '#1a1a1a', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase' }}>Reservation</Link>
           <Link href="/mes-reservations" style={{ color: '#475569', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 500, letterSpacing: '1px', textTransform: 'uppercase' }}>Mes reservations</Link>
           <button onClick={logout} style={{ padding: '0.45rem 1.3rem', border: '1px solid #e2e8f0', borderRadius: '6px', color: '#1a1a1a', background: 'none', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase', cursor: 'pointer' }}>Deconnexion</button>

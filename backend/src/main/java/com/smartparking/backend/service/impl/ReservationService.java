@@ -86,7 +86,7 @@ public class ReservationService implements IReservationService {
         reservation.setPlace(place);
         reservation.setVehicule(vehicule);
 
-        place.setStatut("OCCUPEE");
+        place.setStatut("RESERVEE");
         placeRepository.save(place);
 
         updateNbPlaces(place.getParking(), -1);

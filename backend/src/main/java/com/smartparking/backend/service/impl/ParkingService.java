@@ -106,6 +106,13 @@ public class ParkingService implements IParkingService {
         parking.setLocalisationParking(request.getLocalisationParking());
         parking.setLogoParking(request.getLogoParking());
 
+        // Mettre à jour l'admin assigné
+        if (request.getAdminParkingId() != null) {
+            AdminParking admin = adminParkingRepository.findById(request.getAdminParkingId())
+                    .orElseThrow(() -> new RuntimeException("AdminParking non trouvé"));
+            parking.setAdminParking(admin);
+        }
+
         // Mettre à jour ou créer le plan
         if (request.getNbEtages() != null || request.getNbEntrees() != null) {
             Plan plan = parking.getPlan();

@@ -5,13 +5,21 @@ import Link from 'next/link';
 import Image from 'next/image';
 
 export default function Home() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [role, setRole] = useState(null);
   const [homeHref, setHomeHref] = useState('/');
+
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const role = localStorage.getItem('role');
-      if (role === 'SUPER_ADMIN') setHomeHref('/superadmin/dashboard');
-      else if (role === 'ADMIN_PARKING') setHomeHref('/admin/dashboard');
-      else if (role) setHomeHref('/reservation');
+      const r = localStorage.getItem('role');
+      const t = localStorage.getItem('token');
+      if (t && r) {
+        setIsLoggedIn(true);
+        setRole(r);
+        if (r === 'SUPER_ADMIN') setHomeHref('/superadmin/dashboard');
+        else if (r === 'ADMIN_PARKING') setHomeHref('/admin/dashboard');
+        else setHomeHref('/reservation');
+      }
     }
   }, []);
 
@@ -115,14 +123,14 @@ export default function Home() {
             Accueil
           </Link>
 
-          {/* Reservation -> LOGIN */}
+          {/* Reservation -> LOGIN or DASHBOARD */}
           <Link
-            href="/login"
+            href={isLoggedIn ? homeHref : '/login'}
             style={navStyle}
             onMouseEnter={(e) => (e.target.style.color = '#fff')}
             onMouseLeave={(e) => (e.target.style.color = '#e2e8f0')}
           >
-            Reservation
+            {isLoggedIn ? 'Mon Espace' : 'Reservation'}
           </Link>
 
           {/* A propos -> PUBLIC */}
@@ -135,31 +143,34 @@ export default function Home() {
             A propos
           </Link>
 
-          {/* Get Started */}
+          {/* Get Started or Dashboard */}
           <Link
-            href="/login"
+            href={isLoggedIn ? homeHref : '/login'}
             style={{
-              padding: '0.5rem 1.5rem',
-              border: '1px solid rgba(255,255,255,0.4)',
-              borderRadius: '6px',
+              padding: '0.8rem 1.8rem',
+              background: isLoggedIn
+                ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
+                : 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
               color: '#fff',
+              borderRadius: '8px',
               textDecoration: 'none',
-              fontSize: '0.8rem',
+              fontSize: '0.85rem',
               fontWeight: 600,
               letterSpacing: '0.5px',
               textTransform: 'uppercase',
+              boxShadow: '0 4px 15px rgba(37, 99, 235, 0.3)',
               transition: 'all 0.3s ease',
             }}
             onMouseEnter={(e) => {
-              e.target.style.background = 'rgba(255,255,255,0.1)';
-              e.target.style.borderColor = 'rgba(255,255,255,0.6)';
+              e.target.style.transform = 'translateY(-2px)';
+              e.target.style.boxShadow = '0 6px 20px rgba(37, 99, 235, 0.4)';
             }}
             onMouseLeave={(e) => {
-              e.target.style.background = 'transparent';
-              e.target.style.borderColor = 'rgba(255,255,255,0.4)';
+              e.target.style.transform = 'translateY(0)';
+              e.target.style.boxShadow = '0 4px 15px rgba(37, 99, 235, 0.3)';
             }}
           >
-            Get Started
+            {isLoggedIn ? 'Dashboard' : 'Get Started'}
           </Link>
         </nav>
       </header>

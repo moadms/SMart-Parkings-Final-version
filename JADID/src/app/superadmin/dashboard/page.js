@@ -332,6 +332,8 @@ function ParkingsTab() {
   const [admins, setAdmins] = useState([]);
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState(null);
+  const [toast, setToast] = useState(null);
+  const [credentialsModal, setCredentialsModal] = useState(null);
   const [search, setSearch] = useState('');
   const [villeFilter, setVilleFilter] = useState('');
   const [form, setForm] = useState({ nom: '', adresse: '', ville: '', capacite: '', nbEtages: '', nbEntrees: '', adminId: '', images: [] });
@@ -673,6 +675,7 @@ function AdminsTab() {
   const [parkings, setParkings] = useState([]);
   const [showForm, setShowForm] = useState(false);
   const [editingAdminId, setEditingAdminId] = useState(null);
+  const [toast, setToast] = useState(null);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
@@ -702,12 +705,18 @@ function AdminsTab() {
 
   useEffect(() => { loadAdmins(); loadParkings(); }, []);
 
+
+  const showToast = (message, type = 'success') => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 5000);
+  };
+
   const handleAdminSubmit = async (e) => {
     e.preventDefault();
     try {
       if (editingAdminId) {
         await api.put(`/super-admin/admin-parkings/${editingAdminId}`, form);
-        toast.success('Admin mis à jour avec succès');
+        showToast('Admin mis à jour avec succès', 'success');
       } else {
         const phone = form.numDeTelephone && form.numDeTelephone.replace(/\D/g, '').length === 10
           ? form.numDeTelephone.replace(/\D/g, '')
@@ -719,19 +728,27 @@ function AdminsTab() {
           cin: form.cin,
           numDeTelephone: phone,
         });
-        // Afficher le modal avec les VRAIS identifiants retournés par le backend
-        setCredentialsModal({
-          email: res.data.email,
-          password: res.data.motDePasseGenere,
-          nom: `${res.data.prenom} ${res.data.nom}`,
-        });
+
+        // Logique : Si l'email semble réel (ex: gmail, outlook, etc.), on cache le mot de passe
+        const realDomains = ['gmail.com', 'outlook.com', 'yahoo.com', 'yahoo.fr', 'hotmail.com', 'icloud.com'];
+        const domain = form.email.split('@')[1];
+        const isRealEmail = realDomains.includes(domain?.toLowerCase());
+
+        const passwordDisplay = isRealEmail 
+          ? "Identifiants envoyés par email ✉️" 
+          : `Mot de passe : ${res.data.motDePasseGenere}`;
+        
+        showToast(`Admin créé avec succès ! ${passwordDisplay}`, 'success');
+
+        setShowForm(false);
+        loadAdmins();
       }
       setShowForm(false);
       setEditingAdminId(null);
       setForm({ nom: '', prenom: '', email: '', cin: '', numDeTelephone: '' });
       loadAdmins();
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Erreur lors de la sauvegarde');
+      showToast(err.response?.data?.message || 'Erreur lors de la sauvegarde', 'error');
     }
   };
 
@@ -746,7 +763,7 @@ function AdminsTab() {
     if (!confirm('Supprimer cet admin ?')) return;
     try {
       await api.delete(`/super-admin/admin-parkings/${id}`);
-      toast.success('Admin supprimé');
+      showToast('Admin supprimé avec succès', 'success');
       loadAdmins();
       loadParkings();
     } catch (err) {
@@ -776,8 +793,26 @@ function AdminsTab() {
   const paginatedAdmins = filteredAdmins.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
   return (
-    <div>
-      {/* ─── Modal Identifiants ─────────────────────────── */}
+    <div style={{ position: 'relative' }}>
+      {/* ─── Toast Notification (Style demandé) ──────────────── */}
+      {toast && (
+        <div style={{
+          position: 'fixed', top: '24px', right: '24px', zIndex: 9999,
+          background: '#fff', padding: '12px 20px', borderRadius: '16px',
+          boxShadow: '0 10px 25px rgba(0,0,0,0.1)', border: '1px solid #f0f0f0',
+          display: 'flex', alignItems: 'center', gap: '12px',
+          animation: 'slideInRight 0.3s ease forwards'
+        }}>
+          <div style={{
+            width: '24px', height: '24px', background: '#10b981', borderRadius: '50%',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '14px'
+          }}>✓</div>
+          <div style={{ color: '#1f2937', fontWeight: 600, fontSize: '0.95rem' }}>{toast.message}</div>
+          <button onClick={() => setToast(null)} style={{ background: 'none', border: 'none', color: '#9ca3af', cursor: 'pointer', padding: '4px' }}>✕</button>
+        </div>
+      )}
+
+      {/* ─── Modal Identifiants (Optionnel, plus discret) ──────────────── */}
       {credentialsModal && (
         <div style={{
           position: 'fixed', inset: 0, zIndex: 1000,
@@ -1191,6 +1226,10 @@ function GlobalStyles() {
   return (
     <style>{`
       @keyframes spin { to { transform: rotate(360deg); } }
+      @keyframes slideInRight {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
     `}</style>
   );
 }
