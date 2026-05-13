@@ -46,16 +46,17 @@ export default function LoginPage() {
     <main
       style={{
         minHeight: '100vh',
-        color: '#fff',
+        color: '#1e293b',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         overflowX: 'hidden',
         position: 'relative',
         paddingTop: '3.5rem',
+        background: '#ffffff',
       }}
     >
-      {/* Background image with overlay */}
+      {/* Background with blur effect */}
       <div
         style={{
           position: 'fixed',
@@ -65,6 +66,8 @@ export default function LoginPage() {
           height: '100%',
           background: "url('/images/hero-illustration.png') center/cover no-repeat",
           zIndex: -2,
+          filter: 'blur(8px)',
+          opacity: 0.3,
         }}
       />
       <div
@@ -74,8 +77,9 @@ export default function LoginPage() {
           left: 0,
           width: '100%',
           height: '100%',
-          background: 'rgba(11, 17, 32, 0.82)',
+          background: 'rgba(255, 255, 255, 0.7)',
           zIndex: -1,
+          backdropFilter: 'blur(2px)',
         }}
       />
 
@@ -114,7 +118,7 @@ export default function LoginPage() {
           <Link
             href="/"
             style={{
-              color: '#e2e8f0',
+              color: '#1e293b',
               textDecoration: 'none',
               fontSize: '0.85rem',
               fontWeight: 500,
@@ -122,15 +126,15 @@ export default function LoginPage() {
               textTransform: 'uppercase',
               transition: 'color 0.3s ease',
             }}
-            onMouseEnter={(e) => (e.target.style.color = '#fff')}
-            onMouseLeave={(e) => (e.target.style.color = '#e2e8f0')}
+            onMouseEnter={(e) => (e.target.style.color = '#3b82f6')}
+            onMouseLeave={(e) => (e.target.style.color = '#1e293b')}
           >
             Accueil
           </Link>
           <Link
             href="#"
             style={{
-              color: '#e2e8f0',
+              color: '#1e293b',
               textDecoration: 'none',
               fontSize: '0.85rem',
               fontWeight: 500,
@@ -138,15 +142,15 @@ export default function LoginPage() {
               textTransform: 'uppercase',
               transition: 'color 0.3s ease',
             }}
-            onMouseEnter={(e) => (e.target.style.color = '#fff')}
-            onMouseLeave={(e) => (e.target.style.color = '#e2e8f0')}
+            onMouseEnter={(e) => (e.target.style.color = '#3b82f6')}
+            onMouseLeave={(e) => (e.target.style.color = '#1e293b')}
           >
             Reservation
           </Link>
           <Link
             href="#"
             style={{
-              color: '#e2e8f0',
+              color: '#1e293b',
               textDecoration: 'none',
               fontSize: '0.85rem',
               fontWeight: 500,
@@ -154,8 +158,8 @@ export default function LoginPage() {
               textTransform: 'uppercase',
               transition: 'color 0.3s ease',
             }}
-            onMouseEnter={(e) => (e.target.style.color = '#fff')}
-            onMouseLeave={(e) => (e.target.style.color = '#e2e8f0')}
+            onMouseEnter={(e) => (e.target.style.color = '#3b82f6')}
+            onMouseLeave={(e) => (e.target.style.color = '#1e293b')}
           >
             A propos
           </Link>

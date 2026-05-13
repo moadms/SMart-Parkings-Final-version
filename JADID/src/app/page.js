@@ -5,7 +5,14 @@ import Image from 'next/image';
 
 export default function Home() {
   return (
-    <main style={{ minHeight: '100vh', color: '#fff', overflowX: 'hidden', position: 'relative' }}>
+    <main
+      style={{
+        minHeight: '100vh',
+        color: '#fff',
+        overflowX: 'hidden',
+        position: 'relative',
+      }}
+    >
       {/* Video Background */}
       <div
         style={{
@@ -33,7 +40,6 @@ export default function Home() {
             height: 'auto',
             transform: 'translate(-50%, -50%)',
             objectFit: 'cover',
-            opacity: 1,
           }}
         >
           <source src="/videos/background.mp4" type="video/mp4" />
@@ -48,7 +54,8 @@ export default function Home() {
           left: 0,
           width: '100%',
           height: '100%',
-          background: 'linear-gradient(135deg, rgba(11,17,32,0.55) 0%, rgba(15,23,42,0.45) 50%, rgba(11,17,32,0.65) 100%)',
+          background:
+            'linear-gradient(135deg, rgba(11,17,32,0.55) 0%, rgba(15,23,42,0.45) 50%, rgba(11,17,32,0.65) 100%)',
           zIndex: -1,
         }}
       />
@@ -67,72 +74,57 @@ export default function Home() {
           justifyContent: 'space-between',
         }}
       >
+        {/* Logo */}
         <div>
           <Image
             src="/images/logo.png"
             alt="Smart Parking"
             width={50}
             height={44}
-            style={{ display: 'block' }}
             priority
           />
         </div>
+
+        {/* Navigation */}
         <nav
+          className="nav-header"
           style={{
             display: 'flex',
             gap: '2.5rem',
             alignItems: 'center',
           }}
-          className="nav-header"
         >
+          {/* Accueil */}
           <Link
             href="/"
-            style={{
-              color: '#e2e8f0',
-              textDecoration: 'none',
-              fontSize: '0.85rem',
-              fontWeight: 500,
-              letterSpacing: '1px',
-              textTransform: 'uppercase',
-              transition: 'color 0.3s ease',
-            }}
+            style={navStyle}
             onMouseEnter={(e) => (e.target.style.color = '#fff')}
             onMouseLeave={(e) => (e.target.style.color = '#e2e8f0')}
           >
             Accueil
           </Link>
+
+          {/* Reservation -> LOGIN */}
           <Link
-            href="#"
-            style={{
-              color: '#e2e8f0',
-              textDecoration: 'none',
-              fontSize: '0.85rem',
-              fontWeight: 500,
-              letterSpacing: '1px',
-              textTransform: 'uppercase',
-              transition: 'color 0.3s ease',
-            }}
+            href="/login"
+            style={navStyle}
             onMouseEnter={(e) => (e.target.style.color = '#fff')}
             onMouseLeave={(e) => (e.target.style.color = '#e2e8f0')}
           >
             Reservation
           </Link>
+
+          {/* A propos -> PUBLIC */}
           <Link
-            href="#"
-            style={{
-              color: '#e2e8f0',
-              textDecoration: 'none',
-              fontSize: '0.85rem',
-              fontWeight: 500,
-              letterSpacing: '1px',
-              textTransform: 'uppercase',
-              transition: 'color 0.3s ease',
-            }}
+            href="/about"
+            style={navStyle}
             onMouseEnter={(e) => (e.target.style.color = '#fff')}
             onMouseLeave={(e) => (e.target.style.color = '#e2e8f0')}
           >
             A propos
           </Link>
+
+          {/* Get Started */}
           <Link
             href="/login"
             style={{
@@ -161,8 +153,9 @@ export default function Home() {
         </nav>
       </header>
 
-      {/* Hero */}
+      {/* Hero Section */}
       <section
+        className="hero-section"
         style={{
           position: 'relative',
           zIndex: 1,
@@ -173,10 +166,11 @@ export default function Home() {
           padding: '8rem 4rem 4rem',
           gap: '3rem',
         }}
-        className="hero-section"
       >
+        {/* Left Content */}
         <div style={{ maxWidth: '620px' }}>
           <h1
+            className="hero-title"
             style={{
               fontSize: '3.5rem',
               fontWeight: 900,
@@ -184,16 +178,16 @@ export default function Home() {
               textTransform: 'uppercase',
               marginBottom: '1.5rem',
               letterSpacing: '2px',
-              background: 'linear-gradient(180deg, #ffffff 0%, #94a3b8 50%, #64748b 100%)',
+              background:
+                'linear-gradient(180deg, #ffffff 0%, #94a3b8 50%, #64748b 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
-              filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.5))',
             }}
-            className="hero-title"
           >
             Smart Parking
           </h1>
+
           <p
             style={{
               fontSize: '1.05rem',
@@ -206,9 +200,18 @@ export default function Home() {
             Réservez votre place de parking facilement grâce à notre plateforme intelligente.
             Consultez les disponibilités en temps réel et choisissez l’option qui vous convient.
             Gagnez du temps et évitez le stress de chercher une place.
-            Une solution simple, rapide et fiable pour votre stationnement..
+            Une solution simple, rapide et fiable pour votre stationnement.
           </p>
-          <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+
+          {/* Buttons */}
+          <div
+            style={{
+              display: 'flex',
+              gap: '1rem',
+              flexWrap: 'wrap',
+            }}
+          >
+            {/* Login */}
             <Link
               href="/login"
               style={{
@@ -221,13 +224,14 @@ export default function Home() {
                 fontSize: '0.9rem',
                 fontWeight: 600,
                 transition: 'background 0.3s ease',
-                border: 'none',
               }}
               onMouseEnter={(e) => (e.target.style.background = '#2563eb')}
               onMouseLeave={(e) => (e.target.style.background = '#3b82f6')}
             >
               Get Started
             </Link>
+
+            {/* Register */}
             <Link
               href="/register"
               style={{
@@ -254,13 +258,13 @@ export default function Home() {
             </Link>
           </div>
         </div>
+
+        {/* Right Image */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            position: 'relative',
-            overflow: 'visible',
           }}
         >
           <Image
@@ -272,15 +276,14 @@ export default function Home() {
               maxWidth: '100%',
               height: 'auto',
               borderRadius: '12px',
-              opacity: 0.9,
-              transform: 'scale(1.08)',
-              transition: 'opacity 0.3s ease, transform 0.3s ease',
+              opacity: 0.95,
             }}
             priority
           />
         </div>
       </section>
 
+      {/* Responsive */}
       <style jsx>{`
         @media (max-width: 900px) {
           .hero-section {
@@ -288,9 +291,11 @@ export default function Home() {
             text-align: center;
             padding: 7rem 2rem 4rem !important;
           }
+
           .hero-title {
             font-size: 2.2rem !important;
           }
+
           .nav-header {
             display: none !important;
           }
@@ -299,3 +304,14 @@ export default function Home() {
     </main>
   );
 }
+
+/* Navigation Style */
+const navStyle = {
+  color: '#e2e8f0',
+  textDecoration: 'none',
+  fontSize: '0.85rem',
+  fontWeight: 500,
+  letterSpacing: '1px',
+  textTransform: 'uppercase',
+  transition: 'color 0.3s ease',
+};

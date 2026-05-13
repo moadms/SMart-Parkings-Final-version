@@ -81,23 +81,21 @@ export default function SuperAdminDashboard() {
   ];
 
   return (
-    <main style={{ minHeight: '100vh', color: '#fff', position: 'relative', fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif' }}>
-      <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: "url('/images/hero-illustration.png') center/cover no-repeat", zIndex: -2 }} />
-      <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(11,17,32,0.88)', zIndex: -1 }} />
+    <main style={{ minHeight: '100vh', color: '#1e293b', position: 'relative', fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif', background: '#ffffff' }}>
 
       <GlobalStyles />
 
       <div style={{ display: 'flex', minHeight: '100vh' }}>
-        <aside style={{ width: '260px', flexShrink: 0, background: 'rgba(15,23,42,0.88)', backdropFilter: 'blur(16px)', borderRight: '1px solid rgba(255,255,255,0.06)', padding: '1.25rem 1rem', position: 'sticky', top: 0, height: '100vh' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.6rem 0.75rem', marginBottom: '1.25rem' }}>
-            <Image src="/images/logo.png" alt="Smart Parking" width={36} height={32} priority />
+        <aside style={{ width: '260px', flexShrink: 0, background: '#000000', borderRight: '1px solid #333333', padding: '1.25rem 1rem', position: 'sticky', top: 0, height: '100vh' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.6rem 0.75rem', marginBottom: '1.25rem', background: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)', borderRadius: '12px', padding: '0.75rem 1rem' }}>
+            <Image src="/images/logo.png" alt="Smart Parking" width={36} height={32} priority style={{ filter: 'brightness(0) invert(1)' }} />
             <div>
-              <div style={{ fontWeight: 800, fontSize: '0.98rem', color: '#f8fafc', lineHeight: 1.1 }}>Smart Parking</div>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '0.15rem' }}>Super Admin</div>
+              <div style={{ fontWeight: 800, fontSize: '0.98rem', color: '#ffffff', lineHeight: 1.1 }}>Smart Parking</div>
+              <div style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.8)', marginTop: '0.15rem' }}>Super Admin</div>
             </div>
           </div>
 
-          <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.08em', padding: '0 0.75rem', marginBottom: '0.6rem' }}>Menu</div>
+          <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.08em', padding: '0 0.75rem', marginBottom: '0.6rem' }}>Menu</div>
 
           <div style={{ display: 'grid', gap: '0.35rem' }}>
             {tabs.map((tab) => {
@@ -114,16 +112,30 @@ export default function SuperAdminDashboard() {
                     gap: '0.65rem',
                     padding: '0.65rem 0.75rem',
                     borderRadius: '10px',
-                    border: '1px solid ' + (active ? 'rgba(59,130,246,0.35)' : 'transparent'),
-                    background: active ? 'rgba(59,130,246,0.14)' : 'transparent',
-                    color: active ? '#e2e8f0' : '#94a3b8',
+                    border: '1px solid ' + (active ? '#3b82f6' : 'transparent'),
+                    background: active ? 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)' : '#1a1a1a',
+                    color: active ? '#ffffff' : '#e5e5e5',
                     fontSize: '0.85rem',
                     fontWeight: 650,
                     cursor: 'pointer',
                     textAlign: 'left',
+                    transition: 'all 0.2s ease',
+                    boxShadow: active ? '0 4px 12px rgba(59, 130, 246, 0.3)' : '0 1px 3px rgba(0,0,0,0.3)',
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!active) {
+                      e.target.style.background = '#2a2a2a';
+                      e.target.style.color = '#ffffff';
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (!active) {
+                      e.target.style.background = '#1a1a1a';
+                      e.target.style.color = '#e5e5e5';
+                    }
                   }}
                 >
-                  <span style={{ width: '34px', height: '34px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: active ? 'rgba(59,130,246,0.18)' : 'rgba(255,255,255,0.04)', color: active ? '#60a5fa' : '#94a3b8', flexShrink: 0 }}>
+                  <span style={{ width: '34px', height: '34px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: active ? 'rgba(255,255,255,0.2)' : '#2a2a2a', color: active ? '#ffffff' : '#3b82f6', flexShrink: 0 }}>
                     <Icon size={18} />
                   </span>
                   <span style={{ flex: 1 }}>{tab.label}</span>
@@ -132,55 +144,20 @@ export default function SuperAdminDashboard() {
             })}
           </div>
 
-          <div style={{ marginTop: '1.25rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-            <Link href="/" style={{ display: 'block', padding: '0.6rem 0.75rem', color: '#94a3b8', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 600, borderRadius: '10px' }}>Accueil</Link>
-            <button onClick={logout} style={{ width: '100%', marginTop: '0.4rem', padding: '0.6rem 0.75rem', background: 'none', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '10px', color: '#f8fafc', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer' }}>Deconnexion</button>
+          <div style={{ marginTop: '1.25rem', paddingTop: '1.25rem', borderTop: '1px solid #333333' }}>
+            <button onClick={logout} style={{ width: '100%', padding: '0.6rem 0.75rem', background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)', border: 'none', borderRadius: '10px', color: '#ffffff', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 2px 8px rgba(239, 68, 68, 0.2)' }} onMouseEnter={(e) => { e.target.style.transform = 'translateY(-1px)'; e.target.style.boxShadow = '0 4px 12px rgba(239, 68, 68, 0.3)'; }} onMouseLeave={(e) => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = '0 2px 8px rgba(239, 68, 68, 0.2)'; }}>Deconnexion</button>
           </div>
         </aside>
 
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <header style={{ position: 'sticky', top: 0, zIndex: 50, padding: '0.9rem 1.5rem', background: 'rgba(15,23,42,0.55)', backdropFilter: 'blur(14px)', borderBottom: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
+        <div style={{ flex: 1, minWidth: 0, background: '#ffffff' }}>
+          <header style={{ position: 'sticky', top: 0, zIndex: 50, padding: '0.9rem 1.5rem', background: '#ffffff', borderBottom: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <div style={{ fontSize: '1.15rem', fontWeight: 900, color: '#f8fafc', lineHeight: 1.1 }}>Dashboard</div>
-              <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginTop: '0.15rem' }}>Espace super administrateur</div>
-            </div>
-            <div style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
-              <div style={{ width: 'min(560px, 100%)', position: 'relative' }}>
-                <input
-                  placeholder="Rechercher..."
-                  style={{ width: '100%', padding: '0.7rem 0.9rem', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.10)', borderRadius: '12px', outline: 'none', color: '#e2e8f0', fontSize: '0.85rem' }}
-                />
-              </div>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', padding: '0.5rem 0.75rem', borderRadius: '12px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', cursor: 'pointer', transition: 'background 0.2s' }}
-                   onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.06)'}
-                   onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.04)'}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '999px', background: 'linear-gradient(135deg, #8b5cf6, #6d28d9)', border: '2px solid rgba(139,92,246,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 700, fontSize: '0.9rem' }}>
-                  {typeof window !== 'undefined' && localStorage.getItem('role') ? localStorage.getItem('role').charAt(0) : 'S'}
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#f8fafc', lineHeight: 1.2 }}>Super Admin</span>
-                  <span style={{ fontSize: '0.73rem', color: '#94a3b8', lineHeight: 1 }}>Administrateur</span>
-                </div>
-                <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: '#94a3b8', flexShrink: 0 }}>
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </div>
+              <div style={{ fontSize: '1.15rem', fontWeight: 900, color: '#1e293b', lineHeight: 1.1 }}>Dashboard</div>
+              <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '0.15rem' }}>Espace super administrateur</div>
             </div>
           </header>
 
           <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '1.5rem', paddingBottom: '3rem' }}>
-            <div style={{ marginBottom: '1.75rem' }}>
-              <h1 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#f8fafc', marginBottom: '0.25rem' }}>Gestion globale</h1>
-              <p style={{ fontSize: '0.9rem', color: '#94a3b8' }}>
-                {activeTab === 'parkings' && 'Gestion et Liste des Parkings'}
-                {activeTab === 'admins' && 'Gestion des Admins de Parking'}
-                {activeTab === 'stats' && 'Vue d\'ensemble des statistiques'}
-                {activeTab === 'settings' && 'Parametres du systeme'}
-              </p>
-            </div>
-
             {activeTab === 'parkings' && <ParkingsTab />}
             {activeTab === 'admins' && <AdminsTab />}
             {activeTab === 'stats' && <StatsTab />}
@@ -326,11 +303,7 @@ function ParkingsTab() {
   return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-        <div>
-          <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#e2e8f0', marginBottom: '0.2rem' }}>Gestion et Liste des Parkings</h2>
-          <p style={{ fontSize: '0.75rem', color: '#64748b' }}>Vue d'ensemble de tous les parkings</p>
-        </div>
-        <button onClick={() => setShowForm(!showForm)} style={{ padding: '0.55rem 1.2rem', background: '#3b82f6', color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}>
+        <button onClick={() => setShowForm(!showForm)} style={{ padding: '0.55rem 1.2rem', background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)', color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 2px 8px rgba(59, 130, 246, 0.2)' }} onMouseEnter={(e) => { e.target.style.transform = 'translateY(-1px)'; e.target.style.boxShadow = '0 4px 12px rgba(59, 130, 246, 0.3)'; }} onMouseLeave={(e) => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = '0 2px 8px rgba(59, 130, 246, 0.2)'; }}>
           + Nouveau Parking
         </button>
       </div>
@@ -425,22 +398,22 @@ function ParkingsTab() {
               )}
             </div>
             <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
-              <button type="button" onClick={() => { setShowForm(false); setEditingId(null); setForm({ nom: '', adresse: '', ville: '', capacite: '', nbEtages: '', nbEntrees: '', adminId: '', images: [] }); setExistingImages([]); }} style={{ padding: '0.5rem 1rem', background: 'none', border: '1px solid #e2e8f0', borderRadius: '7px', fontFamily: 'inherit', fontSize: '0.8rem', color: '#64748b', cursor: 'pointer' }}>Annuler</button>
-              <button type="submit" style={{ padding: '0.5rem 1.2rem', background: '#3b82f6', color: '#fff', border: 'none', borderRadius: '7px', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}>{editingId ? 'Enregistrer' : 'Creer'}</button>
+              <button type="button" onClick={() => { setShowForm(false); setEditingId(null); setForm({ nom: '', adresse: '', ville: '', capacite: '', nbEtages: '', nbEntrees: '', adminId: '', images: [] }); setExistingImages([]); }} style={{ padding: '0.5rem 1rem', background: 'none', border: '1px solid #e2e8f0', borderRadius: '7px', fontFamily: 'inherit', fontSize: '0.8rem', color: '#64748b', cursor: 'pointer', transition: 'all 0.2s ease' }} onMouseEnter={(e) => { e.target.style.background = '#f1f5f9'; e.target.style.color = '#1e293b'; }} onMouseLeave={(e) => { e.target.style.background = 'none'; e.target.style.color = '#64748b'; }}>Annuler</button>
+              <button type="submit" style={{ padding: '0.5rem 1.2rem', background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)', color: '#fff', border: 'none', borderRadius: '7px', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 2px 8px rgba(59, 130, 246, 0.2)' }} onMouseEnter={(e) => { e.target.style.transform = 'translateY(-1px)'; e.target.style.boxShadow = '0 4px 12px rgba(59, 130, 246, 0.3)'; }} onMouseLeave={(e) => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = '0 2px 8px rgba(59, 130, 246, 0.2)'; }}>{editingId ? 'Enregistrer' : 'Creer'}</button>
             </div>
           </form>
         </div>
       )}
 
-      <div style={{ background: '#fff', borderRadius: '12px', border: '1px solid #e2e8f0', overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,0,0,0.3)' }}>
+      <div style={{ background: '#ffffff', borderRadius: '12px', border: '1px solid #e2e8f0', overflow: 'hidden', boxShadow: '0 4px 16px rgba(0,0,0,0.08)' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
-            <tr style={{ borderBottom: '1px solid #e2e8f0', background: '#f8fafc' }}>
-              <th style={{ padding: '1rem 1.2rem', textAlign: 'left', fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Nom du Parking</th>
-              <th style={{ padding: '1rem 1.2rem', textAlign: 'left', fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Adresse</th>
-              <th style={{ padding: '1rem 1.2rem', textAlign: 'left', fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Admin</th>
-              <th style={{ padding: '1rem 1.2rem', textAlign: 'left', fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Status</th>
-              <th style={{ padding: '1rem 1.2rem', textAlign: 'center', fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em', width: '100px' }}>Actions</th>
+            <tr style={{ borderBottom: '1px solid #e2e8f0', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>
+              <th style={{ padding: '1rem 1.2rem', textAlign: 'left', fontSize: '0.68rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Nom du Parking</th>
+              <th style={{ padding: '1rem 1.2rem', textAlign: 'left', fontSize: '0.68rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Adresse</th>
+              <th style={{ padding: '1rem 1.2rem', textAlign: 'left', fontSize: '0.68rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Admin</th>
+              <th style={{ padding: '1rem 1.2rem', textAlign: 'left', fontSize: '0.68rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Status</th>
+              <th style={{ padding: '1rem 1.2rem', textAlign: 'center', fontSize: '0.68rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.06em', width: '100px' }}>Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -449,17 +422,17 @@ function ParkingsTab() {
               const matchesVille = !villeFilter || p.localisationParking === villeFilter;
               return matchesSearch && matchesVille;
             }).map(p => (
-              <tr key={p.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+              <tr key={p.id} style={{ borderBottom: '1px solid #f1f5f9', transition: 'background 0.2s ease' }} onMouseEnter={(e) => e.currentTarget.style.background = '#f8fafc'} onMouseLeave={(e) => e.currentTarget.style.background = '#ffffff'}>
                 <td style={{ padding: '1rem 1.2rem', fontSize: '0.85rem', fontWeight: 600, color: '#1e293b' }}>{p.nom}</td>
                 <td style={{ padding: '1rem 1.2rem', fontSize: '0.82rem', color: '#64748b' }}>{p.adresse}</td>
                 <td style={{ padding: '1rem 1.2rem', fontSize: '0.82rem', color: '#64748b' }}>{p.adminParkingNom || 'Non assigne'}</td>
                 <td style={{ padding: '1rem 1.2rem' }}>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 600, padding: '0.25rem 0.7rem', borderRadius: '999px', background: '#d1fae5', color: '#059669' }}>Actif</span>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 600, padding: '0.25rem 0.7rem', borderRadius: '999px', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: '#ffffff' }}>Actif</span>
                 </td>
                 <td style={{ padding: '1rem 1.2rem', textAlign: 'center' }}>
                   <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
-                    <button onClick={() => startEdit(p)} style={{ width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f1f5f9', border: 'none', borderRadius: '6px', color: '#475569', fontSize: '0.8rem', cursor: 'pointer' }}>✎</button>
-                    <button onClick={() => deleteParking(p.id)} style={{ width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fee2e2', border: 'none', borderRadius: '6px', color: '#dc2626', fontSize: '0.8rem', cursor: 'pointer' }}>✕</button>
+                    <button onClick={() => startEdit(p)} style={{ width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)', border: 'none', borderRadius: '6px', color: '#ffffff', fontSize: '0.8rem', cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 2px 4px rgba(59, 130, 246, 0.2)' }} onMouseEnter={(e) => { e.target.style.transform = 'scale(1.1)'; e.target.style.boxShadow = '0 4px 8px rgba(59, 130, 246, 0.3)'; }} onMouseLeave={(e) => { e.target.style.transform = 'scale(1)'; e.target.style.boxShadow = '0 2px 4px rgba(59, 130, 246, 0.2)'; }}>✎</button>
+                    <button onClick={() => deleteParking(p.id)} style={{ width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)', border: 'none', borderRadius: '6px', color: '#ffffff', fontSize: '0.8rem', cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 2px 4px rgba(239, 68, 68, 0.2)' }} onMouseEnter={(e) => { e.target.style.transform = 'scale(1.1)'; e.target.style.boxShadow = '0 4px 8px rgba(239, 68, 68, 0.3)'; }} onMouseLeave={(e) => { e.target.style.transform = 'scale(1)'; e.target.style.boxShadow = '0 2px 4px rgba(239, 68, 68, 0.2)'; }}>✕</button>
                   </div>
                 </td>
               </tr>
@@ -581,17 +554,13 @@ function AdminsTab() {
   return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-        <div>
-          <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#fff', marginBottom: '0.2rem' }}>Gestion des Admins de Parking</h2>
-          <p style={{ fontSize: '0.75rem', color: '#64748b' }}>Recherche et filtres avances</p>
-        </div>
-        <button onClick={() => { setEditingAdminId(null); setForm({ nom: '', prenom: '', email: '', cin: '', numDeTelephone: '', motDePasse: '' }); setShowForm(!showForm); }} style={{ padding: '0.55rem 1.2rem', background: '#3b82f6', color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}>
+        <button onClick={() => { setEditingAdminId(null); setForm({ nom: '', prenom: '', email: '', cin: '', numDeTelephone: '', motDePasse: '' }); setShowForm(!showForm); }} style={{ padding: '0.55rem 1.2rem', background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)', color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 2px 8px rgba(59, 130, 246, 0.2)' }} onMouseEnter={(e) => { e.target.style.transform = 'translateY(-1px)'; e.target.style.boxShadow = '0 4px 12px rgba(59, 130, 246, 0.3)'; }} onMouseLeave={(e) => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = '0 2px 8px rgba(59, 130, 246, 0.2)'; }}>
           + Nouvel Admin
         </button>
       </div>
 
       {showForm && (
-        <div style={{ background: '#fff', borderRadius: '12px', padding: '1.5rem', marginBottom: '1.5rem', border: '1px solid #e2e8f0', boxShadow: '0 8px 32px rgba(0,0,0,0.3)' }}>
+        <div style={{ background: '#ffffff', borderRadius: '12px', padding: '1.5rem', marginBottom: '1.5rem', border: '1px solid #e2e8f0', boxShadow: '0 4px 16px rgba(0,0,0,0.08)' }}>
           <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#1e293b', marginBottom: '1rem' }}>{editingAdminId ? 'Modifier un admin de parking' : 'Creer un admin de parking'}</h3>
           <form onSubmit={handleAdminSubmit}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
@@ -608,8 +577,8 @@ function AdminsTab() {
               )}
             </div>
             <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
-              <button type="button" onClick={() => { setShowForm(false); setEditingAdminId(null); setForm({ nom: '', prenom: '', email: '', cin: '', numDeTelephone: '', motDePasse: '' }); }} style={{ padding: '0.5rem 1rem', background: 'none', border: '1px solid #e2e8f0', borderRadius: '7px', fontFamily: 'inherit', fontSize: '0.8rem', color: '#64748b', cursor: 'pointer' }}>Annuler</button>
-              <button type="submit" style={{ padding: '0.5rem 1.2rem', background: '#3b82f6', color: '#fff', border: 'none', borderRadius: '7px', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}>{editingAdminId ? 'Enregistrer' : 'Creer'}</button>
+              <button type="button" onClick={() => { setShowForm(false); setEditingAdminId(null); setForm({ nom: '', prenom: '', email: '', cin: '', numDeTelephone: '', motDePasse: '' }); }} style={{ padding: '0.5rem 1rem', background: 'none', border: '1px solid #e2e8f0', borderRadius: '7px', fontFamily: 'inherit', fontSize: '0.8rem', color: '#64748b', cursor: 'pointer', transition: 'all 0.2s ease' }} onMouseEnter={(e) => { e.target.style.background = '#f1f5f9'; e.target.style.color = '#1e293b'; }} onMouseLeave={(e) => { e.target.style.background = 'none'; e.target.style.color = '#64748b'; }}>Annuler</button>
+              <button type="submit" style={{ padding: '0.5rem 1.2rem', background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)', color: '#fff', border: 'none', borderRadius: '7px', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 2px 8px rgba(59, 130, 246, 0.2)' }} onMouseEnter={(e) => { e.target.style.transform = 'translateY(-1px)'; e.target.style.boxShadow = '0 4px 12px rgba(59, 130, 246, 0.3)'; }} onMouseLeave={(e) => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = '0 2px 8px rgba(59, 130, 246, 0.2)'; }}>{editingAdminId ? 'Enregistrer' : 'Creer'}</button>
             </div>
           </form>
         </div>
@@ -645,20 +614,20 @@ function AdminsTab() {
             {paginatedAdmins.map(a => {
               const assignedParkings = parkings.filter(p => p.adminParkingId === a.id).map(p => p.nom).join(', ');
               return (
-                <tr key={a.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                <tr key={a.id} style={{ borderBottom: '1px solid #f1f5f9', transition: 'background 0.2s ease' }} onMouseEnter={(e) => e.currentTarget.style.background = '#f8fafc'} onMouseLeave={(e) => e.currentTarget.style.background = '#ffffff'}>
                   <td style={{ padding: '1rem 1.2rem', fontSize: '0.85rem', fontWeight: 600, color: '#1e293b' }}>{a.prenom} {a.nom}</td>
                   <td style={{ padding: '1rem 1.2rem', fontSize: '0.82rem', color: '#64748b' }}>{a.email}</td>
                   <td style={{ padding: '1rem 1.2rem', fontSize: '0.82rem', color: '#64748b' }}>{a.numDeTelephone || '-'}</td>
                   <td style={{ padding: '1rem 1.2rem', fontSize: '0.82rem', color: '#64748b' }}>{assignedParkings || '-'}</td>
                   <td style={{ padding: '1rem 1.2rem' }}>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 600, padding: '0.25rem 0.7rem', borderRadius: '999px', background: a.active ? '#d1fae5' : '#fee2e2', color: a.active ? '#059669' : '#dc2626' }}>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 600, padding: '0.25rem 0.7rem', borderRadius: '999px', background: a.active ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' : 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)', color: '#ffffff' }}>
                       {a.active ? 'Actif' : 'Inactif'}
                     </span>
                   </td>
                   <td style={{ padding: '1rem 1.2rem', textAlign: 'center' }}>
                     <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
-                      <button onClick={() => startEditAdmin(a)} style={{ width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f1f5f9', border: 'none', borderRadius: '6px', color: '#475569', fontSize: '0.8rem', cursor: 'pointer' }}>✎</button>
-                      <button onClick={() => deleteAdmin(a.id)} style={{ width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fee2e2', border: 'none', borderRadius: '6px', color: '#dc2626', fontSize: '0.8rem', cursor: 'pointer' }}>✕</button>
+                      <button onClick={() => startEditAdmin(a)} style={{ width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)', border: 'none', borderRadius: '6px', color: '#ffffff', fontSize: '0.8rem', cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 2px 4px rgba(59, 130, 246, 0.2)' }} onMouseEnter={(e) => { e.target.style.transform = 'scale(1.1)'; e.target.style.boxShadow = '0 4px 8px rgba(59, 130, 246, 0.3)'; }} onMouseLeave={(e) => { e.target.style.transform = 'scale(1)'; e.target.style.boxShadow = '0 2px 4px rgba(59, 130, 246, 0.2)'; }}>✎</button>
+                      <button onClick={() => deleteAdmin(a.id)} style={{ width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)', border: 'none', borderRadius: '6px', color: '#ffffff', fontSize: '0.8rem', cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 2px 4px rgba(239, 68, 68, 0.2)' }} onMouseEnter={(e) => { e.target.style.transform = 'scale(1.1)'; e.target.style.boxShadow = '0 4px 8px rgba(239, 68, 68, 0.3)'; }} onMouseLeave={(e) => { e.target.style.transform = 'scale(1)'; e.target.style.boxShadow = '0 2px 4px rgba(239, 68, 68, 0.2)'; }}>✕</button>
                     </div>
                   </td>
                 </tr>
@@ -730,8 +699,8 @@ function StatsTab() {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '1.5rem' }}>
       {stats.map(s => (
-        <div key={s.label} style={{ background: '#fff', borderRadius: '12px', padding: '2rem', boxShadow: '0 8px 32px rgba(0,0,0,0.3)', textAlign: 'center' }}>
-          <div style={{ fontSize: '2.5rem', fontWeight: 800, color: s.color, marginBottom: '0.5rem' }}>{s.value}</div>
+        <div key={s.label} style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)', borderRadius: '12px', padding: '2rem', boxShadow: '0 4px 16px rgba(0,0,0,0.08)', textAlign: 'center', border: '1px solid #e2e8f0', transition: 'all 0.2s ease' }} onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.12)'; }} onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(0,0,0,0.08)'; }}>
+          <div style={{ fontSize: '2.5rem', fontWeight: 800, background: `linear-gradient(135deg, ${s.color} 0%, ${s.color}dd 100%)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', marginBottom: '0.5rem' }}>{s.value}</div>
           <div style={{ fontSize: '0.82rem', fontWeight: 600, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{s.label}</div>
         </div>
       ))}
@@ -741,7 +710,7 @@ function StatsTab() {
 
 function SettingsTab() {
   return (
-    <div style={{ background: '#111827', borderRadius: '12px', padding: '2rem', border: '1px solid rgba(255,255,255,0.06)', color: '#94a3b8', textAlign: 'center' }}>
+    <div style={{ background: '#ffffff', borderRadius: '12px', padding: '2rem', border: '1px solid #e2e8f0', color: '#64748b', textAlign: 'center' }}>
       Parametres du systeme - En cours de developpement
     </div>
   );
