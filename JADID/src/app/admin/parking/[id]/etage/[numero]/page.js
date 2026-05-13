@@ -401,7 +401,6 @@ export default function EtageEditorPage() {
           <span style={S.brand}>Smart Parking</span>
         </div>
         <nav style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
-          <Link href="/" style={S.navLink} onMouseEnter={e => e.currentTarget.style.color = '#fff'} onMouseLeave={e => e.currentTarget.style.color = '#9ca3af'}>Accueil</Link>
           <Link href="/admin/dashboard" style={S.navLink} onMouseEnter={e => e.currentTarget.style.color = '#fff'} onMouseLeave={e => e.currentTarget.style.color = '#9ca3af'}>Tableau de bord</Link>
           <button onClick={() => { localStorage.removeItem("token"); localStorage.removeItem("role"); localStorage.removeItem("userId"); window.location.href = "/login"; }} style={S.navBtn} onMouseEnter={e => { e.currentTarget.style.background = '#fff'; e.currentTarget.style.color = '#1a1a1a'; }} onMouseLeave={e => { e.currentTarget.style.background = 'none'; e.currentTarget.style.color = '#fff'; }}>Déconnexion</button>
         </nav>

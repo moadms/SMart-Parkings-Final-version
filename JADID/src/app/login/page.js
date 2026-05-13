@@ -158,7 +158,7 @@ export default function LoginPage() {
             Reservation
           </Link>
           <Link
-            href="#"
+            href="/about"
             style={{
               color: '#1e293b',
               textDecoration: 'none',

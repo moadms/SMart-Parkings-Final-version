@@ -101,7 +101,7 @@ function getAdminId() {
 /* ─── Main Dashboard ────────────────────────────────── */
 export default function AdminParkingDashboard() {
   const { logout } = useAuth();
-  const [activeTab, setActiveTab] = useState('parkings');
+  const [activeTab, setActiveTab] = useState('stats');
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -136,9 +136,9 @@ export default function AdminParkingDashboard() {
   }, []);
 
   const tabs = [
+    { key: 'stats', label: 'Dashboard', icon: IconChart },
     { key: 'parkings', label: 'Mes Parkings', icon: IconParking },
     { key: 'reservations', label: 'Reservations', icon: IconCalendar },
-    { key: 'stats', label: 'Statistiques', icon: IconChart },
   ];
 
   return (
@@ -181,7 +181,6 @@ export default function AdminParkingDashboard() {
 
               let badge = null;
               if (tab.key === 'parkings') badge = sidebarStats.count;
-              if (tab.key === 'stats') badge = `${sidebarStats.occupancy}%`;
 
               return (
                 <button
@@ -265,12 +264,12 @@ export default function AdminParkingDashboard() {
               <h1 style={{ fontSize: '1.75rem', fontWeight: 700, color: '#1a1a1a', lineHeight: 1.2, margin: 0 }}>
                 {activeTab === 'parkings' && 'Mes Parkings'}
                 {activeTab === 'reservations' && 'Réservations'}
-                {activeTab === 'stats' && 'Statistiques'}
+                {activeTab === 'stats' && 'Dashboard'}
               </h1>
               <p style={{ fontSize: '0.875rem', color: '#6b7280', margin: '0.25rem 0 0 0' }}>
                 {activeTab === 'parkings' && 'Gérez vos parkings assignés'}
                 {activeTab === 'reservations' && 'Liste des réservations de vos parkings'}
-                {activeTab === 'stats' && 'Vue d\'ensemble des statistiques'}
+                {activeTab === 'stats' && 'Vue d\'ensemble de votre activité'}
               </p>
             </div>
           </header>

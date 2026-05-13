@@ -186,7 +186,7 @@ export default function RegisterPage() {
             Reservation
           </Link>
           <Link
-            href="#"
+            href="/about"
             style={{
               color: '#1e293b',
               textDecoration: 'none',
@@ -312,7 +312,7 @@ export default function RegisterPage() {
           className="register-form"
         >
           <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#1e293b', marginBottom: '1rem' }}>Inscription</h3>
-          
+
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
               <InputField id="nom" label="Nom" value={form.nom} onChange={handleChange} placeholder="Nom" required />
@@ -323,7 +323,7 @@ export default function RegisterPage() {
               <InputField id="email" label="Adresse e-mail" type="email" value={form.email} onChange={handleChange} placeholder="Email" required />
               <InputField id="numPermis" label="N° Permis (optionnel)" value={form.numPermis} onChange={handleChange} placeholder="N° Permis" />
             </div>
-            
+
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
               <InputField id="cin" label="CIN" value={form.cin} onChange={handleChange} placeholder="AB123456" required />
               <InputField id="numDeTelephone" label="Téléphone" value={form.numDeTelephone} onChange={handleChange} placeholder="0612345678" required maxLength={10} />

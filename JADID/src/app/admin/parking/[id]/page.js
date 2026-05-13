@@ -337,7 +337,6 @@ function HeaderSimple({ logout }) {
         <span style={{ fontWeight: 700, fontSize: '1.1rem', color: '#ffffff' }}>Smart Parking</span>
       </div>
       <nav style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
-        <Link href="/" style={{ color: '#9ca3af', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, transition: 'color 0.2s' }} onMouseEnter={e => e.currentTarget.style.color = '#fff'}>Accueil</Link>
         <Link href="/admin/dashboard" style={{ color: '#9ca3af', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, transition: 'color 0.2s' }} onMouseEnter={e => e.currentTarget.style.color = '#fff'}>Tableau de bord</Link>
         <button onClick={logout} style={{ padding: '0.6rem 1.25rem', border: '1px solid #374151', borderRadius: '10px', color: '#fff', background: 'none', fontSize: '0.85rem', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s' }} onMouseEnter={e => { e.currentTarget.style.background = '#fff'; e.currentTarget.style.color = '#1a1a1a'; }}>Déconnexion</button>
       </nav>
