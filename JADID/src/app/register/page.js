@@ -24,7 +24,7 @@ export default function RegisterPage() {
     if (typeof window !== 'undefined') {
       const role = localStorage.getItem('role');
       const token = localStorage.getItem('token');
-      
+
       if (token && role) {
         if (role === 'SUPER_ADMIN') window.location.href = '/superadmin/dashboard';
         else if (role === 'ADMIN_PARKING') window.location.href = '/admin/dashboard';

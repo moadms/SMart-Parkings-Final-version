@@ -75,7 +75,30 @@ export default function ReservationPage() {
     setBgUrl('');
     loadParkings();
     if (conducteurId) loadVehicles();
+
+    // Récupérer l'état sauvegardé au rafraîchissement
+    if (typeof window !== 'undefined') {
+      const savedStep = localStorage.getItem('res_step');
+      const savedParking = localStorage.getItem('res_parking');
+      const savedNiveau = localStorage.getItem('res_niveau');
+      
+      if (savedStep) setStep(Number(savedStep));
+      if (savedParking) setParking(JSON.parse(savedParking));
+      if (savedNiveau) setNiveau(JSON.parse(savedNiveau));
+    }
   }, []);
+
+  // Sauvegarder l'état à chaque changement
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('res_step', step);
+      if (parking) localStorage.setItem('res_parking', JSON.stringify(parking));
+      else localStorage.removeItem('res_parking');
+      
+      if (niveau) localStorage.setItem('res_niveau', JSON.stringify(niveau));
+      else localStorage.removeItem('res_niveau');
+    }
+  }, [step, parking, niveau]);
 
   const toAbsBackendUrl = (u) => {
     if (!u) return '';
@@ -109,6 +132,7 @@ export default function ReservationPage() {
     }
   };
 
+
   const loadVehicles = async () => {
     if (!conducteurId) return;
     try {
@@ -138,7 +162,7 @@ export default function ReservationPage() {
         y: p.posY,
         w: p.posW,
         h: p.posH,
-        numeroEtage: p.numeroEtage ?? 0,
+        numeroEtage: p.numeroEtage ?? (p.bloc ? Number(p.bloc) : 0),
       }));
       console.log('Places normalisées:', normalized);
       setAllPlaces(normalized);
@@ -177,6 +201,29 @@ export default function ReservationPage() {
       toast.error(err.response?.data?.message || 'Erreur ajout véhicule');
     }
   };
+
+  // Recharger les données si on revient sur une étape avancée après un refresh
+  useEffect(() => {
+    const reloadData = async () => {
+      if (parking && (step === 2 || step === 3)) {
+        await loadPlacesForParking(parking.id);
+        await loadTarifs(parking.id);
+      }
+    };
+    if (parking) reloadData();
+  }, [step, parking?.id]); 
+
+  // Effet séparé pour le filtrage et le plan au step 3
+  useEffect(() => {
+    if (step === 3 && parking && niveau && allPlaces.length > 0) {
+      const filtered = allPlaces.filter(p => p.numeroEtage === niveau.num);
+      setPlaces(filtered);
+      
+      if (parking.planId != null) {
+        loadBgForPlanAndEtage(parking.planId, niveau.num).then(url => setBgUrl(url));
+      }
+    }
+  }, [step, parking, niveau, allPlaces]);
 
   const filteredParkings = parkings.filter(p =>
     (p.nom || '').toLowerCase().includes(search.toLowerCase()) ||
@@ -324,11 +371,11 @@ export default function ReservationPage() {
   return (
     <main style={{ minHeight: '100vh', background: '#ffffff', color: '#1a1a1a', overflowX: 'hidden', position: 'relative', paddingTop: '5rem', paddingBottom: '3rem' }}>
 
-      <header style={{ position: 'fixed', top: 0, left: 0, width: '100%', zIndex: 200, padding: '1.2rem 3rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(255,255,255,0.85)', backdropFilter: 'blur(12px)', borderBottom: '1px solid #e2e8f0' }}>
+      <header style={{ position: 'fixed', top: 0, left: 0, width: '100%', zIndex: 200, padding: '1.2rem 3rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(255,255,255,0.9)', backdropFilter: 'blur(12px)', borderBottom: '1px solid #e2e8f0' }}>
         <div><Image src="/images/logo.png" alt="Smart Parking" width={50} height={44} style={{ display: 'block' }} priority /></div>
         <nav style={{ display: 'flex', gap: '2.5rem', alignItems: 'center' }} className="nav-header">
           <Link href="/reservation" style={{ color: '#1a1a1a', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase' }}>Reservation</Link>
-          <Link href="/mes-reservations" style={{ color: '#475569', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 500, letterSpacing: '1px', textTransform: 'uppercase' }}>Mes reservations</Link>
+          <Link href="/mes-reservations" style={{ color: '#64748b', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 500, letterSpacing: '1px', textTransform: 'uppercase' }}>Mes reservations</Link>
           <button onClick={logout} style={{ padding: '0.45rem 1.3rem', border: '1px solid #e2e8f0', borderRadius: '6px', color: '#1a1a1a', background: 'none', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase', cursor: 'pointer' }}>Deconnexion</button>
         </nav>
       </header>
@@ -363,23 +410,134 @@ export default function ReservationPage() {
               <input type="text" placeholder="Rechercher un parking..." value={search} onChange={e => setSearch(e.target.value)}
                 style={{ width: '100%', padding: '0.75rem 1rem', background: '#f1f5f9', border: '1px solid #e2e8f0', borderRadius: '8px', color: '#1e293b', fontSize: '0.9rem', fontFamily: 'inherit', outline: 'none' }} />
             </div>
-            <div style={{ padding: '1.5rem 2rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              {parkingsLoading && <div style={{ padding: '2rem', textAlign: 'center', color: '#94a3b8', fontSize: '0.88rem' }}>Chargement...</div>}
-              {!parkingsLoading && filteredParkings.length === 0 && <div style={{ padding: '2rem', textAlign: 'center', color: '#94a3b8', fontSize: '0.88rem' }}>Aucun parking disponible.</div>}
+            <div style={{ 
+              padding: '2.5rem', 
+              display: 'grid', 
+              gridTemplateColumns: 'repeat(auto-fill, minmax(380px, 1fr))', 
+              gap: '2.5rem', 
+              background: '#f8fafc' 
+            }}>
+              {parkingsLoading && <div style={{ gridColumn: '1/-1', padding: '5rem', textAlign: 'center', color: '#64748b', fontSize: '1rem' }}>
+                <div style={{ marginBottom: '1rem', fontSize: '2rem' }}>⌛</div>
+                Chargement des parkings en cours...
+              </div>}
+              {!parkingsLoading && filteredParkings.length === 0 && <div style={{ gridColumn: '1/-1', padding: '5rem', textAlign: 'center', color: '#64748b', fontSize: '1rem' }}>
+                Aucun parking disponible pour le moment.
+              </div>}
               {filteredParkings.map(pk => {
                 const dc = pk.nbPlacesDisponibles === 0 ? '#ef4444' : pk.nbPlacesDisponibles < 10 ? '#f59e0b' : '#10b981';
+                const mainImg = toAbsBackendUrl(pk.logoParking || (pk.imageUrls && pk.imageUrls[0]) || '');
+                
                 return (
-                  <div key={pk.id} onClick={() => pk.nbPlacesDisponibles > 0 && sv(pk)}
-                    style={{ border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1.4rem 1.6rem', cursor: pk.nbPlacesDisponibles > 0 ? 'pointer' : 'not-allowed', transition: 'all 0.2s', display: 'grid', gridTemplateColumns: '1fr auto', alignItems: 'center', gap: '1rem', background: '#fff', opacity: pk.nbPlacesDisponibles === 0 ? 0.55 : 1 }}
-                    onMouseEnter={e => { if (pk.nbPlacesDisponibles > 0) { e.currentTarget.style.borderColor = '#3b82f6'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(59,130,246,0.08)'; } }}
-                    onMouseLeave={e => { e.currentTarget.style.borderColor = '#e2e8f0'; e.currentTarget.style.boxShadow = 'none'; }}>
-                    <div>
-                      <div style={{ fontSize: '1rem', fontWeight: 700, color: '#1e293b' }}>{pk.nom}</div>
-                      <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '0.2rem' }}>{pk.adresse}</div>
+                  <div key={pk.id} 
+                    style={{ 
+                      background: '#fff', 
+                      borderRadius: '28px', 
+                      overflow: 'hidden', 
+                      transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      opacity: pk.nbPlacesDisponibles === 0 ? 0.7 : 1,
+                      position: 'relative',
+                      height: '420px', // Hauteur fixe pour un bel effet carte
+                      boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)',
+                    }}
+                    onMouseEnter={e => { 
+                      if (pk.nbPlacesDisponibles > 0) { 
+                        e.currentTarget.style.transform = 'translateY(-12px) scale(1.02)';
+                        e.currentTarget.style.boxShadow = '0 30px 60px -12px rgba(0, 0, 0, 0.25)'; 
+                      } 
+                    }}
+                    onMouseLeave={e => { 
+                      e.currentTarget.style.transform = 'translateY(0) scale(1)';
+                      e.currentTarget.style.boxShadow = '0 10px 25px -5px rgba(0, 0, 0, 0.1)'; 
+                    }}>
+                    
+                    {/* Carousel d'images en Background complet */}
+                    <div style={{ position: 'absolute', inset: 0, zIndex: 1 }}>
+                      <div className="no-scrollbar" style={{ 
+                        display: 'flex', 
+                        overflowX: 'auto', 
+                        scrollSnapType: 'x mandatory', 
+                        width: '100%', 
+                        height: '100%',
+                        WebkitOverflowScrolling: 'touch',
+                        scrollbarWidth: 'none',
+                        msOverflowStyle: 'none'
+                      }}>
+                        {((pk.imageUrls && pk.imageUrls.length > 0) ? pk.imageUrls : [pk.logoParking]).map((img, idx) => (
+                          <div key={idx} style={{ minWidth: '100%', height: '100%', scrollSnapAlign: 'start' }}>
+                            <img 
+                              src={toAbsBackendUrl(img) || 'https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&q=80&w=800'} 
+                              alt={`${pk.nom}`} 
+                              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                              onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1590674854102-8249bb8365c4?auto=format&fit=crop&q=80&w=800'; }}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                      
+                      {/* Overlay dégradé pour la lisibilité */}
+                      <div style={{ 
+                        position: 'absolute', inset: 0, 
+                        background: 'linear-gradient(to bottom, rgba(0,0,0,0) 20%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.95) 100%)',
+                        zIndex: 2,
+                        pointerEvents: 'none' // Permet de scroller à travers l'overlay
+                      }}></div>
                     </div>
-                    <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontSize: '1.4rem', fontWeight: 800, color: dc, lineHeight: 1 }}>{pk.nbPlacesDisponibles}</div>
-                      <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '0.15rem' }}>places libres</div>
+
+                    {/* Dots de navigation (plus visibles) */}
+                    {pk.imageUrls && pk.imageUrls.length > 1 && (
+                      <div style={{ 
+                        position: 'absolute', bottom: '140px', left: '50%', transform: 'translateX(-50%)',
+                        display: 'flex', gap: '8px', zIndex: 10, background: 'rgba(0,0,0,0.4)', padding: '6px 12px', borderRadius: '20px', backdropFilter: 'blur(4px)'
+                      }}>
+                        {pk.imageUrls.map((_, idx) => (
+                          <div key={idx} style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#fff', opacity: 0.9, boxShadow: '0 0 4px rgba(0,0,0,0.5)' }}></div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Badge disponibilité en haut */}
+                    <div style={{ 
+                      position: 'absolute', top: '20px', right: '20px', zIndex: 10,
+                      padding: '0.6rem 1.2rem', borderRadius: '12px', background: 'rgba(255,255,255,0.95)', backdropFilter: 'blur(8px)',
+                      fontSize: '0.8rem', fontWeight: 800, color: dc, display: 'flex', alignItems: 'center', gap: '8px'
+                    }}>
+                      <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: dc }}></span>
+                      {pk.nbPlacesDisponibles} places
+                    </div>
+
+                    {/* Content Overlaid en bas */}
+                    <div style={{ position: 'relative', zIndex: 5, marginTop: 'auto', padding: '2rem', width: '100%' }}>
+                      <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#fff', marginBottom: '0.4rem', textShadow: '0 2px 4px rgba(0,0,0,0.3)' }}>{pk.nom}</div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem' }}>
+                        <span style={{ fontSize: '1rem' }}>📍</span>
+                        <span style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.85)', fontWeight: 500 }}>{pk.adresse}</span>
+                      </div>
+                      
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column' }}>
+                          <span style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.6)', fontWeight: 700, textTransform: 'uppercase' }}>Capacité</span>
+                          <span style={{ fontSize: '1rem', fontWeight: 800, color: '#fff' }}>{pk.capaciteTotale} places</span>
+                        </div>
+
+                        <button 
+                          onClick={() => pk.nbPlacesDisponibles > 0 && sv(pk)}
+                          disabled={pk.nbPlacesDisponibles === 0}
+                          style={{ 
+                            padding: '0.85rem 2rem', borderRadius: '16px', 
+                            background: pk.nbPlacesDisponibles > 0 ? '#fff' : 'rgba(255,255,255,0.2)',
+                            color: pk.nbPlacesDisponibles > 0 ? '#1e293b' : 'rgba(255,255,255,0.5)',
+                            border: 'none', fontWeight: 800, fontSize: '0.9rem', cursor: pk.nbPlacesDisponibles > 0 ? 'pointer' : 'not-allowed',
+                            transition: 'all 0.3s', boxShadow: '0 10px 20px rgba(0,0,0,0.2)'
+                          }}
+                          onMouseEnter={e => { if (pk.nbPlacesDisponibles > 0) e.currentTarget.style.background = '#f1f5f9'; }}
+                          onMouseLeave={e => { if (pk.nbPlacesDisponibles > 0) e.currentTarget.style.background = '#fff'; }}
+                        >
+                          {pk.nbPlacesDisponibles > 0 ? 'Réserver' : 'Complet'}
+                        </button>
+                      </div>
                     </div>
                   </div>
                 );

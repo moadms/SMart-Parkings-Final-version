@@ -332,7 +332,7 @@ function ParkingsTab() {
   const [admins, setAdmins] = useState([]);
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState(null);
-  const [toast, setToast] = useState(null);
+  const [localToast, setLocalToast] = useState(null);
   const [credentialsModal, setCredentialsModal] = useState(null);
   const [search, setSearch] = useState('');
   const [villeFilter, setVilleFilter] = useState('');
@@ -675,7 +675,7 @@ function AdminsTab() {
   const [parkings, setParkings] = useState([]);
   const [showForm, setShowForm] = useState(false);
   const [editingAdminId, setEditingAdminId] = useState(null);
-  const [toast, setToast] = useState(null);
+  const [localToast, setLocalToast] = useState(null);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
@@ -707,8 +707,8 @@ function AdminsTab() {
 
 
   const showToast = (message, type = 'success') => {
-    setToast({ message, type });
-    setTimeout(() => setToast(null), 5000);
+    setLocalToast({ message, type });
+    setTimeout(() => setLocalToast(null), 5000);
   };
 
   const handleAdminSubmit = async (e) => {
@@ -795,7 +795,7 @@ function AdminsTab() {
   return (
     <div style={{ position: 'relative' }}>
       {/* ─── Toast Notification (Style demandé) ──────────────── */}
-      {toast && (
+      {localToast && (
         <div style={{
           position: 'fixed', top: '24px', right: '24px', zIndex: 9999,
           background: '#fff', padding: '12px 20px', borderRadius: '16px',
@@ -804,11 +804,11 @@ function AdminsTab() {
           animation: 'slideInRight 0.3s ease forwards'
         }}>
           <div style={{
-            width: '24px', height: '24px', background: '#10b981', borderRadius: '50%',
+            width: '24px', height: '24px', background: localToast.type === 'error' ? '#ef4444' : '#10b981', borderRadius: '50%',
             display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '14px'
-          }}>✓</div>
-          <div style={{ color: '#1f2937', fontWeight: 600, fontSize: '0.95rem' }}>{toast.message}</div>
-          <button onClick={() => setToast(null)} style={{ background: 'none', border: 'none', color: '#9ca3af', cursor: 'pointer', padding: '4px' }}>✕</button>
+          }}>{localToast.type === 'error' ? '✕' : '✓'}</div>
+          <div style={{ color: '#1f2937', fontWeight: 600, fontSize: '0.95rem' }}>{localToast.message}</div>
+          <button onClick={() => setLocalToast(null)} style={{ background: 'none', border: 'none', color: '#9ca3af', cursor: 'pointer', padding: '4px' }}>✕</button>
         </div>
       )}
 

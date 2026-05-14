@@ -18,4 +18,5 @@ public class ParkingResponse {
     private Long planId;
     private Integer nbEtages;
     private Integer nbEntrees;
-}
+    private java.util.List<String> imageUrls;
+}

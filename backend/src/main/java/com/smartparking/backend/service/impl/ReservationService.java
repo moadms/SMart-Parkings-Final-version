@@ -140,6 +140,26 @@ public class ReservationService implements IReservationService {
                 .collect(Collectors.toList());
     }
 
+    // ─── Supprimer ────────────────────────────────────────
+    @Override
+    @Transactional
+    public void supprimer(Long id) {
+        Reservation reservation = reservationRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Réservation non trouvée"));
+
+        // Si la réservation était active, on libère la place
+        if (!"ANNULEE".equals(reservation.getStatut()) && !"TERMINEE".equals(reservation.getStatut())) {
+            Place place = reservation.getPlace();
+            if (place != null) {
+                place.setStatut("LIBRE");
+                placeRepository.save(place);
+                updateNbPlaces(place.getParking(), +1);
+            }
+        }
+
+        reservationRepository.delete(reservation);
+    }
+
     // ─── Calculer montant ─────────────────────────────────
     private double calculerMontant(Place place, LocalDateTime debut, LocalDateTime fin) {
         long heures = Duration.between(debut, fin).toHours();

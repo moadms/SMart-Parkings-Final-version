@@ -30,4 +30,9 @@ public interface IReservationService {
      * Lister les réservations d'un parking
      */
     List<ReservationResponse> listerParParking(Long parkingId);
+
+    /**
+     * Supprimer une réservation
+     */
+    void supprimer(Long id);
 }

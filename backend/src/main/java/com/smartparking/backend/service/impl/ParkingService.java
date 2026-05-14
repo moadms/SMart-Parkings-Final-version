@@ -3,6 +3,7 @@ package com.smartparking.backend.service.impl;
 import com.smartparking.backend.dto.request.ParkingRequest;
 import com.smartparking.backend.dto.response.ParkingResponse;
 import com.smartparking.backend.entities.AdminParking;
+import com.smartparking.backend.entities.Image;
 import com.smartparking.backend.entities.Parking;
 import com.smartparking.backend.entities.Plan;
 import com.smartparking.backend.repository.AdminParkingRepository;
@@ -163,6 +164,11 @@ public class ParkingService implements IParkingService {
             response.setPlanId(p.getPlan().getId());
             response.setNbEtages(p.getPlan().getNbEtage());
             response.setNbEntrees(p.getPlan().getNbEntrees());
+        }
+        if (p.getImages() != null) {
+            response.setImageUrls(p.getImages().stream()
+                    .map(Image::getUrl)
+                    .collect(java.util.stream.Collectors.toList()));
         }
         return response;
     }

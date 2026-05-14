@@ -68,13 +68,14 @@ export default function MesReservationsPage() {
   }, [conducteurId]);
 
   const annuler = async (id) => {
-    if (!confirm('Voulez-vous vraiment annuler cette reservation ?')) return;
+    if (!confirm('Voulez-vous vraiment annuler et supprimer cette reservation ?')) return;
     try {
-      await api.put(`/reservations/${id}/annuler`);
-      toast.success('Reservation annulee');
+      await api.delete(`/reservations/${id}`);
+      toast.success('Reservation supprimee');
+      setDetailId(null);
       loadReservations();
     } catch {
-      toast.error('Erreur lors de l\'annulation');
+      toast.error('Erreur lors de la suppression');
     }
   };
 
@@ -83,10 +84,10 @@ export default function MesReservationsPage() {
   return (
     <main style={{ minHeight: '100vh', background: '#ffffff', color: '#1a1a1a', overflowX: 'hidden', position: 'relative', paddingTop: '5rem', paddingBottom: '3rem' }}>
 
-      <header style={{ position: 'fixed', top: 0, left: 0, width: '100%', zIndex: 200, padding: '1.2rem 3rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(255,255,255,0.85)', backdropFilter: 'blur(12px)', borderBottom: '1px solid #e2e8f0' }}>
+      <header style={{ position: 'fixed', top: 0, left: 0, width: '100%', zIndex: 200, padding: '1.2rem 3rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(255,255,255,0.9)', backdropFilter: 'blur(12px)', borderBottom: '1px solid #e2e8f0' }}>
         <div><Image src="/images/logo.png" alt="Smart Parking" width={50} height={44} style={{ display: 'block' }} priority /></div>
         <nav style={{ display: 'flex', gap: '2.5rem', alignItems: 'center' }} className="nav-header">
-          <Link href="/reservation" style={{ color: '#475569', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 500, letterSpacing: '1px', textTransform: 'uppercase' }}>Reservation</Link>
+          <Link href="/reservation" style={{ color: '#64748b', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 500, letterSpacing: '1px', textTransform: 'uppercase' }}>Reservation</Link>
           <Link href="/mes-reservations" style={{ color: '#1a1a1a', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase' }}>Mes reservations</Link>
           <button onClick={logout} style={{ padding: '0.45rem 1.3rem', border: '1px solid #e2e8f0', borderRadius: '6px', color: '#1a1a1a', background: 'none', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase', cursor: 'pointer' }}>Deconnexion</button>
         </nav>

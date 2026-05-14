@@ -42,4 +42,10 @@ public class ReservationController {
     public ResponseEntity<List<ReservationResponse>> getByParking(@PathVariable Long parkingId) {
         return ResponseEntity.ok(reservationService.listerParParking(parkingId));
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        reservationService.supprimer(id);
+        return ResponseEntity.noContent().build();
+    }
 }

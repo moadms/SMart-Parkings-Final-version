@@ -31,4 +31,7 @@ public class Place {
 
     @OneToMany(mappedBy = "place", cascade = CascadeType.ALL)
     private List<Reservation> reservations;
+
+    @OneToMany(mappedBy = "place", cascade = CascadeType.ALL)
+    private List<DetectionIA> detections;
 }
